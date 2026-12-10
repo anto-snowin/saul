@@ -43,8 +43,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshSession();
-  }, [refreshSession]);
+    let active = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then(async (res) => {
+        if (!active) return;
+        if (res.ok) {
+          const data = (await res.json()) as {
+            authenticated: boolean;
+            user: UserProfile | null;
+            activeRole: UserRole | null;
+          };
+          if (!active) return;
+          setUser(data.user);
+          setActiveRole(data.activeRole);
+        } else {
+          setUser(null);
+          setActiveRole(null);
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        setUser(null);
+        setActiveRole(null);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const signInAsDemo = useCallback(
     async (userId: string, role?: UserRole): Promise<boolean> => {

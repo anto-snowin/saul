@@ -17,3 +17,4 @@ describe("SAUL Signed Session Cookies", () => {
     expect(decodeSessionToken(tampered)).toBeNull();
   });
 });
+

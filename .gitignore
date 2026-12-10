@@ -1,0 +1,145 @@
+# ==============================================================================
+# SAUL (Startup Accountability & Unified Lending) — .gitignore
+# Covers Next.js, Node.js, TypeScript, Solidity, Hardhat, Foundry,
+# Supabase, environment secrets, credentials, logs, caches, IDE & OS files.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Dependencies & Package Managers
+# ------------------------------------------------------------------------------
+node_modules/
+.pnp
+.pnp.*
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+.pnpm-store/
+
+# ------------------------------------------------------------------------------
+# Next.js, React & TypeScript Build Artifacts
+# ------------------------------------------------------------------------------
+/.next/
+/out/
+/build/
+/dist/
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+.vercel/
+
+# ------------------------------------------------------------------------------
+# Testing & Coverage Reports
+# ------------------------------------------------------------------------------
+/coverage/
+coverage.json
+lcov.info
+.nyc_output/
+/playwright-report/
+/test-results/
+/blob-report/
+playwright/.cache/
+
+# ------------------------------------------------------------------------------
+# Solidity, Hardhat & Foundry Artifacts
+# ------------------------------------------------------------------------------
+/contracts/out/
+/contracts/cache/
+/contracts/cache_hardhat/
+/contracts/artifacts/
+/contracts/typechain-types/
+/contracts/broadcast/
+/contracts/lib/
+/artifacts/
+/cache/
+/cache_hardhat/
+/typechain-types/
+/broadcast/
+gas-report.txt
+flamegraph.svg
+
+# ------------------------------------------------------------------------------
+# Environment Files & Credentials (Explicitly Excluded at Any Depth)
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+.env.*.local
+
+# Private keys, wallet secrets, mnemonics, and deployment credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mnemonic
+*.secret
+*.credentials
+*.private.json
+secrets/
+.secrets/
+.private/
+keystore/
+.foundry-keystore/
+wallet-secrets*
+deployment-credentials*
+deployer-key*
+service-account*.json
+*-service-account.json
+
+# ------------------------------------------------------------------------------
+# Supabase Local Development Artifacts
+# ------------------------------------------------------------------------------
+.supabase/
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+supabase/.env.*
+supabase/functions/.env
+
+# ------------------------------------------------------------------------------
+# Logs, Caches & Temporary Files
+# ------------------------------------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.eslintcache
+.stylelintcache
+/.cache/
+/tmp/
+/temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ------------------------------------------------------------------------------
+# IDE & Operating System Files
+# ------------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.lnk
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

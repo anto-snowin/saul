@@ -1,0 +1,96 @@
+"use client";
+
+import React from "react";
+import { PortalShell } from "@/components/layout/portal-shell";
+import { useToast } from "@/components/providers/toast-provider";
+import { useSaulState } from "@/hooks/use-saul-state";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Select } from "@/components/ui/input";
+import { shortenAddress } from "@/lib/utils";
+import type { UserRole } from "@/types/saul";
+
+export default function AdminUsersPage() {
+  const { users, notifications, markAllNotificationsRead, reload } = useSaulState();
+  const { toast } = useToast();
+
+  const updateRole = async (userId: string, role: UserRole) => {
+    const res = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "update_user_role", userId, role }),
+    });
+    if (res.ok) {
+      await reload();
+      toast({
+        title: "Role updated",
+        description: `Assigned ${role.toUpperCase()} permission.`,
+        variant: "success",
+      });
+    } else {
+      toast({ title: "Role update failed", variant: "error" });
+    }
+  };
+
+  return (
+    <PortalShell
+      requiredRole="admin"
+      title="User & Role Access Management"
+      subtitle="Manage Investors, Startup Founders, Independent Evaluators, and Administrators."
+      notifications={notifications}
+      onMarkNotificationsRead={markAllNotificationsRead}
+    >
+      <Card className="bg-[#0c1320]">
+        <CardHeader>
+          <CardTitle>Protocol Accounts ({users.length})</CardTitle>
+        </CardHeader>
+        <CardContent className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+              <tr>
+                <th className="py-2.5 pr-4">Name &amp; Organization</th>
+                <th className="py-2.5 px-3">Email</th>
+                <th className="py-2.5 px-3">Wallet</th>
+                <th className="py-2.5 px-3">Role</th>
+                <th className="py-2.5 pl-3">Assign Role</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/80">
+              {users.map((u) => (
+                <tr key={u.id}>
+                  <td className="py-3 pr-4">
+                    <p className="font-semibold text-white">{u.fullName}</p>
+                    <p className="text-slate-400">{u.organization}</p>
+                  </td>
+                  <td className="py-3 px-3 text-slate-300">{u.email}</td>
+                  <td className="py-3 px-3 font-mono text-slate-400">
+                    {shortenAddress(u.walletAddress)}
+                  </td>
+                  <td className="py-3 px-3">
+                    <Badge variant="emerald" className="uppercase">
+                      {u.roles[0]}
+                    </Badge>
+                  </td>
+                  <td className="py-3 pl-3">
+                    <Select
+                      value={u.roles[0]}
+                      onChange={(e) =>
+                        updateRole(u.id, e.target.value as UserRole)
+                      }
+                      className="h-8 w-36 text-xs"
+                    >
+                      <option value="investor">Investor</option>
+                      <option value="founder">Founder</option>
+                      <option value="evaluator">Evaluator</option>
+                      <option value="admin">Admin</option>
+                    </Select>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </CardContent>
+      </Card>
+    </PortalShell>
+  );
+}

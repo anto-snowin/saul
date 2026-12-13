@@ -10,8 +10,8 @@ import { AuthProvider } from "@/components/providers/auth-provider";
 import { ToastProvider } from "@/components/providers/toast-provider";
 
 const saulRainbowTheme = darkTheme({
-  accentColor: "#10b981",
-  accentColorForeground: "#03150e",
+  accentColor: "#B8C2CC",
+  accentColorForeground: "#0B1426",
   borderRadius: "medium",
   fontStack: "system",
   overlayBlur: "small",

@@ -16,7 +16,7 @@ export function Progress({
   return (
     <div
       className={cn(
-        "h-2 w-full overflow-hidden rounded-full bg-slate-800/90",
+        "h-2 w-full overflow-hidden rounded-full bg-[#0B1426] border border-[#64748B]/25",
         className,
       )}
       role="progressbar"
@@ -26,7 +26,7 @@ export function Progress({
     >
       <div
         className={cn(
-          "h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-500",
+          "h-full rounded-full bg-gradient-to-r from-[#64748B] via-[#B8C2CC] to-[#F5F7FA] transition-all duration-500",
           barClassName,
         )}
         style={{ width: `${pct}%` }}

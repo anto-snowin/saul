@@ -10,7 +10,7 @@ export const Input = React.forwardRef<
       type={type}
       ref={ref}
       className={cn(
-        "flex h-10 w-full rounded-lg border border-slate-700/80 bg-[#090e18] px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500/70 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 w-full rounded-lg border border-[#64748B]/45 bg-[#0B1426] px-3 py-2 text-sm text-[#F5F7FA] placeholder:text-[#64748B] focus:border-[#B8C2CC] focus:outline-none focus:ring-2 focus:ring-[#B8C2CC]/20 disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
@@ -27,7 +27,7 @@ export const Textarea = React.forwardRef<
     <textarea
       ref={ref}
       className={cn(
-        "flex min-h-[84px] w-full rounded-lg border border-slate-700/80 bg-[#090e18] px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-500/70 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex min-h-[84px] w-full rounded-lg border border-[#64748B]/45 bg-[#0B1426] px-3 py-2 text-sm text-[#F5F7FA] placeholder:text-[#64748B] focus:border-[#B8C2CC] focus:outline-none focus:ring-2 focus:ring-[#B8C2CC]/20 disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}
@@ -44,7 +44,7 @@ export const Select = React.forwardRef<
     <select
       ref={ref}
       className={cn(
-        "flex h-10 w-full rounded-lg border border-slate-700/80 bg-[#090e18] px-3 py-2 text-sm text-slate-100 focus:border-emerald-500/70 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-10 w-full rounded-lg border border-[#64748B]/45 bg-[#0B1426] px-3 py-2 text-sm text-[#F5F7FA] focus:border-[#B8C2CC] focus:outline-none focus:ring-2 focus:ring-[#B8C2CC]/20 disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}

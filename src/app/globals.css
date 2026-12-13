@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #070a10;
-  --color-foreground: #f4f7fb;
-  --color-card: #0d131f;
-  --color-card-foreground: #f4f7fb;
-  --color-popover: #0e1625;
-  --color-popover-foreground: #f4f7fb;
-  --color-primary: #10b981;
-  --color-primary-foreground: #03150e;
-  --color-accent: #a3e635;
-  --color-accent-foreground: #091403;
-  --color-secondary: #151e30;
-  --color-secondary-foreground: #dbe4f0;
-  --color-muted: #162033;
-  --color-muted-foreground: #94a3b8;
-  --color-border: #1e293b;
-  --color-destructive: #ef4444;
-  --color-warning: #f59e0b;
+  --color-background: #0b1426;
+  --color-foreground: #f5f7fa;
+  --color-card: #17243a;
+  --color-card-foreground: #f5f7fa;
+  --color-popover: #17243a;
+  --color-popover-foreground: #f5f7fa;
+  --color-primary: #b8c2cc;
+  --color-primary-foreground: #0b1426;
+  --color-accent: #f5f7fa;
+  --color-accent-foreground: #0b1426;
+  --color-secondary: #17243a;
+  --color-secondary-foreground: #f5f7fa;
+  --color-muted: #17243a;
+  --color-muted-foreground: #64748b;
+  --color-border: #283852;
+  --color-destructive: #dc2626;
+  --color-warning: #d97706;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
@@ -31,40 +31,38 @@ html {
 }
 
 body {
-  background-color: #070a10;
-  color: #f4f7fb;
+  background-color: #0b1426;
+  color: #f5f7fa;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: hidden;
 }
 
-/* Subtle institutional grid texture */
 .saul-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(100, 116, 139, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-/* Controlled selective glassmorphism */
 .saul-glass {
-  background: rgba(13, 19, 31, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(23, 36, 58, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(184, 194, 204, 0.18);
 }
 
-/* Custom sleek scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #070a10;
+  background: #0b1426;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #17243a;
+  border: 1px solid #283852;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #64748b;
 }

@@ -26,7 +26,7 @@ function useIsClient() {
   );
 }
 
-const CHART_COLORS = ["#10b981", "#a3e635", "#38bdf8", "#f59e0b", "#a855f7"];
+const CHART_COLORS = ["#F5F7FA", "#B8C2CC", "#64748B", "#3B5275", "#1E304F"];
 
 export function PortfolioAllocationChart({
   data,
@@ -34,11 +34,11 @@ export function PortfolioAllocationChart({
   data: Array<{ name: string; value: number }>;
 }) {
   const isClient = useIsClient();
-  if (!isClient) return <div className="h-64 rounded-xl bg-slate-900/50 animate-pulse" />;
+  if (!isClient) return <div className="h-64 rounded-xl bg-[#17243A]/40 animate-pulse" />;
 
   if (data.length === 0) {
     return (
-      <div className="flex h-64 items-center justify-center text-xs text-slate-500">
+      <div className="flex h-64 items-center justify-center text-xs text-[#64748B]">
         No active allocations to chart yet.
       </div>
     );
@@ -65,10 +65,10 @@ export function PortfolioAllocationChart({
           </Pie>
           <Tooltip
             contentStyle={{
-              backgroundColor: "#0c1320",
-              borderColor: "#1e293b",
+              backgroundColor: "#0B1426",
+              borderColor: "#64748B",
               borderRadius: "12px",
-              color: "#f8fafc",
+              color: "#F5F7FA",
               fontSize: "12px",
             }}
             formatter={(val) => formatINR(Number(val ?? 0))}
@@ -85,35 +85,35 @@ export function BudgetUtilizationBarChart({
   data: Array<{ category: string; allocated: number; spent: number }>;
 }) {
   const isClient = useIsClient();
-  if (!isClient) return <div className="h-64 rounded-xl bg-slate-900/50 animate-pulse" />;
+  if (!isClient) return <div className="h-64 rounded-xl bg-[#17243A]/40 animate-pulse" />;
 
   return (
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 12, left: 4, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#253652" />
           <XAxis
             dataKey="category"
-            tick={{ fill: "#94a3b8", fontSize: 11 }}
-            axisLine={{ stroke: "#334155" }}
+            tick={{ fill: "#B8C2CC", fontSize: 11 }}
+            axisLine={{ stroke: "#64748B" }}
           />
           <YAxis
-            tick={{ fill: "#94a3b8", fontSize: 11 }}
-            axisLine={{ stroke: "#334155" }}
+            tick={{ fill: "#B8C2CC", fontSize: 11 }}
+            axisLine={{ stroke: "#64748B" }}
             tickFormatter={(v) => `₹${Math.round(Number(v) / 1000)}k`}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#0c1320",
-              borderColor: "#1e293b",
+              backgroundColor: "#0B1426",
+              borderColor: "#64748B",
               borderRadius: "12px",
-              color: "#f8fafc",
+              color: "#F5F7FA",
               fontSize: "12px",
             }}
             formatter={(val) => formatINR(Number(val ?? 0))}
           />
-          <Bar dataKey="allocated" name="Approved Limit" fill="#1e293b" radius={[6, 6, 0, 0]} />
-          <Bar dataKey="spent" name="Disbursed" fill="#10b981" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="allocated" name="Approved Limit" fill="#1E304F" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="spent" name="Disbursed" fill="#B8C2CC" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -126,34 +126,34 @@ export function VaultCapitalTimelineChart({
   data: Array<{ label: string; deposited: number; locked: number; disbursed: number }>;
 }) {
   const isClient = useIsClient();
-  if (!isClient) return <div className="h-64 rounded-xl bg-slate-900/50 animate-pulse" />;
+  if (!isClient) return <div className="h-64 rounded-xl bg-[#17243A]/40 animate-pulse" />;
 
   return (
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 12, left: 4, bottom: 4 }}>
           <defs>
-            <linearGradient id="saulEmerald" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#10b981" stopOpacity={0.35} />
-              <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+            <linearGradient id="saulPlatinum" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#F5F7FA" stopOpacity={0.35} />
+              <stop offset="95%" stopColor="#F5F7FA" stopOpacity={0} />
             </linearGradient>
-            <linearGradient id="saulSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#38bdf8" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#38bdf8" stopOpacity={0} />
+            <linearGradient id="saulSlate" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#64748B" stopOpacity={0.35} />
+              <stop offset="95%" stopColor="#64748B" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-          <XAxis dataKey="label" tick={{ fill: "#94a3b8", fontSize: 11 }} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#253652" />
+          <XAxis dataKey="label" tick={{ fill: "#B8C2CC", fontSize: 11 }} />
           <YAxis
-            tick={{ fill: "#94a3b8", fontSize: 11 }}
+            tick={{ fill: "#B8C2CC", fontSize: 11 }}
             tickFormatter={(v) => `₹${Math.round(Number(v) / 100000)}L`}
           />
           <Tooltip
             contentStyle={{
-              backgroundColor: "#0c1320",
-              borderColor: "#1e293b",
+              backgroundColor: "#0B1426",
+              borderColor: "#64748B",
               borderRadius: "12px",
-              color: "#f8fafc",
+              color: "#F5F7FA",
               fontSize: "12px",
             }}
             formatter={(val) => formatINR(Number(val ?? 0))}
@@ -162,16 +162,16 @@ export function VaultCapitalTimelineChart({
             type="monotone"
             dataKey="deposited"
             name="Deposited"
-            stroke="#10b981"
-            fill="url(#saulEmerald)"
+            stroke="#F5F7FA"
+            fill="url(#saulPlatinum)"
             strokeWidth={2}
           />
           <Area
             type="monotone"
             dataKey="locked"
             name="Milestone Locked"
-            stroke="#38bdf8"
-            fill="url(#saulSky)"
+            stroke="#64748B"
+            fill="url(#saulSlate)"
             strokeWidth={2}
           />
         </AreaChart>
@@ -179,4 +179,3 @@ export function VaultCapitalTimelineChart({
     </div>
   );
 }
-

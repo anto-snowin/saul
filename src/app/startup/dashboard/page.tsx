@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { ProjectStatusBadge } from "@/components/ui/verification-badge";
 import { BudgetUtilizationBarChart } from "@/components/charts/saul-charts";
+import { MilestoneTower3D } from "@/components/vault/milestone-tower-3d";
 import { formatINR } from "@/lib/utils";
 
 export default function StartupDashboardPage() {
@@ -186,8 +187,9 @@ export default function StartupDashboardPage() {
             </Card>
           </div>
 
-          {/* Budget Utilization Chart + Milestone Timeline */}
+          {/* 3D Milestone Tower + Budget Utilization Chart */}
           <div className="grid gap-6 lg:grid-cols-2">
+            <MilestoneTower3D project={myProject} />
             <Card className="bg-[#0c1320]">
               <CardHeader>
                 <div className="flex items-center justify-between">
@@ -207,8 +209,9 @@ export default function StartupDashboardPage() {
                 <BudgetUtilizationBarChart data={budgetChartData} />
               </CardContent>
             </Card>
+          </div>
 
-            <Card className="bg-[#0c1320]">
+          <Card className="bg-[#0c1320]">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Milestone Execution Timeline</CardTitle>
@@ -223,7 +226,7 @@ export default function StartupDashboardPage() {
                   Deliverables, evaluator review outcomes, and release status
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-3">
+              <CardContent className="grid gap-3 md:grid-cols-3">
                 {myProject.milestones.map((ms) => (
                   <div
                     key={ms.id}
@@ -258,7 +261,6 @@ export default function StartupDashboardPage() {
                 ))}
               </CardContent>
             </Card>
-          </div>
 
           {/* Quick Actions Grid */}
           <div className="grid gap-4 sm:grid-cols-3">

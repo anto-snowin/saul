@@ -4,6 +4,7 @@ import { readStore } from "@/services/persistence/saul-store";
 import { MarketingNavbar } from "@/components/layout/marketing-navbar";
 import { MarketingFooter } from "@/components/layout/marketing-footer";
 import { StartupsBrowser } from "@/components/investor/startups-browser";
+import { AmbientGrid3D } from "@/components/vault/ambient-grid-3d";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -13,10 +14,12 @@ export default async function PublicStartupsPage() {
   const store = await readStore();
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="relative min-h-screen flex flex-col bg-[#05070c]">
+      <AmbientGrid3D className="pointer-events-none fixed inset-0 z-0 opacity-60" />
+      <div className="relative z-10 flex-1 flex flex-col">
       <MarketingNavbar />
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800 pb-6">
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <Badge variant="emerald">Verified Protocol Vaults</Badge>
             <h1 className="mt-2 text-3xl font-bold text-white">
@@ -35,6 +38,7 @@ export default async function PublicStartupsPage() {
         <StartupsBrowser projects={store.projects} basePath="/investor/startups" />
       </main>
       <MarketingFooter />
+      </div>
     </div>
   );
 }

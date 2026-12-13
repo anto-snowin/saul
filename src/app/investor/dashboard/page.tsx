@@ -25,6 +25,7 @@ import {
   PortfolioAllocationChart,
   VaultCapitalTimelineChart,
 } from "@/components/charts/saul-charts";
+import { Portfolio3DScene } from "@/components/charts/portfolio-3d-scene";
 import { TransactionTable } from "@/components/transactions/transaction-table";
 import { formatINR } from "@/lib/utils";
 
@@ -221,6 +222,9 @@ export default function InvestorDashboardPage() {
             );
           })}
         </div>
+
+        {/* 3D Capital Constellation */}
+        <Portfolio3DScene projects={projects} investorId={user?.id} />
 
         {/* Interactive Charts Row */}
         <div className="grid gap-6 lg:grid-cols-3">

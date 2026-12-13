@@ -4,7 +4,7 @@ import { SaulLogo } from "@/components/ui/saul-logo";
 
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-slate-800/80 bg-[#05070c] py-12">
+    <footer className="border-t border-white/[0.08] bg-[#04060b] py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2 space-y-3">

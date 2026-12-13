@@ -21,6 +21,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { AmbientGrid3D } from "@/components/vault/ambient-grid-3d";
 import type { UserRole } from "@/types/saul";
 
 interface DemoAccountSummary {
@@ -167,9 +168,11 @@ export default function LoginPage() {
   const quickProfiles = demoAccounts.filter((d) => featuredDemoIds.has(d.id));
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <MarketingNavbar />
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+    <div className="relative min-h-screen flex flex-col bg-[#05070c]">
+      <AmbientGrid3D className="pointer-events-none fixed inset-0 z-0 opacity-75" />
+      <div className="relative z-10 flex-1 flex flex-col">
+        <MarketingNavbar />
+        <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Badge variant="emerald">Nonce-Verified &amp; Role-Scoped Access</Badge>
@@ -308,6 +311,7 @@ export default function LoginPage() {
         </div>
       </main>
       <MarketingFooter />
+      </div>
     </div>
   );
 }

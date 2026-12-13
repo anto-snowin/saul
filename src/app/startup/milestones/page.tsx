@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { VerificationBadge } from "@/components/ui/verification-badge";
+import { MilestoneTower3D } from "@/components/vault/milestone-tower-3d";
 import { formatDateTime, formatINR } from "@/lib/utils";
 
 export default function StartupMilestonesPage() {
@@ -48,6 +49,8 @@ export default function StartupMilestonesPage() {
               </Button>
             </Link>
           </div>
+
+          <MilestoneTower3D project={project} />
 
           <div className="space-y-4">
             {project.milestones.map((ms) => {

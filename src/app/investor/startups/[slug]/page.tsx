@@ -20,6 +20,7 @@ import {
   VerificationBadge,
 } from "@/components/ui/verification-badge";
 import { InvestModal } from "@/components/modals/invest-modal";
+import { ProjectVault3D } from "@/components/vault/project-vault-3d";
 import { TransactionTable } from "@/components/transactions/transaction-table";
 import { formatINR, shortenAddress } from "@/lib/utils";
 
@@ -142,7 +143,8 @@ export default function InvestorStartupDetailPage() {
                   {shortenAddress(project.vault.contractAddress)}
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-3 text-xs">
+              <CardContent className="space-y-4 text-xs">
+                <ProjectVault3D project={project} />
                 <Progress
                   value={project.vault.depositedCapital}
                   max={project.fundingTarget}

@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ContractStatusCard } from "@/components/wallet/contract-status-card";
+import { ProjectVault3D } from "@/components/vault/project-vault-3d";
 import { formatINR, shortenAddress } from "@/lib/utils";
 
 export default function InvestorVaultsPage() {
@@ -62,7 +63,8 @@ export default function InvestorVaultsPage() {
                   )}
                 </div>
               </CardHeader>
-              <CardContent className="space-y-3 text-xs">
+              <CardContent className="space-y-4 text-xs">
+                <ProjectVault3D project={p} />
                 <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-[#080d16] p-3">
                   <div>
                     <p className="text-slate-400">Deposited Capital</p>

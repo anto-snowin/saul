@@ -1,9 +1,12 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
-  test("Landing page renders hero, animated vault flow, featured startups, and navigates cleanly", async ({
+  test("Landing page renders hero, Three.js 3D vault, featured startups, and navigates cleanly", async ({
     page,
   }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+
     await page.goto("/");
     await expect(
       page.getByRole("heading", { name: /Capital That Moves/i }),
@@ -11,6 +14,11 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
     await expect(page.getByText("MediCore AI").first()).toBeVisible();
     await expect(page.getByText("GreenGrid").first()).toBeVisible();
     await expect(page.getByText("EduBridge").first()).toBeVisible();
+
+    // Verify 3D vault stage switching works without runtime errors
+    await page.getByRole("button", { name: /Conditional Loan/i }).click();
+    await expect(page.getByText(/Dev ₹80k/i)).toBeVisible();
+    expect(errors).toEqual([]);
 
     // Check no horizontal overflow on desktop or mobile
     const hasOverflow = await page.evaluate(

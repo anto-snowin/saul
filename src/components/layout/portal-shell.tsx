@@ -133,18 +133,18 @@ export function PortalShell({
   };
 
   return (
-    <div className="min-h-screen flex bg-[#070a10] text-slate-100">
+    <div className="min-h-screen flex bg-[#0B1426] text-[#F5F7FA]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-slate-800/80 bg-[#080c15]">
-        <div className="flex h-16 items-center px-5 border-b border-slate-800/80">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#64748B]/25 bg-[#0E182D]">
+        <div className="flex h-16 items-center px-5 border-b border-[#64748B]/25">
           <Link href="/">
             <SaulLogo />
           </Link>
         </div>
 
-        <div className="px-4 py-3 border-b border-slate-800/60">
+        <div className="px-4 py-3 border-b border-[#64748B]/20">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
               Portal Workspace
             </span>
             <Badge variant="emerald" className="capitalize">
@@ -153,15 +153,15 @@ export function PortalShell({
           </div>
           {user ? (
             <div className="mt-2">
-              <p className="text-xs font-semibold text-white truncate">
+              <p className="text-xs font-semibold text-[#F5F7FA] truncate">
                 {user.fullName}
               </p>
               {activeRole === "investor" ? (
-                <p className="mt-0.5 font-mono text-[11px] text-lime-300">
+                <p className="mt-0.5 font-mono text-[11px] text-[#B8C2CC]">
                   Wallet Balance: {formatINR(user.mockStablecoinBalance)} sINR
                 </p>
               ) : (
-                <p className="mt-0.5 text-[11px] text-slate-400 truncate">
+                <p className="mt-0.5 text-[11px] text-[#64748B] truncate">
                   {user.organization}
                 </p>
               )}
@@ -182,8 +182,8 @@ export function PortalShell({
                 href={item.href}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
                   active
-                    ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                    : "text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                    ? "bg-[#17243A] text-[#F5F7FA] border border-[#B8C2CC]/35"
+                    : "text-[#B8C2CC]/75 hover:bg-[#17243A]/60 hover:text-[#F5F7FA]"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -193,8 +193,8 @@ export function PortalShell({
           })}
         </nav>
 
-        <div className="border-t border-slate-800/80 p-3 space-y-2">
-          <p className="px-2 font-mono text-[10px] uppercase tracking-wider text-slate-500">
+        <div className="border-t border-[#64748B]/25 p-3 space-y-2">
+          <p className="px-2 font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
             Switch Portal
           </p>
           <div className="grid grid-cols-2 gap-1.5">
@@ -210,8 +210,8 @@ export function PortalShell({
                     href={dest}
                     className={`rounded-lg border px-2 py-1.5 text-center text-[11px] font-medium capitalize transition-colors ${
                       requiredRole === role
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
-                        : "border-slate-800 text-slate-400 hover:text-white"
+                        ? "border-[#B8C2CC]/50 bg-[#17243A] text-[#F5F7FA]"
+                        : "border-[#64748B]/30 text-[#B8C2CC]/75 hover:text-[#F5F7FA]"
                     }`}
                   >
                     {role}
@@ -230,13 +230,13 @@ export function PortalShell({
             className="fixed inset-0 bg-black/70"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 flex-col bg-[#080c15] border-r border-slate-800">
-            <div className="flex h-16 items-center justify-between px-4 border-b border-slate-800">
+          <aside className="relative z-10 flex w-72 flex-col bg-[#0E182D] border-r border-[#64748B]/30">
+            <div className="flex h-16 items-center justify-between px-4 border-b border-[#64748B]/25">
               <SaulLogo />
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
-                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800"
+                className="rounded-lg p-1.5 text-[#B8C2CC] hover:bg-[#17243A]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -252,8 +252,8 @@ export function PortalShell({
                     onClick={() => setSidebarOpen(false)}
                     className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${
                       active
-                        ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                        : "text-slate-400 hover:bg-slate-800/60 hover:text-slate-100"
+                        ? "bg-[#17243A] text-[#F5F7FA] border border-[#B8C2CC]/35"
+                        : "text-[#B8C2CC]/75 hover:bg-[#17243A]/60 hover:text-[#F5F7FA]"
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
@@ -268,22 +268,22 @@ export function PortalShell({
 
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-800/80 bg-[#070a10]/90 px-4 sm:px-6 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#64748B]/25 bg-[#0B1426]/90 px-4 sm:px-6 backdrop-blur-xl">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden rounded-lg border border-slate-800 p-2 text-slate-300 hover:bg-slate-800"
+              className="lg:hidden rounded-lg border border-[#64748B]/40 p-2 text-[#B8C2CC] hover:bg-[#17243A]"
               aria-label="Open portal navigation"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-base sm:text-lg font-bold text-white truncate">
+              <h1 className="text-base sm:text-lg font-bold text-[#F5F7FA] truncate">
                 {title}
               </h1>
               {subtitle ? (
-                <p className="hidden sm:block text-xs text-slate-400 truncate">
+                <p className="hidden sm:block text-xs text-[#64748B] truncate">
                   {subtitle}
                 </p>
               ) : null}
@@ -291,7 +291,7 @@ export function PortalShell({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <Badge variant="amber" className="hidden xl:inline-flex">
+            <Badge variant="slate" className="hidden xl:inline-flex">
               Simulated Demo Ledger
             </Badge>
 
@@ -299,28 +299,28 @@ export function PortalShell({
               <button
                 type="button"
                 onClick={() => setNotifOpen((o) => !o)}
-                className="relative rounded-lg border border-slate-800 bg-[#0c1320] p-2 text-slate-300 hover:border-slate-700 hover:text-white cursor-pointer"
+                className="relative rounded-lg border border-[#64748B]/40 bg-[#17243A] p-2 text-[#B8C2CC] hover:border-[#B8C2CC] hover:text-[#F5F7FA] cursor-pointer"
                 aria-label="Notifications"
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 ? (
-                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 text-[10px] font-bold text-slate-950">
+                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#F5F7FA] text-[10px] font-bold text-[#0B1426]">
                     {unreadCount}
                   </span>
                 ) : null}
               </button>
 
               {notifOpen ? (
-                <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-slate-700/80 bg-[#0c1320] p-3 shadow-2xl z-50">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <span className="text-xs font-semibold text-white">
+                <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-[#64748B]/45 bg-[#17243A] p-3 shadow-2xl z-50">
+                  <div className="flex items-center justify-between border-b border-[#64748B]/30 pb-2">
+                    <span className="text-xs font-semibold text-[#F5F7FA]">
                       Protocol Notifications
                     </span>
                     {onMarkNotificationsRead && unreadCount > 0 ? (
                       <button
                         type="button"
                         onClick={() => onMarkNotificationsRead()}
-                        className="text-[11px] text-emerald-400 hover:underline cursor-pointer"
+                        className="text-[11px] text-[#F5F7FA] hover:underline cursor-pointer"
                       >
                         Mark all read
                       </button>
@@ -328,7 +328,7 @@ export function PortalShell({
                   </div>
                   <div className="mt-2 max-h-64 overflow-y-auto space-y-2">
                     {notifications.length === 0 ? (
-                      <p className="py-4 text-center text-xs text-slate-500">
+                      <p className="py-4 text-center text-xs text-[#64748B]">
                         No notifications for this account.
                       </p>
                     ) : (
@@ -337,15 +337,15 @@ export function PortalShell({
                           key={n.id}
                           className={`rounded-xl border p-2.5 text-xs ${
                             n.isRead
-                              ? "border-slate-800 bg-slate-900/40 text-slate-400"
-                              : "border-emerald-500/30 bg-emerald-500/5 text-slate-200"
+                              ? "border-[#64748B]/25 bg-[#0B1426]/60 text-[#64748B]"
+                              : "border-[#B8C2CC]/40 bg-[#0B1426] text-[#F5F7FA]"
                           }`}
                         >
                           <p className="font-semibold">{n.title}</p>
                           <p className="mt-1 text-[11px] opacity-85">
                             {n.message}
                           </p>
-                          <p className="mt-1 font-mono text-[10px] text-slate-500">
+                          <p className="mt-1 font-mono text-[10px] text-[#64748B]">
                             {formatDateTime(n.createdAt)}
                           </p>
                         </div>
@@ -363,15 +363,15 @@ export function PortalShell({
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           {loading ? (
             <div className="space-y-4">
-              <div className="h-24 rounded-2xl bg-slate-800/40 animate-pulse" />
+              <div className="h-24 rounded-2xl bg-[#17243A]/60 animate-pulse" />
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="h-32 rounded-2xl bg-slate-800/40 animate-pulse" />
-                <div className="h-32 rounded-2xl bg-slate-800/40 animate-pulse" />
-                <div className="h-32 rounded-2xl bg-slate-800/40 animate-pulse" />
+                <div className="h-32 rounded-2xl bg-[#17243A]/60 animate-pulse" />
+                <div className="h-32 rounded-2xl bg-[#17243A]/60 animate-pulse" />
+                <div className="h-32 rounded-2xl bg-[#17243A]/60 animate-pulse" />
               </div>
             </div>
           ) : !hasAccess ? (
-            <Card className="mx-auto max-w-xl border-amber-500/30 bg-[#0c1320] p-6 sm:p-8 text-center space-y-4">
+            <Card className="mx-auto max-w-xl border-[#B8C2CC]/30 bg-[#17243A] p-6 sm:p-8 text-center space-y-4">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-300">
                 <Lock className="h-6 w-6" />
               </div>

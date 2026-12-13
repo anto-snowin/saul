@@ -29,7 +29,7 @@ export function MarketingNavbar() {
           : "/investor/dashboard";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#05070c]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-[#64748B]/25 bg-[#0B1426]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0">
           <SaulLogo />
@@ -40,7 +40,7 @@ export function MarketingNavbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-slate-300 hover:text-emerald-300 transition-colors"
+              className="text-sm font-medium text-[#B8C2CC] hover:text-[#F5F7FA] transition-colors"
             >
               {item.label}
             </Link>
@@ -51,7 +51,7 @@ export function MarketingNavbar() {
           {activeRole ? (
             <Link
               href={portalHref}
-              className="rounded-lg border border-lime-400/30 bg-lime-400/10 px-3 py-1.5 text-xs font-semibold text-lime-300 hover:bg-lime-400/20 transition-colors"
+              className="rounded-lg border border-[#B8C2CC]/35 bg-[#17243A] px-3 py-1.5 text-xs font-semibold text-[#F5F7FA] hover:border-[#F5F7FA]/60 transition-colors"
             >
               Open {activeRole} workspace
             </Link>
@@ -62,7 +62,7 @@ export function MarketingNavbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex lg:hidden items-center justify-center rounded-lg border border-slate-800 p-2 text-slate-300 hover:bg-slate-800"
+          className="inline-flex lg:hidden items-center justify-center rounded-lg border border-[#64748B]/40 p-2 text-[#B8C2CC] hover:bg-[#17243A]"
           aria-label="Toggle navigation"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -70,19 +70,19 @@ export function MarketingNavbar() {
       </div>
 
       {mobileOpen ? (
-        <div className="border-t border-slate-800 bg-[#0a0f1a] px-4 py-4 lg:hidden">
+        <div className="border-t border-[#64748B]/30 bg-[#17243A] px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-[#F5F7FA] hover:bg-[#0B1426]/60"
               >
                 {item.label}
               </Link>
             ))}
-            <div className="pt-2 border-t border-slate-800">
+            <div className="pt-2 border-t border-[#64748B]/30">
               <WalletStatusControl />
             </div>
           </div>

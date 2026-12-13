@@ -8,6 +8,7 @@ import { useSaulState } from "@/hooks/use-saul-state";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ContractStatusCard } from "@/components/wallet/contract-status-card";
 import { formatINR, shortenAddress } from "@/lib/utils";
 
 export default function InvestorVaultsPage() {
@@ -21,7 +22,9 @@ export default function InvestorVaultsPage() {
       notifications={notifications}
       onMarkNotificationsRead={markAllNotificationsRead}
     >
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="space-y-6">
+        <ContractStatusCard />
+        <div className="grid gap-6 lg:grid-cols-2">
         {projects.map((p) => {
           const v = p.vault;
           const partitionedSum =
@@ -116,6 +119,7 @@ export default function InvestorVaultsPage() {
             </Card>
           );
         })}
+        </div>
       </div>
     </PortalShell>
   );

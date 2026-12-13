@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ContractStatusCard } from "@/components/wallet/contract-status-card";
 
 export default function AdminSettingsPage() {
   const { protocolConfig, notifications, markAllNotificationsRead, reload } =
@@ -61,7 +62,8 @@ export default function AdminSettingsPage() {
       notifications={notifications}
       onMarkNotificationsRead={markAllNotificationsRead}
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="space-y-6">
+        <div className="grid gap-6 md:grid-cols-2">
         <Card className="bg-[#0c1320]">
           <CardHeader>
             <CardTitle>Governance &amp; Circuit-Breaker Parameters</CardTitle>
@@ -139,6 +141,8 @@ export default function AdminSettingsPage() {
             </div>
           </CardContent>
         </Card>
+        </div>
+        <ContractStatusCard />
       </div>
     </PortalShell>
   );

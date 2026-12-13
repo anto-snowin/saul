@@ -109,11 +109,20 @@ docs/                  # Architecture, financial model, smart contracts, securit
    npm run dev
    ```
    Open [http://localhost:3000](http://localhost:3000).
-4. **Run verification checks:**
+4. **Run verification & smart-contract checks:**
    ```bash
    npm run typecheck
+   npm run lint
    npm test
+   npm run contracts:compile
+   npm run contracts:test
    npm run build
+   ```
+
+5. **Deploy smart contracts to Base Sepolia (optional):**
+   Set `BASE_SEPOLIA_RPC_URL` and `DEPLOYER_PRIVATE_KEY` in `.env.local`, then run:
+   ```bash
+   npm --prefix contracts run deploy:base-sepolia
    ```
 
 ---
@@ -122,3 +131,6 @@ docs/                  # Architecture, financial model, smart contracts, securit
 
 - [System Architecture](docs/architecture.md)
 - [Financial & Accounting Model](docs/financial-model.md)
+- [Smart Contract Architecture](docs/smart-contracts.md)
+- [Security & Financial Safety](docs/security.md)
+- [API Reference](docs/api.md)

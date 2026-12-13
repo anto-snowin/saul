@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from "vitest";
+import { describe, expect, it, beforeEach, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { resetStoreToSeed, readStore } from "./persistence/saul-store";
 import { encodeSessionToken } from "@/lib/auth/session";

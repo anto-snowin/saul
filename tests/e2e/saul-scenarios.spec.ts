@@ -31,6 +31,12 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
     await expect(
       page.getByRole("heading", { name: /Explore Startups on SAUL/i }),
     ).toBeVisible();
+
+    await page.goto("/how-it-works");
+    await expect(
+      page.getByRole("heading", { name: /How SAUL Balances/i }),
+    ).toBeVisible();
+    expect(errors).toEqual([]);
   });
 
   test("Demo role sign-in, investor vault modal, startup expenses, evaluator desk, and admin portal work end-to-end", async ({
@@ -58,16 +64,22 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
     await expect(page.getByText(/Mandatory Financial Risk/i)).toBeVisible();
     await page.getByRole("button", { name: "Cancel" }).or(page.locator("button:has-text('Back')")).first().click();
 
-    // Navigate to Investor Governance
+    // Navigate to Investor Vaults (3D Vault Inspector) & Governance
+    await page.goto("/investor/vaults");
+    await expect(
+      page.getByRole("heading", { name: /Segregated Project Investment Vaults/i }),
+    ).toBeVisible();
+
     await page.goto("/investor/governance");
     await expect(
       page.getByText(/Open Milestone Release Ballots/i),
     ).toBeVisible();
 
-    // Switch to Startup Founder portal
+    // Switch to Startup Founder portal & 3D Milestone Gate Tower
     await page.goto("/login");
     await page.getByRole("button", { name: /Dr\. Aditi Sharma/i }).click();
     await expect(page).toHaveURL(/\/startup\/dashboard/);
+    await expect(page.getByText(/3D Milestone Gate Tower/i)).toBeVisible();
     await expect(
       page.getByText(/Conditional Budget Utilization/i),
     ).toBeVisible();

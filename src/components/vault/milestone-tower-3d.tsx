@@ -46,45 +46,42 @@ export function MilestoneTower3D({ project }: { project: StartupProject }) {
     controls.enablePan = false;
     controls.enableDamping = true;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.55;
+    controls.autoRotateSpeed = 0.5;
 
-    scene.add(new THREE.AmbientLight(0xdbeafe, 0.8));
-    const keyLight = new THREE.DirectionalLight(0x10b981, 2.1);
+    scene.add(new THREE.AmbientLight(0xf5f7fa, 0.8));
+    const keyLight = new THREE.DirectionalLight(0xf5f7fa, 2.2);
     keyLight.position.set(5, 8, 5);
     scene.add(keyLight);
-    const skyLight = new THREE.DirectionalLight(0x38bdf8, 1.5);
-    skyLight.position.set(-5, 4, -4);
-    scene.add(skyLight);
+    const rimLight = new THREE.DirectionalLight(0xb8c2cc, 1.5);
+    rimLight.position.set(-5, 4, -4);
+    scene.add(rimLight);
 
     const tower = new THREE.Group();
     scene.add(tower);
 
-    // Central verification spine
     const spine = new THREE.Mesh(
       new THREE.CylinderGeometry(0.08, 0.08, 3.2, 16),
       new THREE.MeshStandardMaterial({
-        color: 0x1e293b,
+        color: 0x64748b,
         metalness: 0.9,
         roughness: 0.2,
       }),
     );
     tower.add(spine);
 
-    // Base stratum: Conditional Initial Loan
     const baseDisc = new THREE.Mesh(
       new THREE.CylinderGeometry(1.25, 1.32, 0.28, 8),
       new THREE.MeshStandardMaterial({
-        color: 0x10b981,
-        emissive: 0x059669,
-        emissiveIntensity: 0.65,
-        metalness: 0.5,
-        roughness: 0.25,
+        color: 0xb8c2cc,
+        emissive: 0x17243a,
+        emissiveIntensity: 0.45,
+        metalness: 0.78,
+        roughness: 0.2,
       }),
     );
     baseDisc.position.y = -1.15;
     tower.add(baseDisc);
 
-    // Ascending Milestone Plates + Security Gate Rings
     const gates: Array<{ ring: THREE.Mesh; plate: THREE.Mesh; speed: number }> = [];
     const msCount = Math.max(project.milestones.length, 1);
 
@@ -96,23 +93,23 @@ export function MilestoneTower3D({ project }: { project: StartupProject }) {
         ms.status === "disputed" || ms.status === "evaluator_rejected";
 
       const color = released
-        ? 0xa3e635
+        ? 0xf5f7fa
         : voting
-          ? 0x10b981
+          ? 0xb8c2cc
           : disputed
-            ? 0xf43f5e
-            : 0x38bdf8;
+            ? 0xe11d48
+            : 0x64748b;
 
       const plate = new THREE.Mesh(
         new THREE.CylinderGeometry(1.05 - idx * 0.1, 1.05 - idx * 0.1, 0.22, 8),
         new THREE.MeshStandardMaterial({
           color,
-          emissive: color,
-          emissiveIntensity: released || voting ? 0.8 : 0.25,
-          metalness: 0.5,
-          roughness: 0.22,
+          emissive: 0x17243a,
+          emissiveIntensity: released || voting ? 0.55 : 0.2,
+          metalness: 0.72,
+          roughness: 0.2,
           transparent: true,
-          opacity: released || voting ? 0.95 : 0.65,
+          opacity: released || voting ? 0.96 : 0.65,
         }),
       );
       plate.position.y = y;
@@ -123,7 +120,7 @@ export function MilestoneTower3D({ project }: { project: StartupProject }) {
         new THREE.MeshBasicMaterial({
           color,
           transparent: true,
-          opacity: released ? 0.85 : 0.35,
+          opacity: released ? 0.88 : 0.35,
         }),
       );
       ring.position.y = y;
@@ -133,7 +130,7 @@ export function MilestoneTower3D({ project }: { project: StartupProject }) {
       gates.push({
         ring,
         plate,
-        speed: voting ? 0.9 : released ? 0.25 : 0.45,
+        speed: voting ? 0.85 : released ? 0.24 : 0.42,
       });
     });
 
@@ -171,17 +168,17 @@ export function MilestoneTower3D({ project }: { project: StartupProject }) {
   }, [project]);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#080c15] p-5">
+    <div className="rounded-2xl border border-[#64748B]/30 bg-[#17243A]/60 p-5">
       <div className="flex items-center justify-between">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-sky-400">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-[#B8C2CC]">
             3D Milestone Gate Tower
           </p>
-          <p className="text-sm font-semibold text-white">
+          <p className="text-sm font-semibold text-[#F5F7FA]">
             {project.startupName} Tranche Progression
           </p>
         </div>
-        <span className="font-mono text-[11px] text-slate-400">
+        <span className="font-mono text-[11px] text-[#B8C2CC]">
           Target: {formatINR(project.fundingTarget)}
         </span>
       </div>
@@ -194,17 +191,17 @@ export function MilestoneTower3D({ project }: { project: StartupProject }) {
             aria-label="3D Milestone Gate Tower"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-xs text-slate-400">
+          <div className="flex h-full items-center justify-center text-xs text-[#B8C2CC]">
             Milestone Gate Tower ({project.milestones.length} Tranches)
           </div>
         )}
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-3 border-t border-white/10 pt-3 text-[11px] text-slate-400">
+      <div className="mt-2 flex flex-wrap gap-3 border-t border-[#64748B]/30 pt-3 text-[11px] text-[#B8C2CC]">
         {project.milestones.map((m) => (
           <span key={m.id} className="font-mono">
             M{m.sequenceNumber}:{" "}
-            <strong className="text-slate-200">
+            <strong className="text-[#F5F7FA]">
               {formatINR(m.budgetAllocation, { compact: true })}
             </strong>{" "}
             ({m.status.replace(/_/g, " ")})

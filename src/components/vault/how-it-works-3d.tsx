@@ -10,7 +10,7 @@ export function HowItWorks3DShowcase() {
   const [stage, setStage] = useState<VaultStageIndex>(0);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#070b13] p-4 sm:p-6">
+    <div className="rounded-2xl border border-[#64748B]/30 bg-[#17243A]/45 p-4 sm:p-6">
       <Vault3DScene activeStage={stage} onSelectStage={setStage} />
     </div>
   );

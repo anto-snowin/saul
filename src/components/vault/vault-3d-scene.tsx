@@ -81,7 +81,7 @@ export function Vault3DScene({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.22;
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -89,7 +89,6 @@ export function Vault3DScene({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     camera.position.set(5.4, 2.8, 6.2);
 
@@ -99,54 +98,53 @@ export function Vault3DScene({
     controls.enableDamping = true;
     controls.dampingFactor = 0.055;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.65;
+    controls.autoRotateSpeed = 0.58;
     controls.minPolarAngle = Math.PI / 4.2;
     controls.maxPolarAngle = Math.PI / 1.85;
 
-    // Lighting
-    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.7);
+    // Corporate Platinum & Navy Studio Lighting
+    const ambientLight = new THREE.AmbientLight(0xf5f7fa, 0.78);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0x10b981, 2.4);
+    const keyLight = new THREE.DirectionalLight(0xf5f7fa, 2.5);
     keyLight.position.set(6, 8, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.8);
+    const rimLight = new THREE.DirectionalLight(0xb8c2cc, 1.9);
     rimLight.position.set(-7, 3, -5);
     scene.add(rimLight);
 
-    const coreLight = new THREE.PointLight(0xa3e635, 3.2, 12);
+    const coreLight = new THREE.PointLight(0xb8c2cc, 2.8, 12);
     coreLight.position.set(0, 0.2, 0);
     scene.add(coreLight);
 
-    // Master Sculpture Group
     const vaultGroup = new THREE.Group();
     scene.add(vaultGroup);
 
-    // 1. Base Architectural Plinth Rings
-    const darkMetalMat = new THREE.MeshStandardMaterial({
-      color: 0x0f172a,
+    // 1. Deep Steel Navy Plinth & Platinum Calibration Rings
+    const navyMetalMat = new THREE.MeshStandardMaterial({
+      color: 0x17243a,
       metalness: 0.88,
       roughness: 0.24,
     });
-    const trimEmeraldMat = new THREE.MeshStandardMaterial({
-      color: 0x10b981,
-      emissive: 0x059669,
-      emissiveIntensity: 0.85,
-      metalness: 0.7,
-      roughness: 0.2,
+    const platinumTrimMat = new THREE.MeshStandardMaterial({
+      color: 0xb8c2cc,
+      emissive: 0x64748b,
+      emissiveIntensity: 0.45,
+      metalness: 0.92,
+      roughness: 0.16,
     });
 
     const basePlinth = new THREE.Mesh(
       new THREE.CylinderGeometry(2.15, 2.35, 0.16, 48),
-      darkMetalMat,
+      navyMetalMat,
     );
     basePlinth.position.y = -1.7;
     vaultGroup.add(basePlinth);
 
     const baseGlowRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.22, 0.022, 16, 96),
-      trimEmeraldMat,
+      platinumTrimMat,
     );
     baseGlowRing.rotation.x = Math.PI / 2;
     baseGlowRing.position.y = -1.61;
@@ -155,25 +153,25 @@ export function Vault3DScene({
     const outerCalibrationRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.85, 0.014, 12, 120),
       new THREE.MeshBasicMaterial({
-        color: 0x334155,
+        color: 0x64748b,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.48,
       }),
     );
     outerCalibrationRing.rotation.x = Math.PI / 2;
     outerCalibrationRing.position.y = -1.65;
     vaultGroup.add(outerCalibrationRing);
 
-    // 2. Translucent Octagonal Glass Containment Chamber
+    // 2. Translucent Midnight Navy Architectural Glass Chamber
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x0b1f24,
-      metalness: 0.08,
-      roughness: 0.12,
-      transmission: 0.58,
+      color: 0x0b1426,
+      metalness: 0.12,
+      roughness: 0.1,
+      transmission: 0.56,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.46,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
+      clearcoatRoughness: 0.06,
       side: THREE.DoubleSide,
     });
     const vaultShell = new THREE.Mesh(
@@ -183,27 +181,25 @@ export function Vault3DScene({
     vaultShell.position.y = -0.05;
     vaultGroup.add(vaultShell);
 
-    // Wireframe architectural ribs on chamber
     const shellEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.CylinderGeometry(1.58, 1.58, 3.08, 8)),
       new THREE.LineBasicMaterial({
-        color: 0x10b981,
+        color: 0xb8c2cc,
         transparent: true,
-        opacity: 0.28,
+        opacity: 0.34,
       }),
     );
     shellEdges.position.y = -0.05;
     vaultGroup.add(shellEdges);
 
-    // 3. Dual Gimbal Security Rings (Accountability Locks)
-    const gimbalMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
-      metalness: 0.9,
-      roughness: 0.18,
-    });
+    // 3. Brushed Platinum & Steel Gimbal Locks
     const gimbalRingA = new THREE.Mesh(
       new THREE.TorusGeometry(2.25, 0.036, 16, 100),
-      gimbalMat,
+      new THREE.MeshStandardMaterial({
+        color: 0xb8c2cc,
+        metalness: 0.94,
+        roughness: 0.16,
+      }),
     );
     gimbalRingA.rotation.x = Math.PI / 3;
     vaultGroup.add(gimbalRingA);
@@ -211,22 +207,22 @@ export function Vault3DScene({
     const gimbalRingB = new THREE.Mesh(
       new THREE.TorusGeometry(2.48, 0.025, 16, 100),
       new THREE.MeshStandardMaterial({
-        color: 0x38bdf8,
-        emissive: 0x0284c7,
+        color: 0x64748b,
+        emissive: 0x17243a,
         emissiveIntensity: 0.5,
-        metalness: 0.8,
-        roughness: 0.25,
+        metalness: 0.85,
+        roughness: 0.22,
       }),
     );
     gimbalRingB.rotation.y = Math.PI / 4;
     vaultGroup.add(gimbalRingB);
 
-    // 4. Four Internal Capital Strata (Conditional ₹2L + M1 ₹2L + M2 ₹3L + M3 ₹3L)
+    // 4. Four Internal Capital Strata (Platinum / Alabaster / Steel Navy)
     const strataSpecs = [
-      { y: -1.0, radius: 1.12, height: 0.34, color: 0x10b981, emissive: 0x059669 }, // Conditional 2L
-      { y: -0.3, radius: 0.98, height: 0.28, color: 0x38bdf8, emissive: 0x0284c7 }, // M1 2L
-      { y: 0.36, radius: 0.92, height: 0.34, color: 0x38bdf8, emissive: 0x0369a1 }, // M2 3L
-      { y: 1.02, radius: 0.84, height: 0.34, color: 0xa3e635, emissive: 0x65a30d }, // M3 3L
+      { y: -1.0, radius: 1.12, height: 0.34, color: 0xf5f7fa, emissive: 0x64748b },
+      { y: -0.3, radius: 0.98, height: 0.28, color: 0xb8c2cc, emissive: 0x475569 },
+      { y: 0.36, radius: 0.92, height: 0.34, color: 0xb8c2cc, emissive: 0x334155 },
+      { y: 1.02, radius: 0.84, height: 0.34, color: 0xf5f7fa, emissive: 0x64748b },
     ];
     const strataMeshes: THREE.Mesh[] = [];
     const strataMats: THREE.MeshStandardMaterial[] = [];
@@ -235,11 +231,11 @@ export function Vault3DScene({
       const mat = new THREE.MeshStandardMaterial({
         color: spec.color,
         emissive: spec.emissive,
-        emissiveIntensity: 0.65,
-        metalness: 0.45,
-        roughness: 0.22,
+        emissiveIntensity: 0.45,
+        metalness: 0.72,
+        roughness: 0.2,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.94,
       });
       const mesh = new THREE.Mesh(
         new THREE.CylinderGeometry(spec.radius, spec.radius, spec.height, 8),
@@ -251,17 +247,17 @@ export function Vault3DScene({
       strataMats.push(mat);
     });
 
-    // 4 Orbiting Budget Cubes around Conditional Loan layer (Dev, Infra, Testing, Ops)
+    // 4 Orbiting Budget Cubes (Dev, Infra, Testing, Ops)
     const budgetOrbitGroup = new THREE.Group();
     budgetOrbitGroup.position.y = -1.0;
     vaultGroup.add(budgetOrbitGroup);
 
     const budgetCubeMat = new THREE.MeshStandardMaterial({
-      color: 0xa3e635,
-      emissive: 0x4d7c0f,
-      emissiveIntensity: 0.9,
-      metalness: 0.6,
-      roughness: 0.2,
+      color: 0xf5f7fa,
+      emissive: 0x64748b,
+      emissiveIntensity: 0.55,
+      metalness: 0.85,
+      roughness: 0.16,
     });
     for (let i = 0; i < 4; i++) {
       const angle = (i * Math.PI) / 2;
@@ -273,43 +269,39 @@ export function Vault3DScene({
       budgetOrbitGroup.add(cube);
     }
 
-    // 5. Curved Capital Flow Conduits & Flowing Energy Particles
+    // 5. Platinum & Steel Conduits
     const curveSpecs = [
       {
-        // Investor inbound -> Vault
         points: [
           new THREE.Vector3(-4.2, 0.8, 1.4),
           new THREE.Vector3(-2.6, 0.4, 0.9),
           new THREE.Vector3(-1.3, -0.2, 0.2),
         ],
-        color: 0x10b981,
+        color: 0xf5f7fa,
       },
       {
-        // Conditional 2L -> Approved Vendor execution
         points: [
           new THREE.Vector3(1.1, -1.0, 0.2),
           new THREE.Vector3(2.4, -1.1, 0.9),
           new THREE.Vector3(3.8, -0.7, 1.5),
         ],
-        color: 0xa3e635,
+        color: 0xb8c2cc,
       },
       {
-        // Milestone gated release -> Startup Growth
         points: [
           new THREE.Vector3(0.95, 0.4, -0.3),
           new THREE.Vector3(2.5, 0.8, -0.9),
           new THREE.Vector3(4.0, 1.2, -1.2),
         ],
-        color: 0x38bdf8,
+        color: 0xf5f7fa,
       },
       {
-        // Failure Refund / Settlement Return Arc
         points: [
           new THREE.Vector3(0.0, 1.35, 0.5),
           new THREE.Vector3(-1.9, 1.85, 1.2),
           new THREE.Vector3(-3.9, 1.1, 1.4),
         ],
-        color: 0xf59e0b,
+        color: 0x64748b,
       },
     ];
 
@@ -324,7 +316,7 @@ export function Vault3DScene({
       const tubeMat = new THREE.MeshBasicMaterial({
         color: spec.color,
         transparent: true,
-        opacity: 0.28,
+        opacity: 0.25,
       });
       const tube = new THREE.Mesh(
         new THREE.TubeGeometry(curve, 36, 0.018, 8, false),
@@ -335,7 +327,7 @@ export function Vault3DScene({
 
       for (let j = 0; j < 3; j++) {
         const orb = new THREE.Mesh(
-          new THREE.SphereGeometry(0.058, 12, 12),
+          new THREE.SphereGeometry(0.056, 12, 12),
           new THREE.MeshBasicMaterial({ color: spec.color }),
         );
         vaultGroup.add(orb);
@@ -343,8 +335,8 @@ export function Vault3DScene({
       }
     });
 
-    // 6. Subtle Ambient Spatial Particles
-    const starCount = 180;
+    // 6. Subtle Silver Spatial Dust
+    const starCount = 160;
     const starPositions = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
       starPositions[i * 3] = (Math.random() - 0.5) * 14;
@@ -356,15 +348,14 @@ export function Vault3DScene({
     const starField = new THREE.Points(
       starGeom,
       new THREE.PointsMaterial({
-        color: 0x6ee7b7,
-        size: 0.038,
+        color: 0xb8c2cc,
+        size: 0.036,
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.38,
       }),
     );
     scene.add(starField);
 
-    // Resize observer
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 640;
@@ -375,7 +366,6 @@ export function Vault3DScene({
     };
     window.addEventListener("resize", handleResize);
 
-    // Animation loop
     let animId = 0;
     const clock = new THREE.Clock();
 
@@ -384,14 +374,12 @@ export function Vault3DScene({
       const t = clock.getElapsedTime();
       const stage = stageRef.current;
 
-      // Gentle architectural gimbal motion
-      gimbalRingA.rotation.z = t * 0.24;
-      gimbalRingB.rotation.x = t * 0.19;
-      gimbalRingB.rotation.z = -t * 0.14;
-      budgetOrbitGroup.rotation.y = t * (stage === 1 ? 1.05 : 0.42);
-      starField.rotation.y = t * 0.025;
+      gimbalRingA.rotation.z = t * 0.22;
+      gimbalRingB.rotation.x = t * 0.17;
+      gimbalRingB.rotation.z = -t * 0.12;
+      budgetOrbitGroup.rotation.y = t * (stage === 1 ? 1.0 : 0.4);
+      starField.rotation.y = t * 0.022;
 
-      // Stage-specific levitation & glow emphasis
       strataMeshes.forEach((mesh, idx) => {
         const baseSpec = strataSpecs[idx]!;
         const isFocused =
@@ -404,17 +392,16 @@ export function Vault3DScene({
         mesh.scale.x += (targetScale - mesh.scale.x) * 0.08;
         mesh.scale.z += (targetScale - mesh.scale.z) * 0.08;
         mesh.position.y =
-          baseSpec.y + Math.sin(t * 1.4 + idx * 0.9) * 0.045;
-        mesh.rotation.y = t * 0.15 * (idx % 2 === 0 ? 1 : -1);
+          baseSpec.y + Math.sin(t * 1.4 + idx * 0.9) * 0.04;
+        mesh.rotation.y = t * 0.14 * (idx % 2 === 0 ? 1 : -1);
 
         const mat = strataMats[idx]!;
-        const targetIntensity = isFocused ? 1.15 : 0.3;
+        const targetIntensity = isFocused ? 0.85 : 0.25;
         mat.emissiveIntensity += (targetIntensity - mat.emissiveIntensity) * 0.08;
       });
 
-      // Conduit highlight & orb flow along 3D curves
       tubeMats.forEach((mat, idx) => {
-        const targetOp = idx === stage ? 0.78 : 0.16;
+        const targetOp = idx === stage ? 0.78 : 0.15;
         mat.opacity += (targetOp - mat.opacity) * 0.08;
       });
 
@@ -445,14 +432,12 @@ export function Vault3DScene({
 
   return (
     <div className="relative flex flex-col">
-      {/* Open 3D Canvas — Zero boxed card borders */}
       <div className="relative h-[420px] sm:h-[500px] lg:h-[560px] w-full">
-        {/* Radial ambient backdrop behind 3D sculpture */}
         <div
           className="pointer-events-none absolute inset-0 rounded-full opacity-60 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle at 55% 48%, rgba(16,185,129,0.18) 0%, rgba(56,189,248,0.08) 42%, transparent 72%)",
+              "radial-gradient(circle at 55% 48%, rgba(184,194,204,0.16) 0%, rgba(23,36,58,0.45) 45%, transparent 74%)",
           }}
         />
 
@@ -465,26 +450,24 @@ export function Vault3DScene({
         ) : (
           <div className="flex h-full w-full items-center justify-center text-center px-6">
             <div className="space-y-2">
-              <p className="font-mono text-xs uppercase tracking-widest text-emerald-400">
+              <p className="font-mono text-xs uppercase tracking-widest text-[#B8C2CC]">
                 3D Vault Architecture
               </p>
-              <p className="text-2xl font-bold text-white">{currentStage.amount}</p>
-              <p className="text-sm text-slate-400 max-w-sm">
+              <p className="text-2xl font-bold text-[#F5F7FA]">{currentStage.amount}</p>
+              <p className="text-sm text-[#B8C2CC] max-w-sm">
                 {currentStage.caption}
               </p>
             </div>
           </div>
         )}
 
-        {/* Minimalist HUD interaction hint */}
-        <div className="pointer-events-none absolute top-3 right-3 flex items-center gap-2 text-[11px] font-mono text-slate-400/80">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        <div className="pointer-events-none absolute top-3 right-3 flex items-center gap-2 text-[11px] font-mono text-[#B8C2CC]/80">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#F5F7FA]" />
           Drag to orbit 3D vault
         </div>
       </div>
 
-      {/* Minimalist Stage Controller Strip */}
-      <div className="mt-2 border-t border-white/10 pt-4">
+      <div className="mt-2 border-t border-[#64748B]/30 pt-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {VAULT_STAGES.map((stage) => {
             const active = stage.id === activeStage;
@@ -493,17 +476,17 @@ export function Vault3DScene({
                 key={stage.id}
                 type="button"
                 onClick={() => onSelectStage(stage.id)}
-                className={`group text-left py-2 px-2.5 rounded-lg transition-colors cursor-pointer ${
+                className={`group text-left py-2.5 px-3 rounded-lg transition-colors cursor-pointer ${
                   active
-                    ? "bg-white/[0.06] text-white"
-                    : "text-slate-400 hover:text-slate-200 hover:bg-white/[0.03]"
+                    ? "bg-[#17243A] text-[#F5F7FA] border border-[#B8C2CC]/30"
+                    : "text-[#64748B] hover:text-[#F5F7FA] hover:bg-[#17243A]/50"
                 }`}
               >
                 <div className="flex items-center justify-between font-mono text-[11px]">
-                  <span className={active ? "text-emerald-400" : "text-slate-500"}>
+                  <span className={active ? "text-[#B8C2CC]" : "text-[#64748B]"}>
                     {stage.code}
                   </span>
-                  <span className={active ? "text-lime-300" : "text-slate-500"}>
+                  <span className={active ? "text-[#F5F7FA]" : "text-[#64748B]"}>
                     {stage.amount}
                   </span>
                 </div>
@@ -514,8 +497,8 @@ export function Vault3DScene({
             );
           })}
         </div>
-        <p className="mt-3 text-xs text-slate-400 leading-relaxed">
-          <span className="font-mono text-emerald-400 mr-2">
+        <p className="mt-3 text-xs text-[#B8C2CC] leading-relaxed">
+          <span className="font-mono text-[#F5F7FA] mr-2">
             [{currentStage.code}]
           </span>
           {currentStage.caption}

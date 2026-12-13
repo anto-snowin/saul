@@ -38,10 +38,10 @@ export function AmbientGrid3D({ className }: { className?: string }) {
     const ico = new THREE.Mesh(
       new THREE.IcosahedronGeometry(2.6, 1),
       new THREE.MeshBasicMaterial({
-        color: 0x10b981,
+        color: 0xb8c2cc,
         wireframe: true,
         transparent: true,
-        opacity: 0.14,
+        opacity: 0.12,
       }),
     );
     scene.add(ico);
@@ -49,9 +49,9 @@ export function AmbientGrid3D({ className }: { className?: string }) {
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(3.6, 0.014, 8, 96),
       new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
+        color: 0x64748b,
         transparent: true,
-        opacity: 0.18,
+        opacity: 0.2,
       }),
     );
     ring.rotation.x = Math.PI / 2.6;
@@ -72,9 +72,9 @@ export function AmbientGrid3D({ className }: { className?: string }) {
     const animate = () => {
       animId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      ico.rotation.y = t * 0.12;
-      ico.rotation.x = t * 0.06;
-      ring.rotation.z = -t * 0.09;
+      ico.rotation.y = t * 0.1;
+      ico.rotation.x = t * 0.05;
+      ring.rotation.z = -t * 0.08;
       renderer.render(scene, camera);
     };
     animate();

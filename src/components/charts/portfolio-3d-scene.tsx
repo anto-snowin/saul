@@ -52,24 +52,23 @@ export function Portfolio3DScene({
     controls.enablePan = false;
     controls.enableDamping = true;
     controls.autoRotate = true;
-    controls.autoRotateSpeed = 0.45;
+    controls.autoRotateSpeed = 0.42;
 
-    scene.add(new THREE.AmbientLight(0xdbeafe, 0.8));
-    const keyLight = new THREE.DirectionalLight(0x10b981, 2.2);
+    scene.add(new THREE.AmbientLight(0xf5f7fa, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xf5f7fa, 2.2);
     keyLight.position.set(6, 9, 4);
     scene.add(keyLight);
-    const rimLight = new THREE.PointLight(0x38bdf8, 2.5, 16);
+    const rimLight = new THREE.PointLight(0xb8c2cc, 2.2, 16);
     rimLight.position.set(0, 2, 0);
     scene.add(rimLight);
 
     const constellation = new THREE.Group();
     scene.add(constellation);
 
-    // Base orbital coordinate grid ring
     const baseRing = new THREE.Mesh(
       new THREE.TorusGeometry(3.4, 0.015, 12, 120),
       new THREE.MeshBasicMaterial({
-        color: 0x334155,
+        color: 0x64748b,
         transparent: true,
         opacity: 0.45,
       }),
@@ -77,15 +76,14 @@ export function Portfolio3DScene({
     baseRing.rotation.x = Math.PI / 2;
     constellation.add(baseRing);
 
-    // Center Investor Hub
     const centerHub = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.62, 1),
       new THREE.MeshStandardMaterial({
-        color: 0x10b981,
-        emissive: 0x059669,
-        emissiveIntensity: 0.9,
-        metalness: 0.65,
-        roughness: 0.2,
+        color: 0xf5f7fa,
+        emissive: 0x64748b,
+        emissiveIntensity: 0.55,
+        metalness: 0.85,
+        roughness: 0.16,
       }),
     );
     constellation.add(centerHub);
@@ -113,30 +111,27 @@ export function Portfolio3DScene({
 
       const colorHex =
         p.status === "under_investigation" || p.status === "misuse_confirmed"
-          ? 0xf43f5e
+          ? 0xe11d48
           : p.status === "completed"
-            ? 0xa3e635
+            ? 0xf5f7fa
             : p.status === "genuine_failure"
               ? 0x64748b
-              : p.status === "funding"
-                ? 0x38bdf8
-                : 0x10b981;
+              : 0xb8c2cc;
 
       const nodeMesh = new THREE.Mesh(
         new THREE.CylinderGeometry(0.42 * sizeScale, 0.42 * sizeScale, 0.56 * sizeScale, 8),
         new THREE.MeshStandardMaterial({
           color: colorHex,
-          emissive: colorHex,
-          emissiveIntensity: myStake > 0 ? 0.75 : 0.25,
-          metalness: 0.55,
-          roughness: 0.25,
+          emissive: 0x17243a,
+          emissiveIntensity: myStake > 0 ? 0.55 : 0.2,
+          metalness: 0.75,
+          roughness: 0.2,
         }),
       );
       nodeMesh.position.set(x, 0, z);
       constellation.add(nodeMesh);
       nodes.push({ mesh: nodeMesh, baseY: 0, phase: idx * 1.1 });
 
-      // Glowing arc connecting center Investor Hub to Vault Node
       const curve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0, 0.1, 0),
         new THREE.Vector3(x * 0.5, 0.9 + (idx % 2) * 0.35, z * 0.5),
@@ -155,7 +150,7 @@ export function Portfolio3DScene({
       if (myStake > 0) {
         const orb = new THREE.Mesh(
           new THREE.SphereGeometry(0.065, 10, 10),
-          new THREE.MeshBasicMaterial({ color: colorHex }),
+          new THREE.MeshBasicMaterial({ color: 0xf5f7fa }),
         );
         constellation.add(orb);
         flowOrbs.push({ mesh: orb, curve, offset: idx / count });
@@ -177,15 +172,15 @@ export function Portfolio3DScene({
     const animate = () => {
       animId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      centerHub.rotation.y = t * 0.45;
+      centerHub.rotation.y = t * 0.4;
       centerHub.rotation.x = Math.sin(t * 0.6) * 0.15;
 
       nodes.forEach((n) => {
         n.mesh.position.y = n.baseY + Math.sin(t * 1.4 + n.phase) * 0.12;
-        n.mesh.rotation.y = t * 0.3;
+        n.mesh.rotation.y = t * 0.25;
       });
       flowOrbs.forEach((o) => {
-        const prog = (t * 0.3 + o.offset) % 1;
+        const prog = (t * 0.28 + o.offset) % 1;
         o.mesh.position.copy(o.curve.getPointAt(prog));
       });
       controls.update();
@@ -202,17 +197,17 @@ export function Portfolio3DScene({
   }, [projects, investorId]);
 
   return (
-    <div className="relative rounded-2xl border border-white/10 bg-[#080c15] p-5">
+    <div className="relative rounded-2xl border border-[#64748B]/30 bg-[#17243A]/60 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-400">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-[#B8C2CC]">
             3D Capital Constellation
           </p>
-          <p className="text-sm font-semibold text-white">
+          <p className="text-sm font-semibold text-[#F5F7FA]">
             Segregated Vault Topology ({projects.length} Protocol Vaults)
           </p>
         </div>
-        <span className="font-mono text-[11px] text-slate-500">
+        <span className="font-mono text-[11px] text-[#64748B]">
           Drag to orbit 3D graph
         </span>
       </div>
@@ -225,13 +220,13 @@ export function Portfolio3DScene({
             aria-label="3D Investor Portfolio Constellation"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-xs text-slate-400">
+          <div className="flex h-full items-center justify-center text-xs text-[#B8C2CC]">
             3D Constellation View ({projects.length} Vaults)
           </div>
         )}
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-4 border-t border-white/10 pt-3 text-[11px] text-slate-400">
+      <div className="mt-2 flex flex-wrap gap-4 border-t border-[#64748B]/30 pt-3 text-[11px] text-[#B8C2CC]">
         {projects.map((p) => {
           const stake = investorId
             ? p.deposits
@@ -245,16 +240,14 @@ export function Portfolio3DScene({
                   p.status === "under_investigation"
                     ? "bg-rose-400"
                     : p.status === "completed"
-                      ? "bg-lime-400"
-                      : p.status === "funding"
-                        ? "bg-sky-400"
-                        : p.status === "genuine_failure"
-                          ? "bg-slate-500"
-                          : "bg-emerald-400"
+                      ? "bg-[#F5F7FA]"
+                      : p.status === "genuine_failure"
+                        ? "bg-[#64748B]"
+                        : "bg-[#B8C2CC]"
                 }`}
               />
-              <span className="text-slate-300">{p.startupName}</span>
-              <span className="font-mono text-slate-500">
+              <span className="text-[#F5F7FA]">{p.startupName}</span>
+              <span className="font-mono text-[#64748B]">
                 ({formatINR(stake, { compact: true })})
               </span>
             </div>

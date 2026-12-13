@@ -21,6 +21,7 @@
     "@supabase/ssr": "^0.10.0",
     "@supabase/supabase-js": "^2.100.0",
     "@tanstack/react-query": "^5.76.1",
+    "@types/three": "^0.187.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.12.1",
@@ -31,6 +32,7 @@
     "react-hook-form": "^7.56.4",
     "recharts": "^3.11.3",
     "tailwind-merge": "^3.3.0",
+    "three": "^0.187.0",
     "viem": "^2.45.0",
     "wagmi": "^2.19.5",
     "zod": "^3.25.0"

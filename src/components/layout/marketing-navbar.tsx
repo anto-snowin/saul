@@ -1,7 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { SaulLogo } from "@/components/ui/saul-logo";
 import { WalletStatusControl } from "@/components/wallet/wallet-connect-button";
@@ -17,7 +19,21 @@ const NAV_LINKS = [
 
 export function MarketingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
   const { activeRole } = useAuth();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const portalHref =
     activeRole === "founder"
@@ -29,22 +45,41 @@ export function MarketingNavbar() {
           : "/investor/dashboard";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#64748B]/25 bg-[#0B1426]/85 backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-40 transition-colors duration-300 border-b ${
+        scrolled
+          ? "border-[#B8C2CC]/25 bg-[#0B1426]/95 shadow-lg shadow-black/30"
+          : "border-[#64748B]/20 bg-[#0B1426]/80"
+      } backdrop-blur-xl`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0">
           <SaulLogo />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-6">
-          {NAV_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-[#B8C2CC] hover:text-[#F5F7FA] transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`relative py-1 text-sm font-medium transition-colors ${
+                  active
+                    ? "text-[#F5F7FA]"
+                    : "text-[#B8C2CC] hover:text-[#F5F7FA]"
+                }`}
+              >
+                {item.label}
+                {active ? (
+                  <motion.span
+                    layoutId="saul-nav-underline"
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#F5F7FA]"
+                  />
+                ) : null}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
@@ -88,6 +123,11 @@ export function MarketingNavbar() {
           </div>
         </div>
       ) : null}
+      {/* Live Scroll Telemetry Rail */}
+      <motion.div
+        style={{ scaleX, transformOrigin: "0% 50%" }}
+        className="pointer-events-none h-[2px] w-full bg-gradient-to-r from-[#64748B] via-[#B8C2CC] to-[#F5F7FA]"
+      />
     </header>
   );
 }

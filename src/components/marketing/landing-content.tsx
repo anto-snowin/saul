@@ -1,15 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Minus,
+  Plus,
+} from "lucide-react";
 import type { StartupProject } from "@/types/saul";
 import { formatINR } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
+  AnimatedINRCounter,
+  ScrollReveal,
+} from "@/components/ui/scroll-reveal";
+import { VaultSimulator } from "@/components/marketing/vault-simulator";
+import {
   Vault3DScene,
   type VaultStageIndex,
 } from "@/components/vault/vault-3d-scene";
+
+type VerificationTierKey =
+  | "all"
+  | "on_chain_verified"
+  | "evaluator_verified"
+  | "unverified_submission";
+
+type CohortFilterKey = "all" | "active_funding" | "completed" | "flagged";
 
 const PROTOCOL_STEPS = [
   {
@@ -34,36 +60,82 @@ const PROTOCOL_STEPS = [
   },
 ];
 
-const SAFEGUARDS = [
+const SAFEGUARDS: Array<{
+  title: string;
+  tier: Exclude<VerificationTierKey, "all">;
+  detail: string;
+}> = [
   {
     title: "Per-Project Accounting Isolation",
+    tier: "on_chain_verified",
     detail:
       "Every startup deploys an isolated escrow ledger enforcing exact conservation across available, reserved, disbursed, and refunded capital.",
   },
   {
     title: "Category-Level Spending Ceilings",
+    tier: "on_chain_verified",
     detail:
       "DisbursementController blocks draws exceeding approved Developer, Infrastructure, Testing, or Operational allowances.",
   },
   {
     title: "Recipient & Invoice Idempotency",
+    tier: "on_chain_verified",
     detail:
       "Transfers route strictly to pre-approved vendor wallets with cryptographic invoice keys preventing duplicate payouts.",
   },
   {
     title: "Independent Human Verification",
+    tier: "evaluator_verified",
     detail:
       "On-chain transfers never prove real-world delivery. Evaluators inspect invoices and pilot telemetry prior to investor release votes.",
   },
   {
     title: "Grace Periods Instead of Abrupt Kills",
+    tier: "unverified_submission",
     detail:
       "Rejected milestones open a 14-day revision and resubmission window rather than triggering automatic project termination.",
   },
   {
     title: "Failure vs. Misuse Separation",
+    tier: "evaluator_verified",
     detail:
       "Genuine business failure forgives conditional debt and returns unused reserves; deliberate misuse triggers pause and contractual recovery.",
+  },
+];
+
+const VERIFICATION_TIERS: Array<{
+  key: Exclude<VerificationTierKey, "all">;
+  badge: string;
+  title: string;
+  summary: string;
+  sampleProof: string;
+}> = [
+  {
+    key: "on_chain_verified",
+    badge: "TIER 01 • ON-CHAIN VERIFIED",
+    title: "Deterministic Smart Contract State",
+    summary:
+      "Vault deposits, locked reserves, payout caps, and investor quorum ballots.",
+    sampleProof:
+      "vault.deposited(₹10,00,000) == available(₹2,00,000) + reserved(₹8,00,000) + disbursed(₹0) [Base Sepolia]",
+  },
+  {
+    key: "evaluator_verified",
+    badge: "TIER 02 • EVALUATOR VERIFIED",
+    title: "Independent Off-Chain Audit",
+    summary:
+      "Off-chain vendor invoices, clinical/field proofs, and forensic dispute rulings.",
+    sampleProof:
+      "evaluator_signoff: PASS • invoice_ref: INV-MC-204 • CID: bafybeig...k49z [Signed by Independent Auditor]",
+  },
+  {
+    key: "unverified_submission",
+    badge: "TIER 03 • UNVERIFIED SUBMISSION",
+    title: "Founder Claims Marked Pending",
+    summary:
+      "Founder uploads explicitly flagged until independent human review completes.",
+    sampleProof:
+      "submission_status: UNVERIFIED_SUBMISSION • 14-day revision grace window enforced prior to voting.",
   },
 ];
 
@@ -101,15 +173,73 @@ export function LandingContent({
   };
 }) {
   const [vaultStage, setVaultStage] = useState<VaultStageIndex>(0);
+  const [heroScrollValue, setHeroScrollValue] = useState(0);
+  const [activeTier, setActiveTier] = useState<VerificationTierKey>("all");
+  const [cohortFilter, setCohortFilter] = useState<CohortFilterKey>("all");
+  const [expandedProjectId, setExpandedProjectId] = useState<string | null>(
+    projects[0]?.id ?? null,
+  );
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ["start start", "end start"],
+  });
+  const heroVaultY = useTransform(heroScrollProgress, [0, 1], [0, 48]);
+  const heroTextY = useTransform(heroScrollProgress, [0, 1], [0, 24]);
+
+  useMotionValueEvent(heroScrollProgress, "change", (latest) => {
+    setHeroScrollValue(latest);
+  });
+
+  const architectureRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress: archScrollProgress } = useScroll({
+    target: architectureRef,
+    offset: ["start 0.75", "end 0.55"],
+  });
+
+  const filteredProjects = useMemo(() => {
+    switch (cohortFilter) {
+      case "active_funding":
+        return projects.filter(
+          (p) =>
+            p.status === "funding" ||
+            p.status === "active" ||
+            p.status === "awaiting_verification",
+        );
+      case "completed":
+        return projects.filter(
+          (p) =>
+            p.status === "completed" || p.status === "milestone_completed",
+        );
+      case "flagged":
+        return projects.filter(
+          (p) =>
+            p.status === "under_investigation" ||
+            p.status === "genuine_failure" ||
+            p.status === "misuse_confirmed",
+        );
+      default:
+        return projects;
+    }
+  }, [projects, cohortFilter]);
+
+  const activeTierMeta = VERIFICATION_TIERS.find((t) => t.key === activeTier);
+
   return (
-    <div className="bg-[#0B1426] text-[#F5F7FA]">
-      {/* HERO: Midnight Navy & Platinum Spatial 3D Stage */}
-      <section className="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+    <div className="bg-[#0B1426] text-[#F5F7FA] overflow-x-clip">
+      {/* HERO: Scroll-Linked Spatial 3D Vault Stage */}
+      <section
+        ref={heroSectionRef}
+        className="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5 space-y-7">
+            <motion.div
+              style={{ y: heroTextY }}
+              className="lg:col-span-5 space-y-7"
+            >
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#B8C2CC]">
                 SAUL Protocol • Base Sepolia Prototype
               </p>
@@ -151,232 +281,231 @@ export function LandingContent({
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-7">
+            <motion.div style={{ y: heroVaultY }} className="lg:col-span-7">
               <Vault3DScene
                 activeStage={vaultStage}
                 onSelectStage={setVaultStage}
+                scrollProgress={heroScrollValue}
               />
-            </div>
+            </motion.div>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-[#64748B]/30 pt-8">
+          <ScrollReveal
+            delay={0.05}
+            className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-[#64748B]/30 pt-8"
+          >
             <div>
               <p className="text-xs text-[#64748B]">Vault Capital Deposited</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#F5F7FA]">
-                {formatINR(stats.totalDeposited)}
+                <AnimatedINRCounter value={stats.totalDeposited} />
               </p>
             </div>
             <div>
               <p className="text-xs text-[#64748B]">Milestone Reserve Locked</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#B8C2CC]">
-                {formatINR(stats.totalReserved)}
+                <AnimatedINRCounter value={stats.totalReserved} />
               </p>
             </div>
             <div>
               <p className="text-xs text-[#64748B]">Verified Capital Released</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#F5F7FA]">
-                {formatINR(stats.totalDisbursed)}
+                <AnimatedINRCounter value={stats.totalDisbursed} />
               </p>
             </div>
             <div>
               <p className="text-xs text-[#64748B]">Failure Refunds Protected</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#B8C2CC]">
-                {formatINR(stats.totalRefunded)}
+                <AnimatedINRCounter value={stats.totalRefunded} />
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* SECTION 2: Interactive Protocol Architecture */}
+      {/* SECTION 2: Scroll-Tracked Architecture + Interactive Simulator */}
       <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0E182D]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-14 lg:grid-cols-12 items-start">
-            <div className="lg:col-span-6 space-y-10">
-              <div>
+            <div ref={architectureRef} className="lg:col-span-6 space-y-10">
+              <ScrollReveal>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B8C2CC]">
                   How SAUL Works
                 </p>
                 <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F7FA]">
                   Fund Startups. Enforce Accountability.
                 </h2>
-              </div>
+              </ScrollReveal>
 
-              <div className="divide-y divide-[#64748B]/25">
-                {PROTOCOL_STEPS.map((step, idx) => {
-                  const active = vaultStage === idx;
-                  return (
-                    <button
-                      key={step.num}
-                      type="button"
-                      onClick={() => setVaultStage(idx as VaultStageIndex)}
-                      className="w-full py-6 text-left flex gap-5 group cursor-pointer"
-                    >
-                      <span
-                        className={`font-mono text-xs pt-1 ${
-                          active ? "text-[#F5F7FA]" : "text-[#64748B]"
-                        }`}
-                      >
-                        {step.num}
-                      </span>
-                      <div>
-                        <h3
-                          className={`text-lg font-medium transition-colors ${
-                            active
-                              ? "text-[#F5F7FA]"
-                              : "text-[#B8C2CC] group-hover:text-[#F5F7FA]"
-                          }`}
+              <div className="relative pl-6">
+                {/* Scroll-driven platinum progress spine */}
+                <div className="absolute left-0 top-3 bottom-3 w-[2px] bg-[#64748B]/25 rounded-full overflow-hidden">
+                  <motion.div
+                    style={{
+                      scaleY: archScrollProgress,
+                      transformOrigin: "50% 0%",
+                    }}
+                    className="h-full w-full bg-gradient-to-b from-[#F5F7FA] via-[#B8C2CC] to-[#64748B]"
+                  />
+                </div>
+
+                <div className="divide-y divide-[#64748B]/25">
+                  {PROTOCOL_STEPS.map((step, idx) => {
+                    const active = vaultStage === idx;
+                    return (
+                      <ScrollReveal key={step.num} delay={idx * 0.06}>
+                        <button
+                          type="button"
+                          onClick={() => setVaultStage(idx as VaultStageIndex)}
+                          className="w-full py-6 text-left flex gap-5 group cursor-pointer"
                         >
-                          {step.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#64748B] group-hover:text-[#B8C2CC]/80 transition-colors">
-                          {step.body}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
+                          <span
+                            className={`font-mono text-xs pt-1 transition-colors ${
+                              active ? "text-[#F5F7FA]" : "text-[#64748B]"
+                            }`}
+                          >
+                            {step.num}
+                          </span>
+                          <div>
+                            <h3
+                              className={`text-lg font-medium transition-colors ${
+                                active
+                                  ? "text-[#F5F7FA]"
+                                  : "text-[#B8C2CC] group-hover:text-[#F5F7FA]"
+                              }`}
+                            >
+                              {step.title}
+                            </h3>
+                            <p className="mt-2 text-sm leading-relaxed text-[#64748B] group-hover:text-[#B8C2CC]/80 transition-colors">
+                              {step.body}
+                            </p>
+                          </div>
+                        </button>
+                      </ScrollReveal>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6 lg:sticky lg:top-24 rounded-2xl border border-[#64748B]/30 bg-[#17243A] p-7 sm:p-9 space-y-8 shadow-2xl">
-              <div className="flex items-baseline justify-between border-b border-[#64748B]/30 pb-5">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#B8C2CC]">
-                    Reference Project Configuration
-                  </p>
-                  <p className="mt-1 text-xl font-semibold text-[#F5F7FA]">
-                    ₹10,00,000 Segregated Vault
-                  </p>
-                </div>
-                <span className="font-mono text-xs text-[#F5F7FA]">
-                  1 sINR = ₹1
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-[#F5F7FA]">
-                    Initial Conditional Financing
-                  </span>
-                  <span className="font-mono font-semibold text-[#F5F7FA]">
-                    ₹2,00,000
-                  </span>
-                </div>
-                <div className="space-y-3 pl-4 border-l border-[#B8C2CC]/40 text-xs text-[#B8C2CC]">
-                  <div className="flex justify-between">
-                    <span>Developer Payments</span>
-                    <span className="font-mono text-[#F5F7FA]">₹80,000</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Infrastructure</span>
-                    <span className="font-mono text-[#F5F7FA]">₹50,000</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Testing &amp; QA</span>
-                    <span className="font-mono text-[#F5F7FA]">₹40,000</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Operational Allowance</span>
-                    <span className="font-mono text-[#F5F7FA]">₹30,000</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4 border-t border-[#64748B]/30 pt-6">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-medium text-[#B8C2CC]">
-                    Milestone Escrow Reserve
-                  </span>
-                  <span className="font-mono font-semibold text-[#F5F7FA]">
-                    ₹8,00,000
-                  </span>
-                </div>
-                <div className="space-y-3 pl-4 border-l border-[#64748B]/60 text-xs text-[#B8C2CC]">
-                  <div className="flex justify-between">
-                    <span>Milestone 1 — Prototype &amp; Validation</span>
-                    <span className="font-mono text-[#F5F7FA]">₹2,00,000</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Milestone 2 — Customer Pilot</span>
-                    <span className="font-mono text-[#F5F7FA]">₹3,00,000</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Milestone 3 — Commercial Rollout</span>
-                    <span className="font-mono text-[#F5F7FA]">₹3,00,000</span>
-                  </div>
-                </div>
-              </div>
-
-              <p className="border-t border-[#64748B]/30 pt-4 text-[11px] leading-relaxed text-[#64748B]">
-                Strict invariant: commitments never inflate deposited liquidity,
-                and initial financing can never draw from reserved milestone capital.
-              </p>
+            <div className="lg:col-span-6 lg:sticky lg:top-24">
+              <ScrollReveal delay={0.12}>
+                <VaultSimulator />
+              </ScrollReveal>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: Architectural Safeguards & Epistemic Verification */}
+      {/* SECTION 3: Architectural Safeguards & Interactive Epistemic Filter */}
       <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0B1426]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B8C2CC]">
-              Financial Protection &amp; Verification
-            </p>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F7FA]">
-              Built to Separate Honest Risk From Fund Misuse.
-            </h2>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <ScrollReveal className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B8C2CC]">
+                Financial Protection &amp; Verification
+              </p>
+              <h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F7FA]">
+                Built to Separate Honest Risk From Fund Misuse.
+              </h2>
+            </div>
+
+            {activeTier !== "all" ? (
+              <button
+                type="button"
+                onClick={() => setActiveTier("all")}
+                className="rounded-full border border-[#64748B]/40 px-4 py-1.5 text-xs font-mono text-[#B8C2CC] hover:border-[#F5F7FA] hover:text-[#F5F7FA] transition-colors cursor-pointer"
+              >
+                Show All Verification Tiers
+              </button>
+            ) : null}
+          </ScrollReveal>
+
+          <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+            {SAFEGUARDS.map((item, idx) => {
+              const highlighted = activeTier === "all" || activeTier === item.tier;
+              return (
+                <ScrollReveal key={item.title} delay={idx * 0.05}>
+                  <div
+                    className={`border-t pt-5 transition-all duration-300 ${
+                      highlighted
+                        ? "border-[#B8C2CC]/60 opacity-100"
+                        : "border-[#64748B]/20 opacity-40"
+                    }`}
+                  >
+                    <h3 className="text-base font-semibold text-[#F5F7FA]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#B8C2CC]/80">
+                      {item.detail}
+                    </p>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
           </div>
 
-          <div className="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-            {SAFEGUARDS.map((item) => (
-              <div key={item.title} className="border-t border-[#64748B]/30 pt-5">
-                <h3 className="text-base font-semibold text-[#F5F7FA]">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#B8C2CC]/80">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
+          <div className="space-y-4 border-t border-[#64748B]/30 pt-10">
+            <div className="grid gap-4 md:grid-cols-3">
+              {VERIFICATION_TIERS.map((tier) => {
+                const selected = activeTier === tier.key;
+                return (
+                  <button
+                    key={tier.key}
+                    type="button"
+                    onClick={() =>
+                      setActiveTier(selected ? "all" : tier.key)
+                    }
+                    className={`rounded-xl border p-5 text-left transition-all cursor-pointer ${
+                      selected
+                        ? "border-[#F5F7FA]/60 bg-[#17243A]"
+                        : "border-[#64748B]/30 bg-[#17243A]/40 hover:border-[#B8C2CC]/50 hover:bg-[#17243A]/75"
+                    }`}
+                  >
+                    <span className="font-mono text-xs text-[#F5F7FA]">
+                      {tier.badge}
+                    </span>
+                    <p className="mt-2 text-sm text-[#B8C2CC] leading-relaxed">
+                      {tier.summary}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
 
-          <div className="grid gap-6 md:grid-cols-3 border-t border-[#64748B]/30 pt-10">
-            <div>
-              <span className="font-mono text-xs text-[#F5F7FA]">
-                TIER 01 • ON-CHAIN VERIFIED
-              </span>
-              <p className="mt-2 text-sm text-[#B8C2CC] leading-relaxed">
-                Vault deposits, locked reserves, payout caps, and investor quorum ballots.
-              </p>
-            </div>
-            <div>
-              <span className="font-mono text-xs text-[#B8C2CC]">
-                TIER 02 • EVALUATOR VERIFIED
-              </span>
-              <p className="mt-2 text-sm text-[#B8C2CC] leading-relaxed">
-                Off-chain vendor invoices, clinical/field proofs, and forensic dispute rulings.
-              </p>
-            </div>
-            <div>
-              <span className="font-mono text-xs text-[#64748B]">
-                TIER 03 • UNVERIFIED SUBMISSION
-              </span>
-              <p className="mt-2 text-sm text-[#B8C2CC] leading-relaxed">
-                Founder uploads explicitly flagged until independent human review completes.
-              </p>
-            </div>
+            <AnimatePresence mode="wait">
+              {activeTierMeta ? (
+                <motion.div
+                  key={activeTierMeta.key}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.22 }}
+                  className="rounded-xl border border-[#B8C2CC]/30 bg-[#17243A] p-4 flex flex-wrap items-center justify-between gap-3"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-[#F5F7FA]">
+                      {activeTierMeta.title} — Specimen Verification Payload
+                    </p>
+                    <p className="mt-1 font-mono text-xs text-[#B8C2CC]">
+                      {activeTierMeta.sampleProof}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[11px] uppercase text-[#64748B]">
+                    Click card again to clear filter
+                  </span>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
           </div>
         </div>
       </section>
 
-      {/* SECTION 4: Active Simulated Cohort Vaults */}
+      {/* SECTION 4: Filterable & Expandable Live Cohort Vaults */}
       <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0E182D]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <ScrollReveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B8C2CC]">
                 Simulated Demo Cohort
@@ -385,73 +514,175 @@ export function LandingContent({
                 Explore Live Segregated Vaults
               </h2>
             </div>
-            <Link
-              href="/startups"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F5F7FA] hover:text-[#B8C2CC]"
-            >
-              View all {projects.length} vaults
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex flex-wrap rounded-full border border-[#64748B]/35 bg-[#0B1426] p-1 text-xs">
+                {(
+                  [
+                    ["all", "All Vaults"],
+                    ["active_funding", "Funding & Active"],
+                    ["completed", "Completed"],
+                    ["flagged", "Dispute / Failure"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setCohortFilter(key)}
+                    className={`rounded-full px-3.5 py-1.5 transition-colors cursor-pointer ${
+                      cohortFilter === key
+                        ? "bg-[#F5F7FA] text-[#0B1426] font-semibold"
+                        : "text-[#B8C2CC] hover:text-[#F5F7FA]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <Link
+                href="/startups"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F5F7FA] hover:text-[#B8C2CC]"
+              >
+                View all {projects.length} vaults
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </ScrollReveal>
 
           <div className="divide-y divide-[#64748B]/25 border-y border-[#64748B]/25">
-            {projects.map((p) => {
+            {filteredProjects.map((p) => {
               const pct =
                 p.fundingTarget > 0
                   ? Math.round(
                       (p.vault.depositedCapital / p.fundingTarget) * 100,
                     )
                   : 0;
+              const isExpanded = expandedProjectId === p.id;
+              const disbursedTotal =
+                p.vault.disbursedInitialFinancing +
+                p.vault.disbursedMilestoneCapital;
+
               return (
                 <div
                   key={p.id}
-                  className="py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:bg-[#17243A]/55 px-3 rounded-lg transition-colors"
+                  className="py-5 px-3 transition-colors hover:bg-[#17243A]/45 rounded-lg"
                 >
-                  <div className="flex items-start gap-4 max-w-xl">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#B8C2CC]/30 bg-[#17243A] font-mono text-xs font-bold text-[#F5F7FA]">
-                      {p.logoText}
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="text-base font-semibold text-[#F5F7FA]">
-                          {p.startupName}
-                        </h3>
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                          {p.industry}
-                        </span>
-                        <span className="font-mono text-[11px] uppercase text-[#B8C2CC]">
-                          • {p.status.replace(/_/g, " ")}
-                        </span>
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div className="flex items-start gap-4 max-w-xl">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#B8C2CC]/30 bg-[#17243A] font-mono text-xs font-bold text-[#F5F7FA]">
+                        {p.logoText}
                       </div>
-                      <p className="mt-1 text-sm text-[#B8C2CC]/80">{p.tagline}</p>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <h3 className="text-base font-semibold text-[#F5F7FA]">
+                            {p.startupName}
+                          </h3>
+                          <span className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                            {p.industry}
+                          </span>
+                          <span className="font-mono text-[11px] uppercase text-[#B8C2CC]">
+                            • {p.status.replace(/_/g, " ")}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-sm text-[#B8C2CC]/80">
+                          {p.tagline}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-6 lg:gap-10">
+                      <div>
+                        <p className="text-[11px] text-[#64748B]">
+                          Vault Deposited
+                        </p>
+                        <p className="font-mono text-sm font-semibold text-[#F5F7FA]">
+                          {formatINR(p.vault.depositedCapital)}{" "}
+                          <span className="text-[#64748B]">({pct}%)</span>
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] text-[#64748B]">
+                          Locked Reserve
+                        </p>
+                        <p className="font-mono text-sm font-semibold text-[#B8C2CC]">
+                          {formatINR(p.vault.reservedMilestoneCapital)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedProjectId(isExpanded ? null : p.id)
+                          }
+                          className="inline-flex h-9 items-center gap-1 rounded-full border border-[#64748B]/40 px-3 text-xs font-medium text-[#B8C2CC] hover:border-[#B8C2CC] hover:text-[#F5F7FA] transition-colors cursor-pointer"
+                        >
+                          Telemetry
+                          <ChevronDown
+                            className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                              isExpanded ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        <Link href={`/investor/startups/${p.slug}`}>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="rounded-full border-[#64748B]/50 hover:border-[#F5F7FA]"
+                          >
+                            Inspect Vault
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Button>
+                        </Link>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-8 lg:gap-12">
-                    <div>
-                      <p className="text-[11px] text-[#64748B]">Vault Deposited</p>
-                      <p className="font-mono text-sm font-semibold text-[#F5F7FA]">
-                        {formatINR(p.vault.depositedCapital)}{" "}
-                        <span className="text-[#64748B]">({pct}%)</span>
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] text-[#64748B]">Locked Reserve</p>
-                      <p className="font-mono text-sm font-semibold text-[#B8C2CC]">
-                        {formatINR(p.vault.reservedMilestoneCapital)}
-                      </p>
-                    </div>
-                    <Link href={`/investor/startups/${p.slug}`}>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="rounded-full border-[#64748B]/50 hover:border-[#F5F7FA]"
+                  <AnimatePresence initial={false}>
+                    {isExpanded ? (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
                       >
-                        Inspect Vault
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Button>
-                    </Link>
-                  </div>
+                        <div className="mt-4 grid gap-3 sm:grid-cols-4 rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 text-xs">
+                          <div>
+                            <p className="text-[#64748B]">Available Runway</p>
+                            <p className="mt-0.5 font-mono font-semibold text-[#F5F7FA]">
+                              {formatINR(p.vault.availableVaultBalance)}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[#64748B]">Disbursed Capital</p>
+                            <p className="mt-0.5 font-mono font-semibold text-[#B8C2CC]">
+                              {formatINR(disbursedTotal)}
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[#64748B]">
+                              Milestones Released
+                            </p>
+                            <p className="mt-0.5 font-mono font-semibold text-[#F5F7FA]">
+                              {
+                                p.milestones.filter(
+                                  (m) => m.status === "approved_released",
+                                ).length
+                              }{" "}
+                              / {p.milestones.length} Gates
+                            </p>
+                          </div>
+                          <div>
+                            <p className="text-[#64748B]">Settlement Charter</p>
+                            <p className="mt-0.5 capitalize font-semibold text-[#B8C2CC]">
+                              {p.settlementOption.replace("_", " ")}
+                            </p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -459,12 +690,14 @@ export function LandingContent({
         </div>
       </section>
 
-      {/* SECTION 5: Minimal FAQ & Closing Action */}
+      {/* SECTION 5: Animated FAQ & Closing Action */}
       <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0B1426]">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F7FA]">
-            Protocol Questions
-          </h2>
+          <ScrollReveal>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F7FA]">
+              Protocol Questions
+            </h2>
+          </ScrollReveal>
 
           <div className="mt-8 divide-y divide-[#64748B]/25 border-y border-[#64748B]/25">
             {FAQS.map((item, idx) => {
@@ -483,17 +716,30 @@ export function LandingContent({
                       <Plus className="h-4 w-4 shrink-0 text-[#64748B]" />
                     )}
                   </button>
-                  {isOpen ? (
-                    <p className="pb-5 text-sm leading-relaxed text-[#B8C2CC]/85">
-                      {item.a}
-                    </p>
-                  ) : null}
+                  <AnimatePresence initial={false}>
+                    {isOpen ? (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-5 text-sm leading-relaxed text-[#B8C2CC]/85">
+                          {item.a}
+                        </p>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
                 </div>
               );
             })}
           </div>
 
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-6">
+          <ScrollReveal
+            delay={0.1}
+            className="mt-14 flex flex-wrap items-center justify-between gap-6"
+          >
             <div>
               <h3 className="text-xl font-semibold text-[#F5F7FA]">
                 Experience all 6 protocol workflows interactively.
@@ -508,7 +754,7 @@ export function LandingContent({
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </div>

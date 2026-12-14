@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight, Search, SlidersHorizontal } from "lucide-react";
 import type { ProjectStatus, SettlementOption, StartupProject } from "@/types/saul";
 import { formatINR } from "@/lib/utils";
@@ -132,7 +133,7 @@ export function StartupsBrowser({
         </div>
       ) : (
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((project) => {
+          {filtered.map((project, idx) => {
             const pct =
               project.fundingTarget > 0
                 ? Math.round(
@@ -140,9 +141,20 @@ export function StartupsBrowser({
                   )
                 : 0;
             return (
-              <Card
+              <motion.div
                 key={project.id}
-                className="flex flex-col justify-between bg-[#17243A]/75 hover:border-[#B8C2CC]/50 transition-colors"
+                layout
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{
+                  duration: 0.4,
+                  delay: Math.min(idx * 0.05, 0.25),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+              <Card
+                className="h-full flex flex-col justify-between bg-[#17243A]/75 hover:border-[#B8C2CC]/50 hover:-translate-y-0.5 transition-all"
               >
                 <CardHeader>
                   <div className="flex items-start justify-between gap-2">
@@ -222,6 +234,7 @@ export function StartupsBrowser({
                   </Link>
                 </CardContent>
               </Card>
+              </motion.div>
             );
           })}
         </div>

@@ -15,9 +15,18 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
     await expect(page.getByText("GreenGrid").first()).toBeVisible();
     await expect(page.getByText("EduBridge").first()).toBeVisible();
 
-    // Verify 3D vault stage switching works without runtime errors
+    // Verify 3D vault stage switching & viewport X-Ray toggle work without runtime errors
+    await page.getByRole("button", { name: /X-Ray View/i }).click();
+    await expect(page.getByRole("button", { name: /Exploded X-Ray/i })).toBeVisible();
     await page.getByRole("button", { name: /Conditional Loan/i }).click();
     await expect(page.getByText(/Dev ₹80k/i)).toBeVisible();
+
+    // Verify interactive Partition Simulator & Cohort Filter work on scroll
+    await page.getByRole("button", { name: /Honest Failure/i }).click();
+    await expect(page.getByText(/refunded pro-rata/i)).toBeVisible();
+    await page.getByRole("button", { name: /TIER 01 • ON-CHAIN VERIFIED/i }).click();
+    await expect(page.getByText(/Specimen Verification Payload/i)).toBeVisible();
+
     expect(errors).toEqual([]);
 
     // Check no horizontal overflow on desktop or mobile

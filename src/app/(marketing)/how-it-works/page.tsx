@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { MarketingNavbar } from "@/components/layout/marketing-navbar";
 import { MarketingFooter } from "@/components/layout/marketing-footer";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { HowItWorks3DShowcase } from "@/components/vault/how-it-works-3d";
 
 export default function HowItWorksPage() {
@@ -29,7 +30,7 @@ export default function HowItWorksPage() {
         <HowItWorks3DShowcase />
 
         <div className="grid gap-10 md:grid-cols-3 border-t border-[#64748B]/30 pt-12">
-          <div>
+          <ScrollReveal delay={0}>
             <span className="font-mono text-xs text-[#B8C2CC]">01</span>
             <h2 className="mt-2 text-lg font-semibold text-[#F5F7FA]">
               Segregated Vault Math
@@ -40,9 +41,9 @@ export default function HowItWorksPage() {
               Milestone Capital, Disbursed Initial Financing, Disbursed
               Milestone Capital, and Refunded Capital.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal delay={0.08}>
             <span className="font-mono text-xs text-[#F5F7FA]">02</span>
             <h2 className="mt-2 text-lg font-semibold text-[#F5F7FA]">
               Hybrid Settlement Engine
@@ -52,9 +53,9 @@ export default function HowItWorksPage() {
               three conditional loan settlements: Debt Forgiveness, Simulated
               Equity Conversion, or Revenue Sharing with a predefined cap.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal delay={0.16}>
             <span className="font-mono text-xs text-[#64748B]">03</span>
             <h2 className="mt-2 text-lg font-semibold text-[#F5F7FA]">
               Genuine Failure vs. Misuse
@@ -64,7 +65,7 @@ export default function HowItWorksPage() {
               returns unused vault reserves. Confirmed misuse freezes
               disbursements and initiates contractual recovery.
             </p>
-          </div>
+          </ScrollReveal>
         </div>
 
         <div className="flex flex-wrap gap-3 border-t border-[#64748B]/30 pt-10">

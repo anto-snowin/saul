@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { animate, stagger } from "animejs";
 import {
   AnimatePresence,
   motion,
@@ -180,6 +181,22 @@ export function LandingContent({
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const heroSectionRef = useRef<HTMLElement | null>(null);
+  const kpiStripRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const strip = kpiStripRef.current;
+    if (!strip) return;
+    const anim = animate(strip.children, {
+      translateY: [14, 0],
+      opacity: [0.4, 1],
+      duration: 600,
+      delay: stagger(75),
+      ease: "outExpo",
+    });
+    return () => {
+      anim.revert();
+    };
+  }, []);
   const { scrollYProgress: heroScrollProgress } = useScroll({
     target: heroSectionRef,
     offset: ["start start", "end start"],
@@ -222,11 +239,11 @@ export function LandingContent({
   const activeTierMeta = VERIFICATION_TIERS.find((t) => t.key === activeTier);
 
   return (
-    <div className="bg-[#0B1426] text-[#F5F7FA] overflow-x-clip">
+    <div className="bg-transparent text-[#F5F7FA] overflow-x-clip">
       {/* HERO: Scroll-Linked Spatial 3D Vault Stage */}
       <section
         ref={heroSectionRef}
-        className="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28"
+        className="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28 bg-[#0B1426]/65"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -287,8 +304,9 @@ export function LandingContent({
 
           <ScrollReveal
             delay={0.05}
-            className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-[#64748B]/30 pt-8"
+            className="mt-16 border-t border-[#64748B]/30 pt-8"
           >
+            <div ref={kpiStripRef} className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div>
               <p className="text-xs text-[#64748B]">Vault Capital Deposited</p>
               <p className="mt-1 font-mono text-2xl font-semibold text-[#F5F7FA]">
@@ -313,12 +331,13 @@ export function LandingContent({
                 <AnimatedINRCounter value={stats.totalRefunded} />
               </p>
             </div>
+            </div>
           </ScrollReveal>
         </div>
       </section>
 
       {/* SECTION 2: Scroll-Tracked Architecture + Interactive Simulator */}
-      <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0E182D]">
+      <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0E182D]/78 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-14 lg:grid-cols-12 items-start">
             <div ref={architectureRef} className="lg:col-span-6 space-y-10">
@@ -390,7 +409,7 @@ export function LandingContent({
       </section>
 
       {/* SECTION 3: Architectural Safeguards & Interactive Epistemic Filter */}
-      <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0B1426]">
+      <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0B1426]/72 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <ScrollReveal className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
@@ -494,7 +513,7 @@ export function LandingContent({
       </section>
 
       {/* SECTION 4: Filterable & Expandable Live Cohort Vaults */}
-      <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0E182D]">
+      <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0E182D]/78 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <ScrollReveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -682,7 +701,7 @@ export function LandingContent({
       </section>
 
       {/* SECTION 5: Animated FAQ & Closing Action */}
-      <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0B1426]">
+      <section className="border-t border-[#64748B]/25 py-20 lg:py-28 bg-[#0B1426]/75 backdrop-blur-sm">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F7FA]">

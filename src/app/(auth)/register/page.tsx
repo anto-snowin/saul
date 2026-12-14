@@ -15,6 +15,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { AnimePortalStage } from "@/components/vault/anime-spatial-stage";
 
 type RegisterValues = z.infer<typeof registerSchema>;
 
@@ -71,9 +72,10 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-transparent">
       <MarketingNavbar />
-      <main className="flex-1 mx-auto w-full max-w-xl px-4 py-12 sm:px-6">
+      <main className="flex-1 mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 space-y-6">
+        <AnimePortalStage role="public" />
         <Card className="bg-[#17243A]/80 border-[#64748B]/30">
           <CardHeader>
             <Badge variant="emerald" className="w-fit">

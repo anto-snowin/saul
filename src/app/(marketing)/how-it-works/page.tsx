@@ -9,7 +9,7 @@ import { HowItWorks3DShowcase } from "@/components/vault/how-it-works-3d";
 
 export default function HowItWorksPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B1426]">
+    <div className="min-h-screen flex flex-col bg-transparent">
       <MarketingNavbar />
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-16">
         <div className="max-w-3xl space-y-4">

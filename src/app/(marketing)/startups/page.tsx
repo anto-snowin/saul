@@ -4,7 +4,7 @@ import { readStore } from "@/services/persistence/saul-store";
 import { MarketingNavbar } from "@/components/layout/marketing-navbar";
 import { MarketingFooter } from "@/components/layout/marketing-footer";
 import { StartupsBrowser } from "@/components/investor/startups-browser";
-import { AmbientGrid3D } from "@/components/vault/ambient-grid-3d";
+import { AnimePortalStage } from "@/components/vault/anime-spatial-stage";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -14,9 +14,7 @@ export default async function PublicStartupsPage() {
   const store = await readStore();
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#0B1426]">
-      <AmbientGrid3D className="pointer-events-none fixed inset-0 z-0 opacity-60" />
-      <div className="relative z-10 flex-1 flex flex-col">
+    <div className="relative min-h-screen flex flex-col bg-transparent">
       <MarketingNavbar />
       <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#64748B]/30 pb-6">
@@ -35,10 +33,10 @@ export default async function PublicStartupsPage() {
           </Link>
         </div>
 
+        <AnimePortalStage role="public" />
         <StartupsBrowser projects={store.projects} basePath="/investor/startups" />
       </main>
       <MarketingFooter />
-      </div>
     </div>
   );
 }

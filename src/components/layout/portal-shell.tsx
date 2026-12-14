@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { animate, stagger } from "animejs";
 import {
   Activity,
   AlertTriangle,
@@ -37,6 +38,7 @@ import { WalletStatusControl } from "@/components/wallet/wallet-connect-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { AnimePortalStage } from "@/components/vault/anime-spatial-stage";
 import { formatDateTime, formatINR } from "@/lib/utils";
 
 interface NavItem {
@@ -114,10 +116,30 @@ export function PortalShell({
   const { toast } = useToast();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const mainContentRef = useRef<HTMLDivElement | null>(null);
 
   const navItems = ROLE_NAVS[requiredRole];
   const unreadCount = notifications.filter((n) => !n.isRead).length;
   const hasAccess = Boolean(user && activeRole === requiredRole);
+
+  useEffect(() => {
+    const container = mainContentRef.current;
+    if (!container || !hasAccess) return;
+    const targets = container.querySelectorAll(".rounded-2xl, .rounded-xl");
+    if (targets.length === 0) return;
+
+    const anim = animate(targets, {
+      translateY: [10, 0],
+      opacity: [0.85, 1],
+      duration: 460,
+      delay: stagger(35, { start: 40 }),
+      ease: "outExpo",
+    });
+
+    return () => {
+      anim.revert();
+    };
+  }, [pathname, hasAccess]);
 
   const handleQuickSwitch = async () => {
     const persona = QUICK_PERSONA_FOR_ROLE[requiredRole];
@@ -133,9 +155,9 @@ export function PortalShell({
   };
 
   return (
-    <div className="min-h-screen flex bg-[#0B1426] text-[#F5F7FA]">
+    <div className="min-h-screen flex bg-[#0B1426]/65 text-[#F5F7FA]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#64748B]/25 bg-[#0E182D]">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#64748B]/25 bg-[#0E182D]/85 backdrop-blur-xl">
         <div className="flex h-16 items-center px-5 border-b border-[#64748B]/25">
           <Link href="/">
             <SaulLogo />
@@ -167,6 +189,9 @@ export function PortalShell({
               )}
             </div>
           ) : null}
+          <div className="mt-3">
+            <AnimePortalStage role={requiredRole} compact />
+          </div>
         </div>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
@@ -396,7 +421,10 @@ export function PortalShell({
               </div>
             </Card>
           ) : (
-            children
+            <div ref={mainContentRef}>
+              <AnimePortalStage role={requiredRole} />
+              {children}
+            </div>
           )}
         </main>
       </div>

@@ -8,6 +8,7 @@ import "@rainbow-me/rainbowkit/styles.css";
 import { wagmiConfig } from "@/lib/blockchain/wagmi-config";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { ToastProvider } from "@/components/providers/toast-provider";
+import { Global3DBackdrop } from "@/components/vault/global-3d-backdrop";
 
 const saulRainbowTheme = darkTheme({
   accentColor: "#B8C2CC",
@@ -25,7 +26,10 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       <QueryClientProvider client={queryClient}>
         <RainbowKitProvider theme={saulRainbowTheme} modalSize="compact">
           <AuthProvider>
-            <ToastProvider>{children}</ToastProvider>
+            <ToastProvider>
+              <Global3DBackdrop />
+              <div className="relative z-10">{children}</div>
+            </ToastProvider>
           </AuthProvider>
         </RainbowKitProvider>
       </QueryClientProvider>

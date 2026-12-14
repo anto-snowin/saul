@@ -29,11 +29,11 @@ export function ContractStatusCard() {
   });
 
   return (
-    <Card className="bg-[#0c1320]">
+    <Card className="bg-[#17243A]/75 border-[#64748B]/30">
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Link2 className="h-4 w-4 text-emerald-400" />
+            <Link2 className="h-4 w-4 text-[#B8C2CC]" />
             <CardTitle>Smart Contract &amp; Base Sepolia Binding</CardTitle>
           </div>
           <Badge variant={liveDeployed ? "emerald" : "amber"}>
@@ -56,23 +56,23 @@ export function ContractStatusCard() {
           ].map(([label, addr]) => (
             <div
               key={label}
-              className="flex items-center justify-between rounded-lg border border-slate-800 bg-[#080d16] px-3 py-2"
+              className="flex items-center justify-between rounded-lg border border-[#64748B]/25 bg-[#0B1426] px-3 py-2"
             >
-              <span className="text-slate-300">{label}</span>
-              <span className="font-mono text-slate-400">
+              <span className="text-[#F5F7FA]">{label}</span>
+              <span className="font-mono text-[#B8C2CC]/75">
                 {liveDeployed ? shortenAddress(addr) : "Pending Deploy"}
               </span>
             </div>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px] text-[#64748B]">
           <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+            <ShieldCheck className="h-3.5 w-3.5 text-[#B8C2CC]" />
             Active Network: {chainId === 84532 ? "Base Sepolia (84532)" : `Chain ${chainId}`}
           </span>
           {liveDeployed && onChainBalance !== undefined ? (
-            <span className="font-mono text-lime-300">
+            <span className="font-mono text-[#F5F7FA]">
               On-Chain sINR: {formatUnits(onChainBalance, 18)} sINR
             </span>
           ) : null}

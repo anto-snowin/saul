@@ -40,13 +40,13 @@ export default function AdminUsersPage() {
       notifications={notifications}
       onMarkNotificationsRead={markAllNotificationsRead}
     >
-      <Card className="bg-[#0c1320]">
+      <Card className="bg-[#17243A]/75">
         <CardHeader>
           <CardTitle>Protocol Accounts ({users.length})</CardTitle>
         </CardHeader>
         <CardContent className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+            <thead className="border-b border-[#64748B]/30 text-[11px] uppercase text-[#B8C2CC]">
               <tr>
                 <th className="py-2.5 pr-4">Name &amp; Organization</th>
                 <th className="py-2.5 px-3">Email</th>
@@ -55,15 +55,15 @@ export default function AdminUsersPage() {
                 <th className="py-2.5 pl-3">Assign Role</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/80">
+            <tbody className="divide-y divide-[#64748B]/20">
               {users.map((u) => (
                 <tr key={u.id}>
                   <td className="py-3 pr-4">
-                    <p className="font-semibold text-white">{u.fullName}</p>
-                    <p className="text-slate-400">{u.organization}</p>
+                    <p className="font-semibold text-[#F5F7FA]">{u.fullName}</p>
+                    <p className="text-[#B8C2CC]/75">{u.organization}</p>
                   </td>
-                  <td className="py-3 px-3 text-slate-300">{u.email}</td>
-                  <td className="py-3 px-3 font-mono text-slate-400">
+                  <td className="py-3 px-3 text-[#B8C2CC]">{u.email}</td>
+                  <td className="py-3 px-3 font-mono text-[#64748B]">
                     {shortenAddress(u.walletAddress)}
                   </td>
                   <td className="py-3 px-3">

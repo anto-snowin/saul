@@ -38,8 +38,8 @@ export default function InvestorVaultsPage() {
           return (
             <Card
               key={p.id}
-              className={`bg-[#0c1320] ${
-                v.isPaused ? "border-rose-500/40" : "border-slate-800"
+              className={`bg-[#17243A]/75 ${
+                v.isPaused ? "border-rose-500/40" : "border-[#64748B]/30"
               }`}
             >
               <CardHeader>
@@ -65,49 +65,49 @@ export default function InvestorVaultsPage() {
               </CardHeader>
               <CardContent className="space-y-4 text-xs">
                 <ProjectVault3D project={p} />
-                <div className="grid grid-cols-2 gap-2.5 rounded-xl bg-[#080d16] p-3">
+                <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[#64748B]/20 bg-[#0B1426] p-3">
                   <div>
-                    <p className="text-slate-400">Deposited Capital</p>
-                    <p className="font-mono font-bold text-white">
+                    <p className="text-[#64748B]">Deposited Capital</p>
+                    <p className="font-mono font-bold text-[#F5F7FA]">
                       {formatINR(v.depositedCapital)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-slate-400">Unfunded Commitments</p>
+                    <p className="text-[#64748B]">Unfunded Commitments</p>
                     <p className="font-mono font-semibold text-amber-300">
                       {formatINR(v.committedCapital)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-slate-400">Available Initial Balance</p>
-                    <p className="font-mono font-semibold text-emerald-300">
+                    <p className="text-[#64748B]">Available Initial Balance</p>
+                    <p className="font-mono font-semibold text-[#F5F7FA]">
                       {formatINR(v.availableVaultBalance)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-slate-400">Reserved Milestone Pool</p>
-                    <p className="font-mono font-semibold text-sky-300">
+                    <p className="text-[#64748B]">Reserved Milestone Pool</p>
+                    <p className="font-mono font-semibold text-[#B8C2CC]">
                       {formatINR(v.reservedMilestoneCapital)}
                     </p>
                   </div>
                   <div>
-                    <p className="text-slate-400">Disbursed (Loan + MS)</p>
-                    <p className="font-mono text-slate-200">
+                    <p className="text-[#64748B]">Disbursed (Loan + MS)</p>
+                    <p className="font-mono text-[#B8C2CC]">
                       {formatINR(
                         v.disbursedInitialFinancing + v.disbursedMilestoneCapital,
                       )}
                     </p>
                   </div>
                   <div>
-                    <p className="text-slate-400">Refunded to Investors</p>
-                    <p className="font-mono text-lime-300">
+                    <p className="text-[#64748B]">Refunded to Investors</p>
+                    <p className="font-mono text-[#F5F7FA]">
                       {formatINR(v.refundedCapital)}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-slate-800 pt-2.5">
-                  <span className="font-mono text-[11px] text-emerald-400">
+                <div className="flex items-center justify-between border-t border-[#64748B]/25 pt-2.5">
+                  <span className="font-mono text-[11px] text-[#B8C2CC]">
                     Invariant Check: {formatINR(partitionedSum)} =={" "}
                     {formatINR(v.depositedCapital)}
                   </span>

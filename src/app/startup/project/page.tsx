@@ -29,14 +29,14 @@ export default function StartupProjectPage() {
       onMarkNotificationsRead={markAllNotificationsRead}
     >
       {!project ? (
-        <Card className="p-8 text-center bg-[#0c1320]">
+        <Card className="p-8 text-center bg-[#17243A]/75">
           <Link href="/startup/funding">
             <Button>Launch Onboarding Wizard</Button>
           </Link>
         </Card>
       ) : (
         <div className="space-y-6">
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -59,33 +59,33 @@ export default function StartupProjectPage() {
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
               <div>
-                <p className="text-xs uppercase text-slate-400 font-semibold">
+                <p className="text-xs uppercase text-[#64748B] font-semibold">
                   Problem Statement
                 </p>
-                <p className="mt-1 text-slate-300">{project.problemStatement}</p>
+                <p className="mt-1 text-[#B8C2CC]">{project.problemStatement}</p>
               </div>
               <div>
-                <p className="text-xs uppercase text-slate-400 font-semibold">
+                <p className="text-xs uppercase text-[#64748B] font-semibold">
                   Proposed Solution
                 </p>
-                <p className="mt-1 text-slate-300">{project.proposedSolution}</p>
+                <p className="mt-1 text-[#B8C2CC]">{project.proposedSolution}</p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t border-slate-800 text-xs">
+              <div className="grid gap-3 sm:grid-cols-3 pt-2 border-t border-[#64748B]/25 text-xs">
                 <div>
-                  <span className="text-slate-400">Funding Target</span>
-                  <p className="font-mono font-bold text-white mt-0.5">
+                  <span className="text-[#64748B]">Funding Target</span>
+                  <p className="font-mono font-bold text-[#F5F7FA] mt-0.5">
                     {formatINR(project.fundingTarget)}
                   </p>
                 </div>
                 <div>
-                  <span className="text-slate-400">Initial Financing</span>
-                  <p className="font-mono font-bold text-emerald-300 mt-0.5">
+                  <span className="text-[#64748B]">Initial Financing</span>
+                  <p className="font-mono font-bold text-[#F5F7FA] mt-0.5">
                     {formatINR(project.initialFinancingAllocation)}
                   </p>
                 </div>
                 <div>
-                  <span className="text-slate-400">Milestone Pool</span>
-                  <p className="font-mono font-bold text-sky-300 mt-0.5">
+                  <span className="text-[#64748B]">Milestone Pool</span>
+                  <p className="font-mono font-bold text-[#B8C2CC] mt-0.5">
                     {formatINR(project.milestonePoolAllocation)}
                   </p>
                 </div>
@@ -93,7 +93,7 @@ export default function StartupProjectPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>Approved Recipients Whitelist</CardTitle>
@@ -109,24 +109,24 @@ export default function StartupProjectPage() {
             </CardHeader>
             <CardContent className="space-y-2.5">
               {project.approvedRecipients.length === 0 ? (
-                <p className="text-xs text-slate-500 py-4">
+                <p className="text-xs text-[#64748B] py-4">
                   No approved recipients registered yet.
                 </p>
               ) : (
                 project.approvedRecipients.map((r) => (
                   <div
                     key={r.id}
-                    className="rounded-xl border border-slate-800 bg-[#080d16] p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
                     <div>
-                      <p className="font-semibold text-white">{r.recipientName}</p>
-                      <p className="font-mono text-slate-400">
+                      <p className="font-semibold text-[#F5F7FA]">{r.recipientName}</p>
+                      <p className="font-mono text-[#B8C2CC]/75">
                         {shortenAddress(r.walletAddress)}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge variant="slate">{r.allowedCategory}</Badge>
-                      <span className="font-mono font-semibold text-emerald-300">
+                      <span className="font-mono font-semibold text-[#F5F7FA]">
                         Max {formatINR(r.maxAllocation)}
                       </span>
                     </div>

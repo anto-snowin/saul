@@ -52,9 +52,9 @@ export default function StartupDashboardPage() {
       onMarkNotificationsRead={markAllNotificationsRead}
     >
       {!myProject ? (
-        <Card className="p-8 text-center bg-[#0c1320] space-y-4">
-          <p className="text-lg font-bold text-white">No Startup Proposal Yet</p>
-          <p className="text-sm text-slate-400">
+        <Card className="p-8 text-center bg-[#17243A]/75 space-y-4">
+          <p className="text-lg font-bold text-[#F5F7FA]">No Startup Proposal Yet</p>
+          <p className="text-sm text-[#B8C2CC]/80">
             Launch the multi-step onboarding wizard to configure your funding target, expense budget, and milestone tranches.
           </p>
           <Link href="/startup/funding">
@@ -67,14 +67,14 @@ export default function StartupDashboardPage() {
       ) : (
         <div className="space-y-6">
           {/* Header Banner */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-[#0c1320] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#64748B]/30 bg-[#17243A]/75 p-5">
             <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 font-mono text-lg font-bold text-emerald-300">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#B8C2CC]/30 bg-[#0B1426] font-mono text-lg font-bold text-[#F5F7FA]">
                 {myProject.logoText}
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-bold text-white">
+                  <h2 className="text-xl font-bold text-[#F5F7FA]">
                     {myProject.startupName}
                   </h2>
                   <ProjectStatusBadge status={myProject.status} />
@@ -82,7 +82,7 @@ export default function StartupDashboardPage() {
                     <Badge variant="rose">Vault Paused</Badge>
                   ) : null}
                 </div>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-[#B8C2CC]/75 mt-1">
                   {myProject.industry} • Assigned Evaluator: {myProject.assignedEvaluatorName}
                 </p>
               </div>
@@ -128,9 +128,9 @@ export default function StartupDashboardPage() {
 
           {/* KPI Strip */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Vault Deposited</p>
-              <p className="mt-1.5 font-mono text-xl font-bold text-white">
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/80">Vault Deposited</p>
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#F5F7FA]">
                 {formatINR(myProject.vault.depositedCapital)}
               </p>
               <Progress
@@ -138,49 +138,49 @@ export default function StartupDashboardPage() {
                 max={myProject.fundingTarget}
                 className="mt-2"
               />
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-[#64748B]">
                 Target: {formatINR(myProject.fundingTarget)}
               </p>
             </Card>
 
-            <Card className="p-4 bg-[#0c1320]">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <Card className="p-4 bg-[#17243A]/75">
+              <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
                 <span>Available Initial Capital</span>
-                <Landmark className="h-4 w-4 text-emerald-400" />
+                <Landmark className="h-4 w-4 text-[#B8C2CC]" />
               </div>
-              <p className="mt-1.5 font-mono text-xl font-bold text-emerald-300">
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#F5F7FA]">
                 {formatINR(myProject.vault.availableVaultBalance)}
               </p>
-              <p className="mt-2 text-[11px] text-slate-400">
+              <p className="mt-2 text-[11px] text-[#B8C2CC]/75">
                 Loan Status:{" "}
-                <span className="uppercase text-lime-300 font-semibold">
+                <span className="uppercase text-[#F5F7FA] font-semibold">
                   {myProject.loan.status.replace(/_/g, " ")}
                 </span>
               </p>
             </Card>
 
-            <Card className="p-4 bg-[#0c1320]">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <Card className="p-4 bg-[#17243A]/75">
+              <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
                 <span>Outstanding Conditional Loan</span>
-                <Scale className="h-4 w-4 text-sky-400" />
+                <Scale className="h-4 w-4 text-[#B8C2CC]" />
               </div>
-              <p className="mt-1.5 font-mono text-xl font-bold text-white">
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#F5F7FA]">
                 {formatINR(myProject.loan.outstandingPrincipal)}
               </p>
-              <p className="mt-2 text-[11px] text-slate-400 capitalize">
+              <p className="mt-2 text-[11px] text-[#B8C2CC]/75 capitalize">
                 Mode: {myProject.settlementOption.replace("_", " ")}
               </p>
             </Card>
 
-            <Card className="p-4 bg-[#0c1320]">
-              <div className="flex items-center justify-between text-xs text-slate-400">
+            <Card className="p-4 bg-[#17243A]/75">
+              <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
                 <span>Reserved Milestone Pool</span>
-                <Layers className="h-4 w-4 text-lime-300" />
+                <Layers className="h-4 w-4 text-[#B8C2CC]" />
               </div>
-              <p className="mt-1.5 font-mono text-xl font-bold text-sky-300">
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#B8C2CC]">
                 {formatINR(myProject.vault.reservedMilestoneCapital)}
               </p>
-              <p className="mt-2 text-[11px] text-slate-400">
+              <p className="mt-2 text-[11px] text-[#B8C2CC]/75">
                 {myProject.milestones.filter((m) => m.status === "approved_released").length} /{" "}
                 {myProject.milestones.length} Milestones Released
               </p>
@@ -190,13 +190,13 @@ export default function StartupDashboardPage() {
           {/* 3D Milestone Tower + Budget Utilization Chart */}
           <div className="grid gap-6 lg:grid-cols-2">
             <MilestoneTower3D project={myProject} />
-            <Card className="bg-[#0c1320]">
+            <Card className="bg-[#17243A]/75">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Conditional Budget Utilization</CardTitle>
                   <Link
                     href="/startup/expenses"
-                    className="text-xs font-medium text-emerald-400 hover:underline"
+                    className="text-xs font-medium text-[#B8C2CC] hover:text-[#F5F7FA] hover:underline"
                   >
                     Manage Expenses
                   </Link>
@@ -211,13 +211,13 @@ export default function StartupDashboardPage() {
             </Card>
           </div>
 
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Milestone Execution Timeline</CardTitle>
                   <Link
                     href="/startup/evidence"
-                    className="text-xs font-medium text-emerald-400 hover:underline"
+                    className="text-xs font-medium text-[#B8C2CC] hover:text-[#F5F7FA] hover:underline"
                   >
                     Upload Evidence
                   </Link>
@@ -230,16 +230,16 @@ export default function StartupDashboardPage() {
                 {myProject.milestones.map((ms) => (
                   <div
                     key={ms.id}
-                    className="rounded-xl border border-slate-800 bg-[#080d16] p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 flex items-center justify-between gap-3"
                   >
                     <div>
-                      <p className="text-xs font-mono text-emerald-400">
+                      <p className="text-xs font-mono text-[#F5F7FA]">
                         Milestone {ms.sequenceNumber} • {formatINR(ms.budgetAllocation)}
                       </p>
-                      <p className="text-sm font-semibold text-white mt-0.5">
+                      <p className="text-sm font-semibold text-[#F5F7FA] mt-0.5">
                         {ms.name}
                       </p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-[#B8C2CC]/75 mt-0.5">
                         Due {ms.expectedCompletionDate}
                       </p>
                     </div>
@@ -265,34 +265,34 @@ export default function StartupDashboardPage() {
           {/* Quick Actions Grid */}
           <div className="grid gap-4 sm:grid-cols-3">
             <Link href="/startup/project">
-              <Card className="p-4 bg-[#0c1320] hover:border-emerald-500/40 transition-colors cursor-pointer">
-                <Building2 className="h-5 w-5 text-emerald-400" />
-                <p className="mt-2 text-sm font-semibold text-white">
+              <Card className="p-4 bg-[#17243A]/75 hover:border-[#B8C2CC]/45 transition-colors cursor-pointer">
+                <Building2 className="h-5 w-5 text-[#B8C2CC]" />
+                <p className="mt-2 text-sm font-semibold text-[#F5F7FA]">
                   Inspect Startup Proposal
                 </p>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[#B8C2CC]/75 mt-0.5">
                   Review problem statement, deliverables &amp; risk disclosures.
                 </p>
               </Card>
             </Link>
             <Link href="/startup/evidence">
-              <Card className="p-4 bg-[#0c1320] hover:border-emerald-500/40 transition-colors cursor-pointer">
-                <FileText className="h-5 w-5 text-sky-400" />
-                <p className="mt-2 text-sm font-semibold text-white">
+              <Card className="p-4 bg-[#17243A]/75 hover:border-[#B8C2CC]/45 transition-colors cursor-pointer">
+                <FileText className="h-5 w-5 text-[#B8C2CC]" />
+                <p className="mt-2 text-sm font-semibold text-[#F5F7FA]">
                   Submit Milestone Evidence
                 </p>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[#B8C2CC]/75 mt-0.5">
                   Attach SHA-256 verified artifacts for independent review.
                 </p>
               </Card>
             </Link>
             <Link href="/startup/settlement">
-              <Card className="p-4 bg-[#0c1320] hover:border-emerald-500/40 transition-colors cursor-pointer">
-                <Scale className="h-5 w-5 text-lime-300" />
-                <p className="mt-2 text-sm font-semibold text-white">
+              <Card className="p-4 bg-[#17243A]/75 hover:border-[#B8C2CC]/45 transition-colors cursor-pointer">
+                <Scale className="h-5 w-5 text-[#F5F7FA]" />
+                <p className="mt-2 text-sm font-semibold text-[#F5F7FA]">
                   Hybrid Settlement Console
                 </p>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[#B8C2CC]/75 mt-0.5">
                   Report simulated revenue or inspect forgiveness/equity terms.
                 </p>
               </Card>

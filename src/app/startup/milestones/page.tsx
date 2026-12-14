@@ -33,11 +33,11 @@ export default function StartupMilestonesPage() {
       {!project ? null : (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-sm text-slate-300">
-              <Layers className="h-4 w-4 text-emerald-400" />
+            <div className="flex items-center gap-2 text-sm text-[#B8C2CC]">
+              <Layers className="h-4 w-4 text-[#B8C2CC]" />
               <span>
                 Reserved Milestone Pool:{" "}
-                <strong className="font-mono text-sky-300">
+                <strong className="font-mono text-[#F5F7FA]">
                   {formatINR(project.vault.reservedMilestoneCapital)}
                 </strong>
               </span>
@@ -64,11 +64,11 @@ export default function StartupMilestonesPage() {
                 .reduce((s, v) => s + v.votingWeight, 0);
 
               return (
-                <Card key={ms.id} className="bg-[#0c1320]">
+                <Card key={ms.id} className="bg-[#17243A]/75">
                   <CardHeader>
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <span className="font-mono text-xs text-emerald-400">
+                        <span className="font-mono text-xs text-[#F5F7FA]">
                           Milestone {ms.sequenceNumber} •{" "}
                           {formatINR(ms.budgetAllocation)}
                         </span>
@@ -97,13 +97,13 @@ export default function StartupMilestonesPage() {
                   </CardHeader>
 
                   <CardContent className="space-y-4 text-xs">
-                    <p className="text-slate-300 leading-relaxed">{ms.description}</p>
+                    <p className="text-[#B8C2CC] leading-relaxed">{ms.description}</p>
 
-                    <div className="rounded-xl bg-[#080d16] p-3">
-                      <p className="font-semibold text-slate-300">
+                    <div className="rounded-xl border border-[#64748B]/20 bg-[#0B1426] p-3">
+                      <p className="font-semibold text-[#F5F7FA]">
                         Required Deliverables
                       </p>
-                      <ul className="mt-1.5 list-disc pl-4 space-y-1 text-slate-400">
+                      <ul className="mt-1.5 list-disc pl-4 space-y-1 text-[#B8C2CC]/75">
                         {ms.requiredDeliverables.map((d) => (
                           <li key={d}>{d}</li>
                         ))}
@@ -122,22 +122,22 @@ export default function StartupMilestonesPage() {
 
                     {subs.length > 0 ? (
                       <div className="space-y-2">
-                        <p className="font-semibold text-slate-300">
+                        <p className="font-semibold text-[#F5F7FA]">
                           Uploaded Evidence Submissions
                         </p>
                         {subs.map((sub) => (
                           <div
                             key={sub.id}
-                            className="rounded-lg border border-slate-800 bg-[#080d16] p-3 flex flex-wrap items-center justify-between gap-2"
+                            className="rounded-lg border border-[#64748B]/30 bg-[#0B1426] p-3 flex flex-wrap items-center justify-between gap-2"
                           >
                             <div>
-                              <p className="font-semibold text-white">
+                              <p className="font-semibold text-[#F5F7FA]">
                                 v{sub.submissionVersion}: {sub.fileName}
                               </p>
-                              <p className="text-slate-400 mt-0.5">
+                              <p className="text-[#B8C2CC]/75 mt-0.5">
                                 {sub.summary}
                               </p>
-                              <p className="font-mono text-[10px] text-slate-500 mt-1">
+                              <p className="font-mono text-[10px] text-[#64748B] mt-1">
                                 SHA-256: {sub.evidenceSha256.slice(0, 24)}...
                               </p>
                             </div>
@@ -149,29 +149,29 @@ export default function StartupMilestonesPage() {
 
                     {revs.length > 0 ? (
                       <div className="space-y-2">
-                        <p className="font-semibold text-slate-300">
+                        <p className="font-semibold text-[#F5F7FA]">
                           Evaluator Comments
                         </p>
                         {revs.map((rev) => (
                           <div
                             key={rev.id}
-                            className="rounded-lg border border-sky-500/25 bg-sky-500/5 p-3"
+                            className="rounded-lg border border-[#64748B]/35 bg-[#0B1426] p-3"
                           >
-                            <p className="font-semibold text-sky-300">
+                            <p className="font-semibold text-[#F5F7FA]">
                               {rev.evaluatorName} ({rev.decision})
                             </p>
-                            <p className="mt-1 text-slate-300">{rev.comments}</p>
+                            <p className="mt-1 text-[#B8C2CC]">{rev.comments}</p>
                           </div>
                         ))}
                       </div>
                     ) : null}
 
                     {votes.length > 0 ? (
-                      <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3 flex items-center justify-between">
-                        <span className="text-emerald-200">
+                      <div className="rounded-lg border border-[#B8C2CC]/30 bg-[#0B1426] p-3 flex items-center justify-between">
+                        <span className="text-[#B8C2CC]">
                           Investor Voting Tally ({votes.length} ballots cast)
                         </span>
-                        <span className="font-mono font-bold text-emerald-300">
+                        <span className="font-mono font-bold text-[#F5F7FA]">
                           Approve Weight: {formatINR(approveWeight)}
                         </span>
                       </div>

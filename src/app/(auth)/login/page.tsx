@@ -168,7 +168,7 @@ export default function LoginPage() {
   const quickProfiles = demoAccounts.filter((d) => featuredDemoIds.has(d.id));
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#05070c]">
+    <div className="relative min-h-screen flex flex-col bg-[#0B1426]">
       <AmbientGrid3D className="pointer-events-none fixed inset-0 z-0 opacity-75" />
       <div className="relative z-10 flex-1 flex flex-col">
         <MarketingNavbar />
@@ -176,10 +176,10 @@ export default function LoginPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Badge variant="emerald">Nonce-Verified &amp; Role-Scoped Access</Badge>
-            <h1 className="mt-2 text-3xl font-bold text-white">
+            <h1 className="mt-2 text-3xl font-bold text-[#F5F7FA]">
               Sign In to SAUL Protocol
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-[#B8C2CC]/80">
               Authenticate via Web3 wallet signature, registered email, or instant simulated role personas.
             </p>
           </div>
@@ -191,10 +191,10 @@ export default function LoginPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Wallet + Email Column */}
           <div className="lg:col-span-5 space-y-6">
-            <Card className="bg-[#0c1320]">
+            <Card className="bg-[#17243A]/85 border-[#64748B]/30">
               <CardHeader>
-                <div className="flex items-center gap-2 text-emerald-400">
-                  <Wallet className="h-5 w-5" />
+                <div className="flex items-center gap-2 text-[#F5F7FA]">
+                  <Wallet className="h-5 w-5 text-[#B8C2CC]" />
                   <CardTitle>Web3 Wallet Authentication</CardTitle>
                 </div>
                 <CardDescription>
@@ -214,17 +214,17 @@ export default function LoginPage() {
                     Sign Nonce &amp; Verify Wallet
                   </Button>
                 ) : (
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-[#64748B]">
                     Connect MetaMask, Coinbase Wallet, or any injected EVM wallet to sign a login nonce.
                   </p>
                 )}
               </CardContent>
             </Card>
 
-            <Card className="bg-[#0c1320]">
+            <Card className="bg-[#17243A]/85 border-[#64748B]/30">
               <CardHeader>
-                <div className="flex items-center gap-2 text-lime-300">
-                  <KeyRound className="h-5 w-5" />
+                <div className="flex items-center gap-2 text-[#F5F7FA]">
+                  <KeyRound className="h-5 w-5 text-[#B8C2CC]" />
                   <CardTitle>Email Account Login</CardTitle>
                 </div>
                 <CardDescription>
@@ -251,11 +251,11 @@ export default function LoginPage() {
 
           {/* Instant Role Demo Profiles */}
           <div className="lg:col-span-7">
-            <Card className="bg-[#0c1320] border-emerald-500/25">
+            <Card className="bg-[#17243A]/85 border-[#B8C2CC]/25">
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-emerald-300">
-                    <UserCheck className="h-5 w-5" />
+                  <div className="flex items-center gap-2 text-[#F5F7FA]">
+                    <UserCheck className="h-5 w-5 text-[#B8C2CC]" />
                     <CardTitle>Simulated Role Personas (End-to-End Demo)</CardTitle>
                   </div>
                   <Badge variant="amber">Simulated Accounts</Badge>
@@ -273,14 +273,14 @@ export default function LoginPage() {
                       type="button"
                       disabled={submitting}
                       onClick={() => handleDemoSignIn(acct)}
-                      className="flex flex-col justify-between rounded-xl border border-slate-800 bg-[#080d16] p-4 text-left hover:border-emerald-500/60 hover:bg-emerald-500/5 transition-all cursor-pointer"
+                      className="flex flex-col justify-between rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 text-left hover:border-[#B8C2CC]/60 hover:bg-[#17243A] transition-all cursor-pointer"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-sm font-semibold text-white">
+                          <p className="text-sm font-semibold text-[#F5F7FA]">
                             {acct.fullName}
                           </p>
-                          <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1">
+                          <p className="text-xs text-[#B8C2CC]/75 mt-0.5 flex items-center gap-1">
                             <Building2 className="h-3 w-3" />
                             {acct.organization}
                           </p>

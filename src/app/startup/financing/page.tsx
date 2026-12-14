@@ -99,26 +99,26 @@ export default function StartupFinancingPage() {
       {!project ? null : (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Authorized Principal</p>
-              <p className="mt-1.5 font-mono text-xl font-bold text-white">
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/75">Authorized Principal</p>
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#F5F7FA]">
                 {formatINR(project.loan.authorizedPrincipal)}
               </p>
             </Card>
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Disbursed So Far</p>
-              <p className="mt-1.5 font-mono text-xl font-bold text-emerald-300">
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/75">Disbursed So Far</p>
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#F5F7FA]">
                 {formatINR(project.loan.disbursedPrincipal)}
               </p>
             </Card>
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Outstanding Obligation</p>
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/75">Outstanding Obligation</p>
               <p className="mt-1.5 font-mono text-xl font-bold text-amber-300">
                 {formatINR(project.loan.outstandingPrincipal)}
               </p>
             </Card>
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Approval Gates</p>
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/75">Approval Gates</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 <Badge variant={project.loan.evaluatorApprovedBy ? "emerald" : "amber"}>
                   Evaluator: {project.loan.evaluatorApprovedBy ? "Approved" : "Pending"}
@@ -130,12 +130,12 @@ export default function StartupFinancingPage() {
             </Card>
           </div>
 
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <CardTitle className="flex items-center gap-2">
-                    <Landmark className="h-5 w-5 text-emerald-400" />
+                    <Landmark className="h-5 w-5 text-[#B8C2CC]" />
                     Approved Expense Budget Caps (Revision v
                     {project.budgets[0]?.revisionVersion ?? 1})
                   </CardTitle>
@@ -154,11 +154,11 @@ export default function StartupFinancingPage() {
               {project.budgets.map((b, idx) => (
                 <div
                   key={b.id}
-                  className="rounded-xl border border-slate-800 bg-[#080d16] p-4 space-y-2"
+                  className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 space-y-2"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-semibold text-white">
+                      <span className="text-sm font-semibold text-[#F5F7FA]">
                         {b.category}
                       </span>
                       <Badge variant={b.isApproved ? "emerald" : "amber"}>
@@ -166,7 +166,7 @@ export default function StartupFinancingPage() {
                       </Badge>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-xs text-slate-400 font-mono">
+                      <span className="text-xs text-[#B8C2CC]/75 font-mono">
                         Spent: {formatINR(b.spentAmount)}
                       </span>
                       <Input
@@ -189,9 +189,9 @@ export default function StartupFinancingPage() {
               ))}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#B8C2CC]/80">
                   Revision Total:{" "}
-                  <span className="font-mono font-bold text-white">
+                  <span className="font-mono font-bold text-[#F5F7FA]">
                     {formatINR(
                       editableBudgets.reduce(
                         (s, c) => s + Number(c.allocatedAmount || 0),

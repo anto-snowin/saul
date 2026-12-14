@@ -22,7 +22,7 @@ export default function InvestorMilestonesPage() {
     >
       <div className="space-y-6">
         {projects.map((p) => (
-          <Card key={p.id} className="bg-[#0c1320]">
+          <Card key={p.id} className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -44,10 +44,10 @@ export default function InvestorMilestonesPage() {
               {p.milestones.map((m) => (
                 <div
                   key={m.id}
-                  className="rounded-xl border border-slate-800 bg-[#080d16] p-3.5 space-y-2 text-xs"
+                  className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 space-y-2 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-emerald-400">
+                    <span className="font-mono text-[#F5F7FA]">
                       M{m.sequenceNumber} • {formatINR(m.budgetAllocation)}
                     </span>
                     <Badge
@@ -64,8 +64,8 @@ export default function InvestorMilestonesPage() {
                       {m.status.replace(/_/g, " ")}
                     </Badge>
                   </div>
-                  <p className="font-semibold text-white">{m.name}</p>
-                  <p className="text-slate-400">{m.description}</p>
+                  <p className="font-semibold text-[#F5F7FA]">{m.name}</p>
+                  <p className="text-[#B8C2CC]/75">{m.description}</p>
                 </div>
               ))}
             </CardContent>

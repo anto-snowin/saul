@@ -139,7 +139,7 @@ export default function StartupExpensesPage() {
 
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Request Disbursement Form */}
-            <Card className="bg-[#0c1320]">
+            <Card className="bg-[#17243A]/75">
               <CardHeader>
                 <CardTitle>Execute Authorized Disbursement</CardTitle>
                 <CardDescription>
@@ -149,7 +149,7 @@ export default function StartupExpensesPage() {
               <CardContent>
                 <form onSubmit={handleDisburse} className="space-y-3">
                   <div>
-                    <label className="text-xs text-slate-300">Budget Category</label>
+                    <label className="text-xs text-[#B8C2CC]">Budget Category</label>
                     <Select
                       value={selectedBudgetId}
                       onChange={(e) => setBudgetId(e.target.value)}
@@ -165,7 +165,7 @@ export default function StartupExpensesPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Approved Recipient
                     </label>
                     <Select
@@ -183,7 +183,7 @@ export default function StartupExpensesPage() {
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="text-xs text-slate-300">Amount (₹)</label>
+                      <label className="text-xs text-[#B8C2CC]">Amount (₹)</label>
                       <Input
                         type="number"
                         required
@@ -193,7 +193,7 @@ export default function StartupExpensesPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs text-slate-300">
+                      <label className="text-xs text-[#B8C2CC]">
                         Invoice Reference
                       </label>
                       <Input
@@ -206,7 +206,7 @@ export default function StartupExpensesPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-slate-300">Purpose / Deliverable</label>
+                    <label className="text-xs text-[#B8C2CC]">Purpose / Deliverable</label>
                     <Input
                       required
                       value={purpose}
@@ -217,7 +217,7 @@ export default function StartupExpensesPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Idempotency Key (Prevents Duplicate Payouts)
                     </label>
                     <Input
@@ -237,7 +237,7 @@ export default function StartupExpensesPage() {
             </Card>
 
             {/* Register Approved Recipient */}
-            <Card className="bg-[#0c1320]">
+            <Card className="bg-[#17243A]/75">
               <CardHeader>
                 <CardTitle>Register Approved Vendor / Recipient</CardTitle>
                 <CardDescription>
@@ -247,7 +247,7 @@ export default function StartupExpensesPage() {
               <CardContent>
                 <form onSubmit={handleAddRecipient} className="space-y-3">
                   <div>
-                    <label className="text-xs text-slate-300">Recipient Name</label>
+                    <label className="text-xs text-[#B8C2CC]">Recipient Name</label>
                     <Input
                       required
                       value={recName}
@@ -257,7 +257,7 @@ export default function StartupExpensesPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Recipient Wallet Address
                     </label>
                     <Input
@@ -269,7 +269,7 @@ export default function StartupExpensesPage() {
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="text-xs text-slate-300">
+                      <label className="text-xs text-[#B8C2CC]">
                         Allowed Category
                       </label>
                       <Select
@@ -285,7 +285,7 @@ export default function StartupExpensesPage() {
                       </Select>
                     </div>
                     <div>
-                      <label className="text-xs text-slate-300">
+                      <label className="text-xs text-[#B8C2CC]">
                         Max Allocation (₹)
                       </label>
                       <Input
@@ -312,34 +312,34 @@ export default function StartupExpensesPage() {
           </div>
 
           {/* Recorded Disbursements */}
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <CardTitle>Recorded Loan Disbursements</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {project.disbursements.length === 0 ? (
-                <p className="text-xs text-slate-500 py-4 text-center">
+                <p className="text-xs text-[#64748B] py-4 text-center">
                   No disbursements executed yet.
                 </p>
               ) : (
                 project.disbursements.map((d) => (
                   <div
                     key={d.id}
-                    className="rounded-xl border border-slate-800 bg-[#080d16] p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
+                    className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
                   >
                     <div>
-                      <p className="font-semibold text-white">
+                      <p className="font-semibold text-[#F5F7FA]">
                         {d.recipientName} • {d.category}
                       </p>
-                      <p className="text-slate-400 mt-0.5">
+                      <p className="text-[#B8C2CC]/75 mt-0.5">
                         {d.purpose} (Invoice: {d.invoiceReference})
                       </p>
-                      <p className="font-mono text-[11px] text-slate-500 mt-1">
+                      <p className="font-mono text-[11px] text-[#64748B] mt-1">
                         {formatDateTime(d.disbursedAt)} • {shortenAddress(d.txHash)}
                       </p>
                     </div>
                     <div className="text-right space-y-1">
-                      <p className="font-mono text-base font-bold text-emerald-300">
+                      <p className="font-mono text-base font-bold text-[#F5F7FA]">
                         {formatINR(d.amount)}
                       </p>
                       <VerificationBadge tier={d.verificationTier} />

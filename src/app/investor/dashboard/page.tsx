@@ -144,13 +144,13 @@ export default function InvestorDashboardPage() {
     >
       <div className="space-y-6">
         {/* Top Action Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-[#0c1320] to-lime-400/5 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#B8C2CC]/25 bg-gradient-to-r from-[#17243A] via-[#17243A]/90 to-[#0B1426] p-5">
           <div>
             <Badge variant="emerald">Mock Stablecoin Balance (sINR)</Badge>
-            <p className="mt-2 font-mono text-2xl font-bold text-white">
+            <p className="mt-2 font-mono text-2xl font-bold text-[#F5F7FA]">
               {formatINR(user?.mockStablecoinBalance ?? 0)} sINR
             </p>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#B8C2CC]/80 mt-0.5">
               1 sINR = ₹1 simulated ERC-20 stablecoin for Base Sepolia prototype deposits.
             </p>
           </div>
@@ -161,7 +161,7 @@ export default function InvestorDashboardPage() {
               onClick={handleMintDemoTokens}
               disabled={minting}
             >
-              <Coins className="h-4 w-4 text-lime-300" />
+              <Coins className="h-4 w-4 text-[#B8C2CC]" />
               {minting ? "Minting..." : "Mint ₹5L Mock sINR"}
             </Button>
             <Link href="/investor/startups">
@@ -209,15 +209,15 @@ export default function InvestorDashboardPage() {
           ].map((kpi) => {
             const Icon = kpi.icon;
             return (
-              <Card key={kpi.label} className="p-4 bg-[#0c1320]">
-                <div className="flex items-center justify-between text-xs text-slate-400">
+              <Card key={kpi.label} className="p-4 bg-[#17243A]/75 border-[#64748B]/30">
+                <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
                   <span>{kpi.label}</span>
-                  <Icon className="h-4 w-4 text-emerald-400" />
+                  <Icon className="h-4 w-4 text-[#B8C2CC]" />
                 </div>
-                <p className="mt-2 font-mono text-xl font-bold text-white">
+                <p className="mt-2 font-mono text-xl font-bold text-[#F5F7FA]">
                   {kpi.value}
                 </p>
-                <p className="mt-1 text-[11px] text-slate-500">{kpi.sub}</p>
+                <p className="mt-1 text-[11px] text-[#64748B]">{kpi.sub}</p>
               </Card>
             );
           })}
@@ -228,7 +228,7 @@ export default function InvestorDashboardPage() {
 
         {/* Interactive Charts Row */}
         <div className="grid gap-6 lg:grid-cols-3">
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <CardTitle>Portfolio Allocation</CardTitle>
               <CardDescription>
@@ -240,7 +240,7 @@ export default function InvestorDashboardPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <CardTitle>Vault Capital Conservation</CardTitle>
               <CardDescription>
@@ -252,7 +252,7 @@ export default function InvestorDashboardPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <CardTitle>Initial Financing Spend Caps</CardTitle>
               <CardDescription>
@@ -267,13 +267,13 @@ export default function InvestorDashboardPage() {
 
         {/* Upcoming Milestone Votes + Cohort Status */}
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>Upcoming Milestone Approvals</CardTitle>
                 <Link
                   href="/investor/governance"
-                  className="text-xs font-medium text-emerald-400 hover:underline"
+                  className="text-xs font-medium text-[#B8C2CC] hover:text-[#F5F7FA] hover:underline"
                 >
                   Open Governance
                 </Link>
@@ -284,23 +284,23 @@ export default function InvestorDashboardPage() {
             </CardHeader>
             <CardContent className="space-y-3">
               {metrics.openVotes.length === 0 ? (
-                <p className="py-6 text-center text-xs text-slate-500">
+                <p className="py-6 text-center text-xs text-[#64748B]">
                   No milestone releases currently awaiting your vote.
                 </p>
               ) : (
                 metrics.openVotes.map(({ project, milestone }) => (
                   <div
                     key={milestone.id}
-                    className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 flex items-center justify-between gap-4"
+                    className="rounded-xl border border-[#B8C2CC]/30 bg-[#0B1426] p-4 flex items-center justify-between gap-4"
                   >
                     <div>
-                      <p className="text-xs text-emerald-300 font-semibold">
+                      <p className="text-xs text-[#B8C2CC] font-semibold">
                         {project.startupName} • Milestone {milestone.sequenceNumber}
                       </p>
-                      <p className="text-sm font-bold text-white mt-0.5">
+                      <p className="text-sm font-bold text-[#F5F7FA] mt-0.5">
                         {milestone.name}
                       </p>
-                      <p className="text-xs text-slate-400 mt-1">
+                      <p className="text-xs text-[#B8C2CC]/75 mt-1">
                         Release Tranche: {formatINR(milestone.budgetAllocation)}
                       </p>
                     </div>
@@ -313,7 +313,7 @@ export default function InvestorDashboardPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <CardTitle>Cohort Status &amp; Settlement Distribution</CardTitle>
               <CardDescription>
@@ -324,12 +324,12 @@ export default function InvestorDashboardPage() {
               {projects.map((p) => (
                 <div
                   key={p.id}
-                  className="rounded-xl border border-slate-800 bg-[#080d16] p-3 space-y-2"
+                  className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Link
                       href={`/investor/startups/${p.slug}`}
-                      className="text-sm font-semibold text-white hover:text-emerald-300"
+                      className="text-sm font-semibold text-[#F5F7FA] hover:text-[#B8C2CC]"
                     >
                       {p.startupName}
                     </Link>
@@ -339,12 +339,12 @@ export default function InvestorDashboardPage() {
                     value={p.vault.depositedCapital}
                     max={p.fundingTarget}
                   />
-                  <div className="flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="flex items-center justify-between text-[11px] text-[#B8C2CC]/80">
                     <span>
                       Deposited: {formatINR(p.vault.depositedCapital)} /{" "}
                       {formatINR(p.fundingTarget)}
                     </span>
-                    <span className="capitalize text-lime-300">
+                    <span className="capitalize text-[#F5F7FA]">
                       {p.settlementOption.replace("_", " ")}
                     </span>
                   </div>
@@ -355,13 +355,13 @@ export default function InvestorDashboardPage() {
         </div>
 
         {/* Recent Transactions */}
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>Recent Protocol Ledger Transactions</CardTitle>
               <Link
                 href="/investor/transactions"
-                className="text-xs font-medium text-emerald-400 hover:underline"
+                className="text-xs font-medium text-[#B8C2CC] hover:text-[#F5F7FA] hover:underline"
               >
                 Full Ledger
               </Link>

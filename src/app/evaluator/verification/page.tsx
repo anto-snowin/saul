@@ -58,7 +58,7 @@ export default function EvaluatorVerificationPage() {
     >
       <div className="space-y-6">
         {projects.map((p) => (
-          <Card key={p.id} className="bg-[#0c1320]">
+          <Card key={p.id} className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -92,22 +92,22 @@ export default function EvaluatorVerificationPage() {
 
             <CardContent className="space-y-4 text-xs">
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-xl border border-slate-800 bg-[#080d16] p-3.5 space-y-1.5">
-                  <p className="font-semibold text-slate-200">
+                <div className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 space-y-1.5">
+                  <p className="font-semibold text-[#F5F7FA]">
                     Proposal Summary &amp; Risk
                   </p>
-                  <p className="text-slate-400">{p.problemStatement}</p>
+                  <p className="text-[#B8C2CC]/80">{p.problemStatement}</p>
                   <p className="text-amber-300/90 mt-1">{p.riskDisclosure}</p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-[#080d16] p-3.5 space-y-2">
-                  <p className="font-semibold text-slate-200">
+                <div className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 space-y-2">
+                  <p className="font-semibold text-[#F5F7FA]">
                     Proposed Conditional Budget Caps
                   </p>
                   {p.budgets.map((b) => (
-                    <div key={b.id} className="flex justify-between text-slate-300">
+                    <div key={b.id} className="flex justify-between text-[#B8C2CC]">
                       <span>{b.category}</span>
-                      <span className="font-mono">
+                      <span className="font-mono text-[#F5F7FA]">
                         {formatINR(b.allocatedAmount)} (
                         {b.isApproved ? "Approved" : "Pending"})
                       </span>
@@ -117,7 +117,7 @@ export default function EvaluatorVerificationPage() {
               </div>
 
               {(p.verificationStatus === "pending" || !p.loan.evaluatorApprovedBy) ? (
-                <div className="rounded-xl border border-slate-800 bg-[#080d16] p-4 space-y-3">
+                <div className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 space-y-3">
                   <Textarea
                     value={notesByProject[p.loan.id] ?? ""}
                     onChange={(e) =>

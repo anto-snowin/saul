@@ -74,12 +74,12 @@ export default function RegisterPage() {
     <div className="min-h-screen flex flex-col">
       <MarketingNavbar />
       <main className="flex-1 mx-auto w-full max-w-xl px-4 py-12 sm:px-6">
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/80 border-[#64748B]/30">
           <CardHeader>
             <Badge variant="emerald" className="w-fit">
               SAUL Onboarding
             </Badge>
-            <CardTitle className="mt-2 text-2xl">
+            <CardTitle className="mt-2 text-2xl text-[#F5F7FA]">
               Register Protocol Account
             </CardTitle>
             <CardDescription>
@@ -145,7 +145,7 @@ export default function RegisterPage() {
                   <button
                     type="button"
                     onClick={generateSampleAddress}
-                    className="text-[11px] font-medium text-emerald-400 hover:underline cursor-pointer"
+                    className="text-[11px] font-medium text-[#B8C2CC] hover:text-[#F5F7FA] hover:underline cursor-pointer"
                   >
                     Generate Demo Wallet Address
                   </button>
@@ -183,9 +183,9 @@ export default function RegisterPage() {
                 {isSubmitting ? "Creating Profile..." : "Create Account & Enter Portal"}
               </Button>
 
-              <p className="text-center text-xs text-slate-400">
+              <p className="text-center text-xs text-[#64748B]">
                 Already registered?{" "}
-                <Link href="/login" className="text-emerald-400 hover:underline">
+                <Link href="/login" className="text-[#F5F7FA] underline-offset-4 hover:underline">
                   Sign in here
                 </Link>
               </p>

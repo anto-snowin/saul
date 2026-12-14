@@ -175,7 +175,7 @@ export default function StartupEvidencePage() {
     >
       {!project ? null : (
         <div className="grid gap-6 lg:grid-cols-12">
-          <Card className="lg:col-span-6 bg-[#0c1320]">
+          <Card className="lg:col-span-6 bg-[#17243A]/75">
             <CardHeader>
               <CardTitle>Submit Milestone Evidence</CardTitle>
               <CardDescription>
@@ -184,13 +184,13 @@ export default function StartupEvidencePage() {
             </CardHeader>
             <CardContent>
               {submittableMilestones.length === 0 ? (
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#B8C2CC]/75">
                   All milestones for {project.startupName} have already been released.
                 </p>
               ) : (
                 <form onSubmit={handleSubmitEvidence} className="space-y-4">
                   <div>
-                    <label className="text-xs text-slate-300">Target Milestone</label>
+                    <label className="text-xs text-[#B8C2CC]">Target Milestone</label>
                     <Select
                       value={activeMilestoneId}
                       onChange={(e) => setMilestoneId(e.target.value)}
@@ -205,7 +205,7 @@ export default function StartupEvidencePage() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Completion Summary
                     </label>
                     <Textarea
@@ -218,7 +218,7 @@ export default function StartupEvidencePage() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Deliverables Verification Notes
                     </label>
                     <Input
@@ -230,16 +230,16 @@ export default function StartupEvidencePage() {
                     />
                   </div>
 
-                  <div className="rounded-xl border border-dashed border-slate-700 bg-[#080d16] p-4 space-y-3">
+                  <div className="rounded-xl border border-dashed border-[#64748B]/45 bg-[#0B1426] p-4 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-slate-300 flex items-center gap-1.5">
-                        <FileUp className="h-4 w-4 text-emerald-400" />
+                      <span className="text-xs font-medium text-[#F5F7FA] flex items-center gap-1.5">
+                        <FileUp className="h-4 w-4 text-[#B8C2CC]" />
                         Attach Evidence Document
                       </span>
                       <button
                         type="button"
                         onClick={attachSimulatedReport}
-                        className="text-[11px] text-lime-300 hover:underline cursor-pointer"
+                        className="text-[11px] text-[#B8C2CC] hover:text-[#F5F7FA] hover:underline cursor-pointer"
                       >
                         Generate Simulated JSON Bundle
                       </button>
@@ -248,18 +248,18 @@ export default function StartupEvidencePage() {
                       type="file"
                       accept=".pdf,.png,.jpg,.jpeg,.txt,.json"
                       onChange={handleFileChange}
-                      className="block w-full text-xs text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-500/20 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-emerald-300 hover:file:bg-emerald-500/30"
+                      className="block w-full text-xs text-[#B8C2CC] file:mr-3 file:rounded-lg file:border file:border-[#64748B]/30 file:bg-[#17243A] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#F5F7FA] hover:file:bg-[#64748B]/30"
                     />
                     {uploadedFile ? (
-                      <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-2.5 text-[11px] space-y-1">
-                        <p className="font-semibold text-emerald-300 flex items-center gap-1.5">
-                          <FileCheck2 className="h-3.5 w-3.5" />
+                      <div className="rounded-lg border border-[#B8C2CC]/30 bg-[#17243A]/75 p-2.5 text-[11px] space-y-1">
+                        <p className="font-semibold text-[#F5F7FA] flex items-center gap-1.5">
+                          <FileCheck2 className="h-3.5 w-3.5 text-[#B8C2CC]" />
                           {uploadedFile.fileName} ({Math.round(uploadedFile.fileSizeBytes / 1024)} KB)
                         </p>
-                        <p className="font-mono text-slate-400 break-all">
+                        <p className="font-mono text-[#B8C2CC]/75 break-all">
                           CID ({uploadedFile.ipfsMode}): {uploadedFile.evidenceCid}
                         </p>
-                        <p className="font-mono text-slate-500 break-all">
+                        <p className="font-mono text-[#64748B] break-all">
                           SHA-256: {uploadedFile.evidenceSha256}
                         </p>
                       </div>
@@ -279,7 +279,7 @@ export default function StartupEvidencePage() {
             </CardContent>
           </Card>
 
-          <Card className="lg:col-span-6 bg-[#0c1320]">
+          <Card className="lg:col-span-6 bg-[#17243A]/75">
             <CardHeader>
               <CardTitle>Submission History &amp; Document Previews</CardTitle>
               <CardDescription>
@@ -288,27 +288,27 @@ export default function StartupEvidencePage() {
             </CardHeader>
             <CardContent className="space-y-3">
               {project.submissions.length === 0 ? (
-                <p className="py-8 text-center text-xs text-slate-500">
+                <p className="py-8 text-center text-xs text-[#64748B]">
                   No milestone evidence uploaded yet.
                 </p>
               ) : (
                 project.submissions.map((sub) => (
                   <div
                     key={sub.id}
-                    className="rounded-xl border border-slate-800 bg-[#080d16] p-4 space-y-2 text-xs"
+                    className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 space-y-2 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <Badge variant="slate">v{sub.submissionVersion}</Badge>
-                        <span className="font-semibold text-white">
+                        <span className="font-semibold text-[#F5F7FA]">
                           {sub.fileName}
                         </span>
                       </div>
                       <VerificationBadge tier={sub.verificationTier} />
                     </div>
-                    <p className="text-slate-300">{sub.summary}</p>
-                    <p className="text-slate-400">{sub.deliverablesNotes}</p>
-                    <div className="rounded-lg bg-slate-900/80 p-2 font-mono text-[10px] text-slate-400 break-all">
+                    <p className="text-[#B8C2CC]">{sub.summary}</p>
+                    <p className="text-[#B8C2CC]/75">{sub.deliverablesNotes}</p>
+                    <div className="rounded-lg border border-[#64748B]/20 bg-[#17243A]/60 p-2 font-mono text-[10px] text-[#B8C2CC]/80 break-all">
                       <div>CID: {sub.evidenceCid}</div>
                       <div>SHA-256: {sub.evidenceSha256}</div>
                       <div>Submitted: {formatDateTime(sub.createdAt)}</div>

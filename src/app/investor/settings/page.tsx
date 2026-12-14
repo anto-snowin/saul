@@ -43,36 +43,36 @@ export default function InvestorSettingsPage() {
       onMarkNotificationsRead={markAllNotificationsRead}
     >
       <div className="grid gap-6 md:grid-cols-2">
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <CardTitle>Profile Identity</CardTitle>
             <CardDescription>Server-verified investor credentials</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
             <div className="flex justify-between">
-              <span className="text-slate-400">Name</span>
-              <span className="font-semibold text-white">{user?.fullName}</span>
+              <span className="text-[#B8C2CC]/75">Name</span>
+              <span className="font-semibold text-[#F5F7FA]">{user?.fullName}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">Email</span>
-              <span className="text-slate-200">{user?.email}</span>
+              <span className="text-[#B8C2CC]/75">Email</span>
+              <span className="text-[#B8C2CC]">{user?.email}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">Organization</span>
-              <span className="text-slate-200">{user?.organization}</span>
+              <span className="text-[#B8C2CC]/75">Organization</span>
+              <span className="text-[#B8C2CC]">{user?.organization}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">Wallet Address</span>
-              <span className="font-mono text-emerald-300">{user?.walletAddress}</span>
+              <span className="text-[#B8C2CC]/75">Wallet Address</span>
+              <span className="font-mono text-[#F5F7FA]">{user?.walletAddress}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-400">KYC Status</span>
+              <span className="text-[#B8C2CC]/75">KYC Status</span>
               <Badge variant="emerald">Verified</Badge>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <CardTitle>Simulated Stablecoin Faucet (sINR)</CardTitle>
             <CardDescription>
@@ -80,9 +80,9 @@ export default function InvestorSettingsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="rounded-xl border border-slate-800 bg-[#080d16] p-4">
-              <p className="text-xs text-slate-400">Current Liquid sINR Balance</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-lime-300">
+            <div className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4">
+              <p className="text-xs text-[#B8C2CC]/75">Current Liquid sINR Balance</p>
+              <p className="mt-1 font-mono text-2xl font-bold text-[#F5F7FA]">
                 {formatINR(user?.mockStablecoinBalance ?? 0)} sINR
               </p>
             </div>

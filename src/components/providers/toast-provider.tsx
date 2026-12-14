@@ -38,13 +38,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const iconFor = (variant: ToastVariant) => {
     switch (variant) {
       case "success":
-        return <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />;
+        return <CheckCircle2 className="h-5 w-5 text-[#F5F7FA] shrink-0" />;
       case "error":
         return <XCircle className="h-5 w-5 text-rose-400 shrink-0" />;
       case "warning":
         return <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0" />;
       default:
-        return <Info className="h-5 w-5 text-sky-400 shrink-0" />;
+        return <Info className="h-5 w-5 text-[#B8C2CC] shrink-0" />;
     }
   };
 

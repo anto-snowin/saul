@@ -70,61 +70,61 @@ export default function EvaluatorDashboardPage() {
     >
       <div className="space-y-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card className="p-4 bg-[#0c1320]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <Card className="p-4 bg-[#17243A]/75">
+            <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
               <span>Startup &amp; Loan Approvals</span>
-              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+              <ShieldCheck className="h-4 w-4 text-[#B8C2CC]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-white">
+            <p className="mt-2 font-mono text-2xl font-bold text-[#F5F7FA]">
               {queues.pendingStartups.length + queues.pendingLoans.length}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               Pending initial verification
             </p>
           </Card>
 
-          <Card className="p-4 bg-[#0c1320]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <Card className="p-4 bg-[#17243A]/75">
+            <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
               <span>Milestone Submissions</span>
-              <FileCheck2 className="h-4 w-4 text-sky-400" />
+              <FileCheck2 className="h-4 w-4 text-[#B8C2CC]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-white">
+            <p className="mt-2 font-mono text-2xl font-bold text-[#F5F7FA]">
               {queues.pendingMilestones.length}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               Awaiting evidence review
             </p>
           </Card>
 
-          <Card className="p-4 bg-[#0c1320]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <Card className="p-4 bg-[#17243A]/75">
+            <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
               <span>Unverified Disbursements</span>
               <CheckCircle2 className="h-4 w-4 text-amber-400" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-white">
+            <p className="mt-2 font-mono text-2xl font-bold text-[#F5F7FA]">
               {queues.unverifiedExpenses.length}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               Invoices needing audit
             </p>
           </Card>
 
-          <Card className="p-4 bg-[#0c1320]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <Card className="p-4 bg-[#17243A]/75">
+            <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
               <span>Active Disputes</span>
               <AlertTriangle className="h-4 w-4 text-rose-400" />
             </div>
             <p className="mt-2 font-mono text-2xl font-bold text-rose-300">
               {queues.openDisputes.length}
             </p>
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-[#64748B] mt-1">
               Investigations open
             </p>
           </Card>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>Priority Verification Queue</CardTitle>
@@ -147,10 +147,10 @@ export default function EvaluatorDashboardPage() {
                 >
                   <div>
                     <Badge variant="amber">Initial Financing Review</Badge>
-                    <p className="text-sm font-semibold text-white mt-1.5">
+                    <p className="text-sm font-semibold text-[#F5F7FA] mt-1.5">
                       {p.startupName} — {formatINR(p.initialFinancingAllocation)}
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-[#B8C2CC]/75">
                       {p.budgets.length} expense budget categories proposed
                     </p>
                   </div>
@@ -162,11 +162,11 @@ export default function EvaluatorDashboardPage() {
               {queues.pendingMilestones.map(({ project, milestone }) => (
                 <div
                   key={milestone.id}
-                  className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-3.5 flex items-center justify-between gap-3"
+                  className="rounded-xl border border-[#B8C2CC]/30 bg-[#0B1426] p-3.5 flex items-center justify-between gap-3"
                 >
                   <div>
                     <Badge variant="sky">Milestone Evidence</Badge>
-                    <p className="text-sm font-semibold text-white mt-1.5">
+                    <p className="text-sm font-semibold text-[#F5F7FA] mt-1.5">
                       {project.startupName} • M{milestone.sequenceNumber}:{" "}
                       {milestone.name}
                     </p>
@@ -178,14 +178,14 @@ export default function EvaluatorDashboardPage() {
               ))}
               {queues.pendingLoans.length === 0 &&
               queues.pendingMilestones.length === 0 ? (
-                <p className="py-6 text-center text-xs text-slate-500">
+                <p className="py-6 text-center text-xs text-[#64748B]">
                   All submitted startup loans and milestones are currently reviewed.
                 </p>
               ) : null}
             </CardContent>
           </Card>
 
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>Open Disputes &amp; Misuse Inquiries</CardTitle>
@@ -201,7 +201,7 @@ export default function EvaluatorDashboardPage() {
             </CardHeader>
             <CardContent className="space-y-3">
               {queues.openDisputes.length === 0 ? (
-                <p className="py-6 text-center text-xs text-slate-500">
+                <p className="py-6 text-center text-xs text-[#64748B]">
                   No active disputes requiring investigation.
                 </p>
               ) : (
@@ -216,8 +216,8 @@ export default function EvaluatorDashboardPage() {
                       </span>
                       <Badge variant="rose">{dispute.status.replace(/_/g, " ")}</Badge>
                     </div>
-                    <p className="text-sm font-bold text-white">{dispute.title}</p>
-                    <p className="text-xs text-slate-300">{dispute.description}</p>
+                    <p className="text-sm font-bold text-[#F5F7FA]">{dispute.title}</p>
+                    <p className="text-xs text-[#B8C2CC]">{dispute.description}</p>
                   </div>
                 ))
               )}
@@ -225,7 +225,7 @@ export default function EvaluatorDashboardPage() {
           </Card>
         </div>
 
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <CardTitle>Evaluator Decision Audit Trail</CardTitle>
           </CardHeader>
@@ -233,15 +233,15 @@ export default function EvaluatorDashboardPage() {
             {queues.reviewHistory.map(({ project, review }) => (
               <div
                 key={review.id}
-                className="rounded-xl border border-slate-800 bg-[#080d16] p-3.5 flex flex-wrap items-start justify-between gap-3"
+                className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 flex flex-wrap items-start justify-between gap-3"
               >
                 <div>
-                  <p className="text-xs font-semibold text-emerald-300">
+                  <p className="text-xs font-semibold text-[#F5F7FA]">
                     {project.startupName} • {review.targetType.toUpperCase()} ({review.decision})
                   </p>
-                  <p className="text-xs text-slate-300 mt-1">{review.comments}</p>
+                  <p className="text-xs text-[#B8C2CC] mt-1">{review.comments}</p>
                 </div>
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono text-[11px] text-[#64748B]">
                   {formatDateTime(review.createdAt)}
                 </span>
               </div>

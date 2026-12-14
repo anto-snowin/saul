@@ -64,7 +64,7 @@ export default function AdminSettingsPage() {
     >
       <div className="space-y-6">
         <div className="grid gap-6 md:grid-cols-2">
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <CardTitle>Governance &amp; Circuit-Breaker Parameters</CardTitle>
             <CardDescription>
@@ -74,7 +74,7 @@ export default function AdminSettingsPage() {
           <CardContent>
             <form onSubmit={handleSave} className="space-y-4 text-xs">
               <div>
-                <label className="text-slate-300">
+                <label className="text-[#B8C2CC]">
                   Default Quorum (basis points, 6000 = 60%)
                 </label>
                 <Input
@@ -85,7 +85,7 @@ export default function AdminSettingsPage() {
                 />
               </div>
               <div>
-                <label className="text-slate-300">
+                <label className="text-[#B8C2CC]">
                   Default Approval Threshold (basis points, 6600 = 66%)
                 </label>
                 <Input
@@ -116,7 +116,7 @@ export default function AdminSettingsPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <CardTitle>Protocol Multisig Guardians</CardTitle>
             <CardDescription>
@@ -128,10 +128,10 @@ export default function AdminSettingsPage() {
             {(protocolConfig?.multisigSigners ?? []).map((signer, idx) => (
               <div
                 key={signer}
-                className="rounded-xl border border-slate-800 bg-[#080d16] p-3 flex items-center justify-between"
+                className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3 flex items-center justify-between"
               >
-                <span className="text-slate-400">Guardian #{idx + 1}</span>
-                <span className="font-mono text-emerald-300">{signer}</span>
+                <span className="text-[#B8C2CC]/75">Guardian #{idx + 1}</span>
+                <span className="font-mono text-[#F5F7FA]">{signer}</span>
               </div>
             ))}
             <div className="pt-2">

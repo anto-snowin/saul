@@ -78,10 +78,10 @@ export default function InvestorGovernancePage() {
     >
       <div className="space-y-6">
         {/* Milestone Release Votes */}
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Gavel className="h-5 w-5 text-emerald-400" />
+              <Gavel className="h-5 w-5 text-[#B8C2CC]" />
               Open Milestone Release Ballots
             </CardTitle>
             <CardDescription>
@@ -90,7 +90,7 @@ export default function InvestorGovernancePage() {
           </CardHeader>
           <CardContent className="space-y-4">
             {milestoneBallots.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-500">
+              <p className="py-6 text-center text-xs text-[#64748B]">
                 No evaluator-approved milestones currently open for voting.
               </p>
             ) : (
@@ -114,22 +114,22 @@ export default function InvestorGovernancePage() {
                 return (
                   <div
                     key={milestone.id}
-                    className="rounded-2xl border border-emerald-500/30 bg-[#080d16] p-5 space-y-4 text-xs"
+                    className="rounded-2xl border border-[#B8C2CC]/30 bg-[#0B1426] p-5 space-y-4 text-xs"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <Badge variant="emerald">Evaluator Verified</Badge>
-                        <h4 className="mt-2 text-base font-bold text-white">
+                        <h4 className="mt-2 text-base font-bold text-[#F5F7FA]">
                           {project.startupName} — Milestone{" "}
                           {milestone.sequenceNumber}: {milestone.name}
                         </h4>
-                        <p className="mt-1 text-slate-400">
+                        <p className="mt-1 text-[#B8C2CC]/80">
                           {milestone.description}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="text-slate-400">Release Amount</p>
-                        <p className="font-mono text-lg font-bold text-lime-300">
+                        <p className="text-[#64748B]">Release Amount</p>
+                        <p className="font-mono text-lg font-bold text-[#F5F7FA]">
                           {formatINR(milestone.budgetAllocation)}
                         </p>
                       </div>
@@ -137,11 +137,11 @@ export default function InvestorGovernancePage() {
 
                     <div className="space-y-1.5">
                       <div className="flex justify-between">
-                        <span className="text-slate-400">
+                        <span className="text-[#B8C2CC]/80">
                           Quorum Progress ({(project.quorumBps / 100).toFixed(0)}%
                           required)
                         </span>
-                        <span className="font-mono text-white">
+                        <span className="font-mono text-[#F5F7FA]">
                           {formatINR(totalVoted)} / {formatINR(quorumTarget)} (Approve:{" "}
                           {formatINR(approveWeight)})
                         </span>
@@ -149,8 +149,8 @@ export default function InvestorGovernancePage() {
                       <Progress value={totalVoted} max={quorumTarget} />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-3">
-                      <span className="font-mono text-slate-300">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#64748B]/25 pt-3">
+                      <span className="font-mono text-[#B8C2CC]">
                         Your Voting Weight: {formatINR(myDeposit)}
                       </span>
 
@@ -211,7 +211,7 @@ export default function InvestorGovernancePage() {
         </Card>
 
         {/* Initial Financing Investor Approval Ballots */}
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <CardTitle>Initial Conditional Financing Approvals</CardTitle>
             <CardDescription>
@@ -220,7 +220,7 @@ export default function InvestorGovernancePage() {
           </CardHeader>
           <CardContent className="space-y-3">
             {loanBallots.length === 0 ? (
-              <p className="py-4 text-center text-xs text-slate-500">
+              <p className="py-4 text-center text-xs text-[#64748B]">
                 No initial conditional financing proposals awaiting investor quorum.
               </p>
             ) : (
@@ -231,14 +231,14 @@ export default function InvestorGovernancePage() {
                 return (
                   <div
                     key={project.loan.id}
-                    className="rounded-xl border border-slate-800 bg-[#080d16] p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
+                    className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
                   >
                     <div>
-                      <p className="font-semibold text-white">
+                      <p className="font-semibold text-[#F5F7FA]">
                         {project.startupName} — Conditional Loan{" "}
                         {formatINR(project.loan.authorizedPrincipal)}
                       </p>
-                      <p className="text-slate-400 mt-0.5">
+                      <p className="text-[#B8C2CC]/75 mt-0.5">
                         Evaluator approved; awaiting investor authorization
                       </p>
                     </div>

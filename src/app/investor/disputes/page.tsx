@@ -70,7 +70,7 @@ export default function InvestorDisputesPage() {
       onMarkNotificationsRead={markAllNotificationsRead}
     >
       <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-5 bg-[#0c1320]">
+        <Card className="lg:col-span-5 bg-[#17243A]/75">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ShieldAlert className="h-5 w-5 text-rose-400" />
@@ -83,7 +83,7 @@ export default function InvestorDisputesPage() {
           <CardContent>
             <form onSubmit={handleRaiseDispute} className="space-y-3">
               <div>
-                <label className="text-xs text-slate-300">Startup Project</label>
+                <label className="text-xs text-[#B8C2CC]">Startup Project</label>
                 <Select
                   value={selectedProjectId}
                   onChange={(e) => setProjectId(e.target.value)}
@@ -98,7 +98,7 @@ export default function InvestorDisputesPage() {
               </div>
 
               <div>
-                <label className="text-xs text-slate-300">Dispute Category</label>
+                <label className="text-xs text-[#B8C2CC]">Dispute Category</label>
                 <Select
                   value={category}
                   onChange={(e) =>
@@ -118,7 +118,7 @@ export default function InvestorDisputesPage() {
               </div>
 
               <div>
-                <label className="text-xs text-slate-300">Complaint Title</label>
+                <label className="text-xs text-[#B8C2CC]">Complaint Title</label>
                 <Input
                   required
                   value={title}
@@ -129,7 +129,7 @@ export default function InvestorDisputesPage() {
               </div>
 
               <div>
-                <label className="text-xs text-slate-300">
+                <label className="text-xs text-[#B8C2CC]">
                   Supporting Details &amp; Evidence Reference
                 </label>
                 <Textarea
@@ -153,13 +153,13 @@ export default function InvestorDisputesPage() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-7 bg-[#0c1320]">
+        <Card className="lg:col-span-7 bg-[#17243A]/75">
           <CardHeader>
             <CardTitle>Protocol Dispute &amp; Investigation Ledger</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {allDisputes.length === 0 ? (
-              <p className="py-6 text-center text-xs text-slate-500">
+              <p className="py-6 text-center text-xs text-[#64748B]">
                 No disputes currently on record.
               </p>
             ) : (
@@ -170,10 +170,10 @@ export default function InvestorDisputesPage() {
                 return (
                   <div
                     key={dispute.id}
-                    className="rounded-xl border border-slate-800 bg-[#080d16] p-4 space-y-2.5 text-xs"
+                    className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 space-y-2.5 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold text-emerald-300">
+                      <span className="font-semibold text-[#F5F7FA]">
                         {project.startupName} • {dispute.category.replace(/_/g, " ")}
                       </span>
                       <Badge
@@ -190,17 +190,17 @@ export default function InvestorDisputesPage() {
                         {dispute.status.replace(/_/g, " ")}
                       </Badge>
                     </div>
-                    <p className="text-sm font-bold text-white">{dispute.title}</p>
-                    <p className="text-slate-300">{dispute.description}</p>
+                    <p className="text-sm font-bold text-[#F5F7FA]">{dispute.title}</p>
+                    <p className="text-[#B8C2CC]">{dispute.description}</p>
                     {dispute.founderResponse ? (
-                      <div className="rounded-lg bg-slate-900 p-2.5 text-slate-300">
-                        <strong className="text-sky-300">Founder Response:</strong>{" "}
+                      <div className="rounded-lg border border-[#64748B]/25 bg-[#17243A]/70 p-2.5 text-[#B8C2CC]">
+                        <strong className="text-[#F5F7FA]">Founder Response:</strong>{" "}
                         {dispute.founderResponse}
                       </div>
                     ) : null}
                     {inv ? (
-                      <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-2.5 text-slate-200">
-                        <strong className="text-emerald-300">
+                      <div className="rounded-lg border border-[#B8C2CC]/25 bg-[#17243A]/70 p-2.5 text-[#F5F7FA]">
+                        <strong className="text-[#B8C2CC]">
                           Evaluator Outcome ({inv.outcome.replace(/_/g, " ")}):
                         </strong>{" "}
                         {inv.findings}
@@ -209,7 +209,7 @@ export default function InvestorDisputesPage() {
                           : ""}
                       </div>
                     ) : null}
-                    <p className="font-mono text-[10px] text-slate-500">
+                    <p className="font-mono text-[10px] text-[#64748B]">
                       Opened {formatDateTime(dispute.createdAt)} by {dispute.raisedByName}
                     </p>
                   </div>

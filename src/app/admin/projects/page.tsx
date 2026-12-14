@@ -71,7 +71,7 @@ export default function AdminProjectsPage() {
     >
       <div className="space-y-4">
         {projects.map((p) => (
-          <Card key={p.id} className="bg-[#0c1320]">
+          <Card key={p.id} className="bg-[#17243A]/75">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -97,7 +97,7 @@ export default function AdminProjectsPage() {
             </CardHeader>
             <CardContent className="flex flex-wrap items-center justify-between gap-4 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-slate-400">Assigned Evaluator:</span>
+                <span className="text-[#B8C2CC]/80">Assigned Evaluator:</span>
                 <Select
                   value={p.assignedEvaluatorId}
                   onChange={(e) => assignEvaluator(p.id, e.target.value)}

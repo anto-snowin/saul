@@ -86,7 +86,7 @@ export default function EvaluatorDisputesPage() {
             (i) => i.disputeId === dispute.id,
           );
           return (
-            <Card key={dispute.id} className="bg-[#0c1320]">
+            <Card key={dispute.id} className="bg-[#17243A]/75">
               <CardHeader>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -110,27 +110,27 @@ export default function EvaluatorDisputesPage() {
               </CardHeader>
 
               <CardContent className="space-y-4 text-xs">
-                <p className="text-slate-300 leading-relaxed">{dispute.description}</p>
+                <p className="text-[#B8C2CC] leading-relaxed">{dispute.description}</p>
 
                 {dispute.founderResponse ? (
-                  <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-3">
-                    <p className="font-semibold text-sky-300">
+                  <div className="rounded-xl border border-[#B8C2CC]/30 bg-[#0B1426] p-3">
+                    <p className="font-semibold text-[#F5F7FA]">
                       Founder Explanation
                     </p>
-                    <p className="mt-1 text-slate-200">{dispute.founderResponse}</p>
+                    <p className="mt-1 text-[#B8C2CC]">{dispute.founderResponse}</p>
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-slate-800 bg-[#080d16] p-3 text-slate-400">
+                  <div className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3 text-[#64748B]">
                     Founder has not submitted a written explanation yet.
                   </div>
                 )}
 
                 {inv ? (
-                  <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3.5 space-y-1">
-                    <p className="font-semibold text-emerald-300">
+                  <div className="rounded-xl border border-[#B8C2CC]/30 bg-[#0B1426] p-3.5 space-y-1">
+                    <p className="font-semibold text-[#F5F7FA]">
                       Final Investigation Decision: {inv.outcome.replace(/_/g, " ")}
                     </p>
-                    <p className="text-slate-200">{inv.findings}</p>
+                    <p className="text-[#B8C2CC]">{inv.findings}</p>
                     {inv.recoveryAmount > 0 ? (
                       <p className="font-mono text-rose-300">
                         Recovery Claim: {formatINR(inv.recoveryAmount)} (Ref:{" "}
@@ -139,7 +139,7 @@ export default function EvaluatorDisputesPage() {
                     ) : null}
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-slate-800 bg-[#080d16] p-4 space-y-3">
+                  <div className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 space-y-3">
                     <Textarea
                       value={findingsMap[dispute.id] ?? ""}
                       onChange={(e) =>
@@ -152,7 +152,7 @@ export default function EvaluatorDisputesPage() {
                     />
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="text-slate-400">
+                        <label className="text-[#B8C2CC]/80">
                           Recovery Amount if Misuse Confirmed (₹)
                         </label>
                         <Input
@@ -168,7 +168,7 @@ export default function EvaluatorDisputesPage() {
                         />
                       </div>
                       <div>
-                        <label className="text-slate-400">
+                        <label className="text-[#B8C2CC]/80">
                           Contractual Recovery Reference
                         </label>
                         <Input
@@ -226,8 +226,8 @@ export default function EvaluatorDisputesPage() {
         })}
 
         {disputes.length === 0 ? (
-          <Card className="p-8 text-center bg-[#0c1320] text-xs text-slate-400">
-            <Gavel className="mx-auto h-6 w-6 text-slate-500 mb-2" />
+          <Card className="p-8 text-center bg-[#17243A]/75 text-xs text-[#B8C2CC]/75">
+            <Gavel className="mx-auto h-6 w-6 text-[#64748B] mb-2" />
             No dispute cases logged yet.
           </Card>
         ) : null}

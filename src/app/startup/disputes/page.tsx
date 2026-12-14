@@ -107,7 +107,7 @@ export default function StartupDisputesPage() {
     >
       {!project ? null : (
         <div className="space-y-6">
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <ShieldAlert className="h-5 w-5 text-rose-400" />
@@ -119,40 +119,40 @@ export default function StartupDisputesPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               {project.disputes.length === 0 ? (
-                <p className="py-4 text-xs text-slate-500">
+                <p className="py-4 text-xs text-[#64748B]">
                   No disputes or complaints filed against {project.startupName}.
                 </p>
               ) : (
                 project.disputes.map((d) => (
                   <div
                     key={d.id}
-                    className="rounded-xl border border-slate-800 bg-[#080d16] p-4 space-y-3 text-xs"
+                    className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 space-y-3 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <Badge variant="rose">
                           {d.category.replace(/_/g, " ")}
                         </Badge>
-                        <h4 className="mt-1.5 text-sm font-bold text-white">
+                        <h4 className="mt-1.5 text-sm font-bold text-[#F5F7FA]">
                           {d.title}
                         </h4>
-                        <p className="text-slate-400 mt-0.5">
+                        <p className="text-[#B8C2CC]/75 mt-0.5">
                           Raised by {d.raisedByName} • {formatDateTime(d.createdAt)}
                         </p>
                       </div>
                       <Badge variant="amber">{d.status.replace(/_/g, " ")}</Badge>
                     </div>
-                    <p className="text-slate-300 leading-relaxed">{d.description}</p>
+                    <p className="text-[#B8C2CC] leading-relaxed">{d.description}</p>
 
                     {d.founderResponse ? (
-                      <div className="rounded-lg border border-sky-500/30 bg-sky-500/5 p-3">
-                        <p className="font-semibold text-sky-300">
+                      <div className="rounded-lg border border-[#B8C2CC]/30 bg-[#17243A]/70 p-3">
+                        <p className="font-semibold text-[#F5F7FA]">
                           Your Submitted Explanation
                         </p>
-                        <p className="mt-1 text-slate-200">{d.founderResponse}</p>
+                        <p className="mt-1 text-[#B8C2CC]">{d.founderResponse}</p>
                       </div>
                     ) : (
-                      <div className="space-y-2 pt-2 border-t border-slate-800">
+                      <div className="space-y-2 pt-2 border-t border-[#64748B]/25">
                         <Textarea
                           value={responses[d.id] ?? ""}
                           onChange={(e) =>
@@ -179,7 +179,7 @@ export default function StartupDisputesPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#0c1320] border-amber-500/25">
+          <Card className="bg-[#17243A]/75 border-amber-500/25">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <AlertTriangle className="h-5 w-5 text-amber-400" />

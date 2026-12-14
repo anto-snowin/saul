@@ -71,16 +71,16 @@ export function TransactionTable({
         <button
           type="button"
           onClick={() => setSortAsc((s) => !s)}
-          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-700 bg-[#090e18] px-3 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#64748B]/40 bg-[#0B1426] px-3 text-xs font-medium text-[#B8C2CC] hover:text-[#F5F7FA] cursor-pointer"
         >
           <ArrowUpDown className="h-3.5 w-3.5" />
           {sortAsc ? "Oldest First" : "Newest First"}
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-[#0b111d]">
+      <div className="overflow-x-auto rounded-2xl border border-[#64748B]/30 bg-[#17243A]/70">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-slate-800 bg-slate-900/70 text-[11px] uppercase tracking-wider text-slate-400">
+          <thead className="border-b border-[#64748B]/25 bg-[#0B1426]/80 text-[11px] uppercase tracking-wider text-[#B8C2CC]">
             <tr>
               <th className="px-4 py-3">Type &amp; Status</th>
               <th className="px-4 py-3">Project / Recipient</th>
@@ -90,7 +90,7 @@ export function TransactionTable({
               <th className="px-4 py-3">Timestamp &amp; Hash</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/80">
+          <tbody className="divide-y divide-[#64748B]/20">
             {filtered.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-4 py-10 text-center text-slate-500">
@@ -99,9 +99,9 @@ export function TransactionTable({
               </tr>
             ) : (
               filtered.map((tx) => (
-                <tr key={tx.id} className="hover:bg-slate-800/30 transition-colors">
+                <tr key={tx.id} className="hover:bg-[#17243A] transition-colors">
                   <td className="px-4 py-3.5 whitespace-nowrap">
-                    <div className="font-mono font-semibold text-slate-200">
+                    <div className="font-mono font-semibold text-[#F5F7FA]">
                       {tx.txType}
                     </div>
                     <Badge
@@ -118,23 +118,23 @@ export function TransactionTable({
                     </Badge>
                   </td>
                   <td className="px-4 py-3.5">
-                    <p className="font-semibold text-white">
+                    <p className="font-semibold text-[#F5F7FA]">
                       {tx.projectTitle || "Protocol"}
                     </p>
-                    <p className="text-slate-400 mt-0.5">{tx.recipientLabel}</p>
+                    <p className="text-[#B8C2CC]/75 mt-0.5">{tx.recipientLabel}</p>
                   </td>
-                  <td className="px-4 py-3.5 max-w-xs text-slate-300">
+                  <td className="px-4 py-3.5 max-w-xs text-[#B8C2CC]">
                     {tx.purpose}
                   </td>
-                  <td className="px-4 py-3.5 whitespace-nowrap font-mono font-bold text-emerald-300">
+                  <td className="px-4 py-3.5 whitespace-nowrap font-mono font-bold text-[#F5F7FA]">
                     {tx.amount > 0 ? `${formatINR(tx.amount)} ${tx.tokenSymbol}` : "—"}
                   </td>
                   <td className="px-4 py-3.5 whitespace-nowrap">
                     <VerificationBadge tier={tx.verificationTier} />
                   </td>
-                  <td className="px-4 py-3.5 whitespace-nowrap font-mono text-[11px] text-slate-400">
+                  <td className="px-4 py-3.5 whitespace-nowrap font-mono text-[11px] text-[#B8C2CC]/75">
                     <div>{formatDateTime(tx.createdAt)}</div>
-                    <div className="text-slate-500 mt-0.5">
+                    <div className="text-[#64748B] mt-0.5">
                       {shortenAddress(tx.txHash)}
                     </div>
                   </td>

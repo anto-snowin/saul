@@ -83,21 +83,21 @@ export default function StartupSettlementPage() {
       {!project ? null : (
         <div className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Selected Charter</p>
-              <p className="mt-1.5 text-lg font-bold capitalize text-lime-300">
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/75">Selected Charter</p>
+              <p className="mt-1.5 text-lg font-bold capitalize text-[#F5F7FA]">
                 {project.settlementOption.replace("_", " ")}
               </p>
             </Card>
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Outstanding Loan Principal</p>
-              <p className="mt-1.5 font-mono text-xl font-bold text-white">
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/75">Outstanding Loan Principal</p>
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#F5F7FA]">
                 {formatINR(project.loan.outstandingPrincipal)}
               </p>
             </Card>
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Repaid / Forgiven / Converted</p>
-              <p className="mt-1.5 font-mono text-xl font-bold text-emerald-300">
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/75">Repaid / Forgiven / Converted</p>
+              <p className="mt-1.5 font-mono text-xl font-bold text-[#B8C2CC]">
                 {formatINR(
                   project.loan.repaidPrincipal +
                     project.loan.forgivenPrincipal +
@@ -105,19 +105,19 @@ export default function StartupSettlementPage() {
                 )}
               </p>
             </Card>
-            <Card className="p-4 bg-[#0c1320]">
-              <p className="text-xs text-slate-400">Settlement Status</p>
+            <Card className="p-4 bg-[#17243A]/75">
+              <p className="text-xs text-[#B8C2CC]/75">Settlement Status</p>
               <Badge variant="emerald" className="mt-2 uppercase">
                 {project.settlement.status.replace("_", " ")}
               </Badge>
             </Card>
           </div>
 
-          <Card className="bg-[#0c1320] border-emerald-500/25">
+          <Card className="bg-[#17243A]/75 border-[#B8C2CC]/25">
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <CardTitle className="flex items-center gap-2">
-                  <Scale className="h-5 w-5 text-emerald-400" />
+                  <Scale className="h-5 w-5 text-[#B8C2CC]" />
                   Settlement Terms &amp; Legal Prototype Notice
                 </CardTitle>
                 <Badge variant="amber">Simulated Legal / Financial Record</Badge>
@@ -128,14 +128,14 @@ export default function StartupSettlementPage() {
             <CardContent className="space-y-5 text-xs">
               {project.settlementOption === "revenue_sharing" ? (
                 <div className="space-y-4">
-                  <div className="rounded-xl border border-slate-800 bg-[#080d16] p-4 space-y-2">
+                  <div className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-slate-400">
+                      <span className="text-[#B8C2CC]/80">
                         Repayment Cap Progress (
                         {((project.settlement.revenueShareBps ?? 800) / 100).toFixed(1)}%
                         of Simulated Revenue)
                       </span>
-                      <span className="font-mono font-bold text-white">
+                      <span className="font-mono font-bold text-[#F5F7FA]">
                         {formatINR(project.settlement.totalRepaid)} /{" "}
                         {formatINR(project.settlement.repaymentCap ?? 0)}
                       </span>
@@ -147,9 +147,9 @@ export default function StartupSettlementPage() {
                   </div>
 
                   {project.loan.outstandingPrincipal > 0 ? (
-                    <div className="grid gap-3 sm:grid-cols-3 items-end rounded-xl border border-slate-800 bg-[#080d16] p-4">
+                    <div className="grid gap-3 sm:grid-cols-3 items-end rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4">
                       <div>
-                        <label className="text-slate-300">
+                        <label className="text-[#B8C2CC]">
                           Reporting Period (Simulated)
                         </label>
                         <Input
@@ -159,7 +159,7 @@ export default function StartupSettlementPage() {
                         />
                       </div>
                       <div>
-                        <label className="text-slate-300">
+                        <label className="text-[#B8C2CC]">
                           Simulated Monthly Revenue (₹)
                         </label>
                         <Input
@@ -183,27 +183,27 @@ export default function StartupSettlementPage() {
 
                   {project.settlement.simulatedRevenueHistory.length > 0 ? (
                     <div className="space-y-2">
-                      <p className="font-semibold text-slate-300">
+                      <p className="font-semibold text-[#F5F7FA]">
                         Simulated Revenue Payment History
                       </p>
                       {project.settlement.simulatedRevenueHistory.map((row, idx) => (
                         <div
                           key={idx}
-                          className="rounded-lg border border-slate-800 bg-[#080d16] p-3 flex flex-wrap items-center justify-between gap-2"
+                          className="rounded-lg border border-[#64748B]/30 bg-[#0B1426] p-3 flex flex-wrap items-center justify-between gap-2"
                         >
                           <div>
-                            <span className="font-mono font-semibold text-white">
+                            <span className="font-mono font-semibold text-[#F5F7FA]">
                               Period {row.period}
                             </span>
-                            <span className="ml-2 text-slate-400">
+                            <span className="ml-2 text-[#B8C2CC]/75">
                               Reported: {formatINR(row.reportedRevenue)} (Simulated Data)
                             </span>
                           </div>
                           <div className="flex items-center gap-3">
-                            <span className="font-mono font-bold text-emerald-300">
+                            <span className="font-mono font-bold text-[#F5F7FA]">
                               Remitted: {formatINR(row.remittedAmount)}
                             </span>
-                            <span className="text-slate-500">
+                            <span className="text-[#64748B]">
                               {formatDateTime(row.recordedAt)}
                             </span>
                           </div>
@@ -216,7 +216,7 @@ export default function StartupSettlementPage() {
 
               {project.settlementOption === "debt_forgiveness" ? (
                 <div className="space-y-3">
-                  <p className="text-slate-300">
+                  <p className="text-[#B8C2CC]">
                     When all required milestones are verified and released, the
                     conditional financing obligation is permanently forgiven.
                   </p>
@@ -238,7 +238,7 @@ export default function StartupSettlementPage() {
 
               {project.settlementOption === "equity_conversion" ? (
                 <div className="space-y-4">
-                  <p className="text-slate-300">
+                  <p className="text-[#B8C2CC]">
                     Converts outstanding conditional principal into a simulated
                     pro-rata equity entitlement record (prototype non-securities representation).
                   </p>
@@ -255,16 +255,16 @@ export default function StartupSettlementPage() {
 
                   {project.settlement.equityEntitlements?.length ? (
                     <div className="space-y-2">
-                      <p className="font-semibold text-lime-300">
+                      <p className="font-semibold text-[#F5F7FA]">
                         Simulated Investor Equity Entitlement Ledger
                       </p>
                       {project.settlement.equityEntitlements.map((ent) => (
                         <div
                           key={ent.investorId}
-                          className="rounded-lg border border-slate-800 bg-[#080d16] p-3 flex justify-between"
+                          className="rounded-lg border border-[#64748B]/30 bg-[#0B1426] p-3 flex justify-between"
                         >
-                          <span className="text-white">{ent.investorName}</span>
-                          <span className="font-mono text-emerald-300">
+                          <span className="text-[#F5F7FA]">{ent.investorName}</span>
+                          <span className="font-mono text-[#B8C2CC]">
                             {formatINR(ent.principalConverted)} -&gt;{" "}
                             {(ent.simulatedEquityBps / 100).toFixed(2)}% (Simulated)
                           </span>

@@ -98,22 +98,22 @@ export function InvestModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-2xl border border-slate-700/80 bg-[#0c1320] p-6 shadow-2xl space-y-5">
-        <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1426]/85 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-lg rounded-2xl border border-[#B8C2CC]/30 bg-[#17243A] p-6 shadow-2xl space-y-5">
+        <div className="flex items-start justify-between gap-3 border-b border-[#64748B]/25 pb-3">
           <div>
             <Badge variant="emerald">Step {step} of 3 • Segregated Vault Flow</Badge>
-            <h3 className="mt-1.5 text-lg font-bold text-white">
+            <h3 className="mt-1.5 text-lg font-bold text-[#F5F7FA]">
               Fund {project.startupName}
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#B8C2CC]/80">
               Remaining Target Capacity: {formatINR(remainingCapacity)}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+            className="rounded-lg p-1.5 text-[#B8C2CC] hover:bg-[#0B1426] hover:text-[#F5F7FA] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -131,8 +131,8 @@ export function InvestModal({
                 onClick={() => setMode("deposit")}
                 className={`rounded-xl border p-3 text-left text-xs transition-all cursor-pointer ${
                   mode === "deposit"
-                    ? "border-emerald-500 bg-emerald-500/15 text-emerald-200"
-                    : "border-slate-800 bg-[#080d16] text-slate-400"
+                    ? "border-[#F5F7FA] bg-[#0B1426] text-[#F5F7FA]"
+                    : "border-[#64748B]/30 bg-[#0B1426]/60 text-[#B8C2CC]"
                 }`}
               >
                 <p className="font-semibold">Escrow Deposit (sINR)</p>
@@ -145,8 +145,8 @@ export function InvestModal({
                 onClick={() => setMode("commitment")}
                 className={`rounded-xl border p-3 text-left text-xs transition-all cursor-pointer ${
                   mode === "commitment"
-                    ? "border-sky-500 bg-sky-500/15 text-sky-200"
-                    : "border-slate-800 bg-[#080d16] text-slate-400"
+                    ? "border-[#B8C2CC] bg-[#0B1426] text-[#F5F7FA]"
+                    : "border-[#64748B]/30 bg-[#0B1426]/60 text-[#B8C2CC]"
                 }`}
               >
                 <p className="font-semibold">Non-Binding Commitment</p>
@@ -157,9 +157,9 @@ export function InvestModal({
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-slate-300">
+              <div className="flex items-center justify-between text-xs text-[#B8C2CC]">
                 <span>Amount (₹ / sINR)</span>
-                <span className="font-mono text-lime-300">
+                <span className="font-mono text-[#F5F7FA]">
                   Available: {formatINR(user?.mockStablecoinBalance ?? 0)}
                 </span>
               </div>
@@ -177,7 +177,7 @@ export function InvestModal({
                     key={preset}
                     type="button"
                     onClick={() => setAmountInput(String(preset))}
-                    className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-slate-300 hover:border-emerald-500/60 cursor-pointer"
+                    className="rounded-md border border-[#64748B]/40 bg-[#0B1426] px-2.5 py-1 font-mono text-[11px] text-[#B8C2CC] hover:border-[#F5F7FA] hover:text-[#F5F7FA] cursor-pointer"
                   >
                     {formatINR(preset, { compact: true })}
                   </button>
@@ -186,19 +186,19 @@ export function InvestModal({
             </div>
 
             {mode === "deposit" && amount > 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#080d16] p-3.5 text-xs space-y-1.5">
-                <p className="font-semibold text-slate-200">
+              <div className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 text-xs space-y-1.5">
+                <p className="font-semibold text-[#F5F7FA]">
                   Projected Segregated Accounting Split
                 </p>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-[#B8C2CC]">
                   <span>Available Initial Conditional Pool:</span>
-                  <span className="font-mono text-emerald-300">
+                  <span className="font-mono text-[#F5F7FA]">
                     {formatINR(partitionPreview.toInitial)}
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-400">
+                <div className="flex justify-between text-[#B8C2CC]">
                   <span>Locked Milestone Escrow Reserve:</span>
-                  <span className="font-mono text-sky-300">
+                  <span className="font-mono text-[#B8C2CC]">
                     {formatINR(partitionPreview.toMilestone)}
                   </span>
                 </div>
@@ -234,12 +234,12 @@ export function InvestModal({
               </p>
             </div>
 
-            <label className="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer">
+            <label className="flex items-start gap-2.5 text-xs text-[#B8C2CC] cursor-pointer">
               <input
                 type="checkbox"
                 checked={riskAcknowledged}
                 onChange={(e) => setRiskAcknowledged(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-emerald-500"
+                className="mt-0.5 h-4 w-4 accent-[#F5F7FA]"
               />
               <span>
                 I acknowledge the startup risk disclosure, understand that mock
@@ -262,22 +262,22 @@ export function InvestModal({
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 space-y-2 text-xs">
-              <div className="flex items-center gap-2 text-emerald-300 font-semibold">
-                <Lock className="h-4 w-4" />
+            <div className="rounded-xl border border-[#B8C2CC]/30 bg-[#0B1426] p-4 space-y-2 text-xs">
+              <div className="flex items-center gap-2 text-[#F5F7FA] font-semibold">
+                <Lock className="h-4 w-4 text-[#B8C2CC]" />
                 Confirm Vault Transaction
               </div>
               <div className="flex justify-between pt-1">
-                <span className="text-slate-400">Target Project Vault:</span>
-                <span className="font-semibold text-white">{project.startupName}</span>
+                <span className="text-[#64748B]">Target Project Vault:</span>
+                <span className="font-semibold text-[#F5F7FA]">{project.startupName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Operation Type:</span>
-                <span className="uppercase font-mono text-lime-300">{mode}</span>
+                <span className="text-[#64748B]">Operation Type:</span>
+                <span className="uppercase font-mono text-[#B8C2CC]">{mode}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Amount:</span>
-                <span className="font-mono font-bold text-white">
+                <span className="text-[#64748B]">Amount:</span>
+                <span className="font-mono font-bold text-[#F5F7FA]">
                   {formatINR(amount)} sINR
                 </span>
               </div>

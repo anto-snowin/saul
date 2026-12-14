@@ -18,7 +18,7 @@ export default function StartupSettingsPage() {
       notifications={notifications}
       onMarkNotificationsRead={markAllNotificationsRead}
     >
-      <Card className="bg-[#0c1320] max-w-2xl">
+      <Card className="bg-[#17243A]/75 max-w-2xl">
         <CardHeader>
           <CardTitle>Founder Identity &amp; Separation of Duties</CardTitle>
           <CardDescription>
@@ -27,19 +27,19 @@ export default function StartupSettingsPage() {
         </CardHeader>
         <CardContent className="space-y-3 text-xs">
           <div className="flex justify-between">
-            <span className="text-slate-400">Founder Name</span>
-            <span className="font-semibold text-white">{user?.fullName}</span>
+            <span className="text-[#B8C2CC]/75">Founder Name</span>
+            <span className="font-semibold text-[#F5F7FA]">{user?.fullName}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Organization</span>
-            <span className="text-slate-200">{user?.organization}</span>
+            <span className="text-[#B8C2CC]/75">Organization</span>
+            <span className="text-[#B8C2CC]">{user?.organization}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Wallet Address</span>
-            <span className="font-mono text-emerald-300">{user?.walletAddress}</span>
+            <span className="text-[#B8C2CC]/75">Wallet Address</span>
+            <span className="font-mono text-[#F5F7FA]">{user?.walletAddress}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-slate-400">Role Permissions</span>
+            <span className="text-[#B8C2CC]/75">Role Permissions</span>
             <Badge variant="sky">Founder (Submission Only)</Badge>
           </div>
         </CardContent>

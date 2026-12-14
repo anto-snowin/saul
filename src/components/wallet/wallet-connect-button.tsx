@@ -42,7 +42,7 @@ export function WalletStatusControl() {
   return (
     <div className="relative flex items-center gap-2">
       <Badge variant="emerald" className="hidden sm:inline-flex">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#F5F7FA] animate-pulse" />
         {networkLabel}
       </Badge>
 
@@ -77,7 +77,7 @@ export function WalletStatusControl() {
                   onClick={openAccountModal}
                   className="font-mono text-xs"
                 >
-                  <Wallet className="h-3.5 w-3.5 text-emerald-400" />
+                  <Wallet className="h-3.5 w-3.5 text-[#B8C2CC]" />
                   {account.displayName}
                 </Button>
               </div>
@@ -94,27 +94,27 @@ export function WalletStatusControl() {
                   onClick={() => setMenuOpen((o) => !o)}
                   className="font-mono text-xs"
                 >
-                  <Shield className="h-3.5 w-3.5 text-lime-400" />
+                  <Shield className="h-3.5 w-3.5 text-[#F5F7FA]" />
                   <span>{shortenAddress(user.walletAddress)}</span>
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                  <ChevronDown className="h-3.5 w-3.5 text-[#B8C2CC]" />
                 </Button>
                 {menuOpen ? (
-                  <div className="absolute right-0 mt-2 w-64 rounded-xl border border-slate-700/80 bg-[#0d131f] p-3 shadow-2xl z-50">
-                    <div className="border-b border-slate-800 pb-2.5">
-                      <p className="text-xs font-semibold text-white">
+                  <div className="absolute right-0 mt-2 w-64 rounded-xl border border-[#64748B]/40 bg-[#0B1426] p-3 shadow-2xl z-50">
+                    <div className="border-b border-[#64748B]/25 pb-2.5">
+                      <p className="text-xs font-semibold text-[#F5F7FA]">
                         {user.fullName}
                       </p>
-                      <p className="text-[11px] uppercase tracking-wider text-emerald-400 mt-0.5">
+                      <p className="text-[11px] uppercase tracking-wider text-[#B8C2CC] mt-0.5">
                         Role: {activeRole}
                       </p>
                       <button
                         type="button"
                         onClick={copyAddr}
-                        className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400 hover:text-slate-200"
+                        className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#64748B] hover:text-[#F5F7FA]"
                       >
                         {shortenAddress(user.walletAddress)}
                         {copied ? (
-                          <Check className="h-3 w-3 text-emerald-400" />
+                          <Check className="h-3 w-3 text-[#F5F7FA]" />
                         ) : (
                           <Copy className="h-3 w-3" />
                         )}
@@ -167,7 +167,7 @@ export function WalletStatusControl() {
                 variant="outline"
                 onClick={openConnectModal}
               >
-                <Wallet className="h-3.5 w-3.5 text-emerald-400" />
+                <Wallet className="h-3.5 w-3.5 text-[#B8C2CC]" />
                 {isConnected ? shortenAddress(address) : "Connect Wallet"}
               </Button>
               <Link href="/login">

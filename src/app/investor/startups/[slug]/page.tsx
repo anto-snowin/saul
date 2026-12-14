@@ -52,8 +52,8 @@ export default function InvestorStartupDetailPage() {
       onMarkNotificationsRead={markAllNotificationsRead}
     >
       {!project ? (
-        <Card className="p-8 text-center bg-[#0c1320] space-y-3">
-          <p className="text-base font-semibold text-white">Startup not found</p>
+        <Card className="p-8 text-center bg-[#17243A]/75 space-y-3">
+          <p className="text-base font-semibold text-[#F5F7FA]">Startup not found</p>
           <Link href="/investor/startups">
             <Button variant="outline">Back to Startups</Button>
           </Link>
@@ -63,7 +63,7 @@ export default function InvestorStartupDetailPage() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/investor/startups"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-emerald-300"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B8C2CC]/80 hover:text-[#F5F7FA]"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to Discover Startups
@@ -91,10 +91,10 @@ export default function InvestorStartupDetailPage() {
 
           {/* Proposal Header */}
           <div className="grid gap-6 lg:grid-cols-3">
-            <Card className="lg:col-span-2 bg-[#0c1320]">
+            <Card className="lg:col-span-2 bg-[#17243A]/75">
               <CardHeader>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 font-mono text-base font-bold text-emerald-300">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#B8C2CC]/30 bg-[#0B1426] font-mono text-base font-bold text-[#F5F7FA]">
                     {project.logoText}
                   </div>
                   <div>
@@ -107,18 +107,18 @@ export default function InvestorStartupDetailPage() {
               </CardHeader>
               <CardContent className="space-y-4 text-sm">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                     Problem Statement
                   </p>
-                  <p className="mt-1 text-slate-300 leading-relaxed">
+                  <p className="mt-1 text-[#B8C2CC] leading-relaxed">
                     {project.problemStatement}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                     Proposed Solution
                   </p>
-                  <p className="mt-1 text-slate-300 leading-relaxed">
+                  <p className="mt-1 text-[#B8C2CC] leading-relaxed">
                     {project.proposedSolution}
                   </p>
                 </div>
@@ -133,11 +133,11 @@ export default function InvestorStartupDetailPage() {
             </Card>
 
             {/* Segregated Vault Conservation Card */}
-            <Card className="bg-[#0c1320] border-emerald-500/25">
+            <Card className="bg-[#17243A]/75 border-[#B8C2CC]/25">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Segregated Vault Ledger</CardTitle>
-                  <Lock className="h-4 w-4 text-emerald-400" />
+                  <Lock className="h-4 w-4 text-[#B8C2CC]" />
                 </div>
                 <CardDescription className="font-mono text-[11px]">
                   {shortenAddress(project.vault.contractAddress)}
@@ -150,46 +150,46 @@ export default function InvestorStartupDetailPage() {
                   max={project.fundingTarget}
                 />
                 <div className="flex justify-between font-mono">
-                  <span className="text-slate-400">Deposited / Target</span>
-                  <span className="font-bold text-white">
+                  <span className="text-[#64748B]">Deposited / Target</span>
+                  <span className="font-bold text-[#F5F7FA]">
                     {formatINR(project.vault.depositedCapital)} /{" "}
                     {formatINR(project.fundingTarget)}
                   </span>
                 </div>
 
-                <div className="border-t border-slate-800 pt-3 space-y-2">
+                <div className="border-t border-[#64748B]/25 pt-3 space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Available Initial Pool</span>
-                    <span className="font-mono text-emerald-300">
+                    <span className="text-[#B8C2CC]/80">Available Initial Pool</span>
+                    <span className="font-mono text-[#F5F7FA]">
                       {formatINR(project.vault.availableVaultBalance)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Reserved Milestone Pool</span>
-                    <span className="font-mono text-sky-300">
+                    <span className="text-[#B8C2CC]/80">Reserved Milestone Pool</span>
+                    <span className="font-mono text-[#B8C2CC]">
                       {formatINR(project.vault.reservedMilestoneCapital)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Disbursed Initial Loan</span>
-                    <span className="font-mono text-slate-200">
+                    <span className="text-[#B8C2CC]/80">Disbursed Initial Loan</span>
+                    <span className="font-mono text-[#F5F7FA]">
                       {formatINR(project.vault.disbursedInitialFinancing)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Disbursed Milestones</span>
-                    <span className="font-mono text-slate-200">
+                    <span className="text-[#B8C2CC]/80">Disbursed Milestones</span>
+                    <span className="font-mono text-[#F5F7FA]">
                       {formatINR(project.vault.disbursedMilestoneCapital)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">Refunded to Investors</span>
-                    <span className="font-mono text-lime-300">
+                    <span className="text-[#B8C2CC]/80">Refunded to Investors</span>
+                    <span className="font-mono text-[#B8C2CC]">
                       {formatINR(project.vault.refundedCapital)}
                     </span>
                   </div>
-                  <div className="flex justify-between border-t border-slate-800 pt-2">
-                    <span className="text-slate-400">Unfunded Commitments</span>
+                  <div className="flex justify-between border-t border-[#64748B]/25 pt-2">
+                    <span className="text-[#B8C2CC]/80">Unfunded Commitments</span>
                     <span className="font-mono text-amber-300">
                       {formatINR(project.vault.committedCapital)}
                     </span>
@@ -201,7 +201,7 @@ export default function InvestorStartupDetailPage() {
 
           {/* Conditional Initial Financing Utilization + Milestones */}
           <div className="grid gap-6 lg:grid-cols-2">
-            <Card className="bg-[#0c1320]">
+            <Card className="bg-[#17243A]/75">
               <CardHeader>
                 <CardTitle>Conditional Initial Financing Utilization</CardTitle>
                 <CardDescription>
@@ -213,8 +213,8 @@ export default function InvestorStartupDetailPage() {
                 {project.budgets.map((b) => (
                   <div key={b.id} className="space-y-1.5 text-xs">
                     <div className="flex justify-between">
-                      <span className="font-medium text-slate-200">{b.category}</span>
-                      <span className="font-mono text-slate-300">
+                      <span className="font-medium text-[#F5F7FA]">{b.category}</span>
+                      <span className="font-mono text-[#B8C2CC]">
                         {formatINR(b.spentAmount)} / {formatINR(b.allocatedAmount)}
                       </span>
                     </div>
@@ -223,23 +223,23 @@ export default function InvestorStartupDetailPage() {
                 ))}
 
                 {project.disbursements.length > 0 ? (
-                  <div className="pt-3 border-t border-slate-800 space-y-2">
-                    <p className="text-xs font-semibold text-slate-300">
+                  <div className="pt-3 border-t border-[#64748B]/25 space-y-2">
+                    <p className="text-xs font-semibold text-[#F5F7FA]">
                       Recent Controlled Disbursements
                     </p>
                     {project.disbursements.map((d) => (
                       <div
                         key={d.id}
-                        className="rounded-xl border border-slate-800 bg-[#080d16] p-3 flex items-center justify-between gap-2 text-xs"
+                        className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3 flex items-center justify-between gap-2 text-xs"
                       >
                         <div>
-                          <p className="font-semibold text-white">
+                          <p className="font-semibold text-[#F5F7FA]">
                             {d.recipientName} ({d.category})
                           </p>
-                          <p className="text-slate-400 mt-0.5">{d.purpose}</p>
+                          <p className="text-[#B8C2CC]/75 mt-0.5">{d.purpose}</p>
                         </div>
                         <div className="text-right space-y-1">
-                          <p className="font-mono font-bold text-emerald-300">
+                          <p className="font-mono font-bold text-[#F5F7FA]">
                             {formatINR(d.amount)}
                           </p>
                           <VerificationBadge tier={d.verificationTier} />
@@ -251,7 +251,7 @@ export default function InvestorStartupDetailPage() {
               </CardContent>
             </Card>
 
-            <Card className="bg-[#0c1320]">
+            <Card className="bg-[#17243A]/75">
               <CardHeader>
                 <CardTitle>Milestone Release Schedule &amp; Settlement Terms</CardTitle>
                 <CardDescription>{project.settlement.termsSummary}</CardDescription>
@@ -260,10 +260,10 @@ export default function InvestorStartupDetailPage() {
                 {project.milestones.map((m) => (
                   <div
                     key={m.id}
-                    className="rounded-xl border border-slate-800 bg-[#080d16] p-3.5 space-y-1.5"
+                    className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-emerald-400">
+                      <span className="font-mono text-xs text-[#F5F7FA]">
                         Milestone {m.sequenceNumber} • {formatINR(m.budgetAllocation)}
                       </span>
                       <Badge
@@ -278,15 +278,15 @@ export default function InvestorStartupDetailPage() {
                         {m.status.replace(/_/g, " ")}
                       </Badge>
                     </div>
-                    <p className="text-sm font-semibold text-white">{m.name}</p>
-                    <p className="text-xs text-slate-400">{m.description}</p>
+                    <p className="text-sm font-semibold text-[#F5F7FA]">{m.name}</p>
+                    <p className="text-xs text-[#B8C2CC]/75">{m.description}</p>
                   </div>
                 ))}
               </CardContent>
             </Card>
           </div>
 
-          <Card className="bg-[#0c1320]">
+          <Card className="bg-[#17243A]/75">
             <CardHeader>
               <CardTitle>Vault Transaction Ledger</CardTitle>
             </CardHeader>

@@ -372,15 +372,15 @@ export function PortalShell({
             </div>
           ) : !hasAccess ? (
             <Card className="mx-auto max-w-xl border-[#B8C2CC]/30 bg-[#17243A] p-6 sm:p-8 text-center space-y-4">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-300">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#B8C2CC]/30 bg-[#0B1426] text-[#B8C2CC]">
                 <Lock className="h-6 w-6" />
               </div>
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="text-xl font-bold text-[#F5F7FA]">
                 {user
                   ? `Switch to ${requiredRole.toUpperCase()} Role to Execute Actions`
                   : `${requiredRole.toUpperCase()} Authentication Required`}
               </h2>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-[#B8C2CC]/80">
                 {user
                   ? `You are currently signed in as ${user.fullName} (${activeRole}). SAUL enforces strict server-side RBAC on every mutation.`
                   : "Sign in via Web3 wallet signature, email, or select the instant demo persona for this workspace."}

@@ -35,12 +35,12 @@ export default function AdminDashboardPage() {
       onMarkNotificationsRead={markAllNotificationsRead}
     >
       <div className="space-y-6">
-        <div className="rounded-2xl border border-emerald-500/25 bg-[#0c1320] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-2xl border border-[#B8C2CC]/30 bg-[#17243A]/75 p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold text-emerald-300">
+            <p className="text-xs font-semibold text-[#F5F7FA]">
               Non-Custodial Multisig Guardrail Active
             </p>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#B8C2CC]/80 mt-0.5">
               Administrators cannot arbitrarily withdraw investor funds. Critical pauses &amp; parameter updates enforce {protocolConfig?.multisigThreshold ?? "2-of-3"} confirmation.
             </p>
           </div>
@@ -52,28 +52,28 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <Card className="p-4 bg-[#0c1320]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <Card className="p-4 bg-[#17243A]/75">
+            <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
               <span>Registered Accounts</span>
-              <Users className="h-4 w-4 text-emerald-400" />
+              <Users className="h-4 w-4 text-[#B8C2CC]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-white">
+            <p className="mt-2 font-mono text-2xl font-bold text-[#F5F7FA]">
               {users.length}
             </p>
           </Card>
 
-          <Card className="p-4 bg-[#0c1320]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <Card className="p-4 bg-[#17243A]/75">
+            <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
               <span>Active Vault TVL</span>
-              <Activity className="h-4 w-4 text-lime-300" />
+              <Activity className="h-4 w-4 text-[#B8C2CC]" />
             </div>
-            <p className="mt-2 font-mono text-2xl font-bold text-white">
+            <p className="mt-2 font-mono text-2xl font-bold text-[#F5F7FA]">
               {formatINR(totalDeposited)}
             </p>
           </Card>
 
-          <Card className="p-4 bg-[#0c1320]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <Card className="p-4 bg-[#17243A]/75">
+            <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
               <span>Paused Vaults</span>
               <Lock className="h-4 w-4 text-rose-400" />
             </div>
@@ -82,19 +82,19 @@ export default function AdminDashboardPage() {
             </p>
           </Card>
 
-          <Card className="p-4 bg-[#0c1320]">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <Card className="p-4 bg-[#17243A]/75">
+            <div className="flex items-center justify-between text-xs text-[#B8C2CC]/80">
               <span>Default Quorum / Approval</span>
-              <ShieldCheck className="h-4 w-4 text-sky-400" />
+              <ShieldCheck className="h-4 w-4 text-[#B8C2CC]" />
             </div>
-            <p className="mt-2 font-mono text-xl font-bold text-white">
+            <p className="mt-2 font-mono text-xl font-bold text-[#F5F7FA]">
               {((protocolConfig?.defaultQuorumBps ?? 6000) / 100).toFixed(0)}% /{" "}
               {((protocolConfig?.defaultApprovalThresholdBps ?? 6600) / 100).toFixed(0)}%
             </p>
           </Card>
         </div>
 
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <CardTitle>System Audit Log Stream</CardTitle>
             <CardDescription>
@@ -105,20 +105,20 @@ export default function AdminDashboardPage() {
             {auditLogs.slice(0, 12).map((log) => (
               <div
                 key={log.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#080d16] px-4 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#64748B]/30 bg-[#0B1426] px-4 py-2.5 text-xs"
               >
                 <div className="flex items-center gap-2.5">
                   <Badge variant="slate" className="uppercase">
                     {log.actorRole}
                   </Badge>
-                  <span className="font-mono font-semibold text-emerald-300">
+                  <span className="font-mono font-semibold text-[#F5F7FA]">
                     {log.action}
                   </span>
-                  <span className="text-slate-400">
+                  <span className="text-[#B8C2CC]/75">
                     ({log.entityType})
                   </span>
                 </div>
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono text-[11px] text-[#64748B]">
                   {formatDateTime(log.createdAt)}
                 </span>
               </div>

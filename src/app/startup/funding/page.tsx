@@ -165,8 +165,8 @@ export default function StartupFundingWizardPage() {
               onClick={() => setStep(s.num as 1 | 2 | 3 | 4)}
               className={`rounded-xl border p-3 text-left text-xs font-semibold transition-all cursor-pointer ${
                 step === s.num
-                  ? "border-emerald-500 bg-emerald-500/15 text-emerald-300"
-                  : "border-slate-800 bg-[#0c1320] text-slate-400"
+                  ? "border-[#F5F7FA] bg-[#0B1426] text-[#F5F7FA]"
+                  : "border-[#64748B]/30 bg-[#17243A]/75 text-[#B8C2CC]/75 hover:text-[#F5F7FA]"
               }`}
             >
               {s.label}
@@ -174,7 +174,7 @@ export default function StartupFundingWizardPage() {
           ))}
         </div>
 
-        <Card className="bg-[#0c1320]">
+        <Card className="bg-[#17243A]/75">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>
@@ -195,7 +195,7 @@ export default function StartupFundingWizardPage() {
               <>
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div className="sm:col-span-2">
-                    <label className="text-xs text-slate-300">Startup Name</label>
+                    <label className="text-xs text-[#B8C2CC]">Startup Name</label>
                     <Input
                       value={startupName}
                       onChange={(e) => setStartupName(e.target.value)}
@@ -204,7 +204,7 @@ export default function StartupFundingWizardPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-300">Monogram (2-4 chars)</label>
+                    <label className="text-xs text-[#B8C2CC]">Monogram (2-4 chars)</label>
                     <Input
                       value={logoText}
                       maxLength={4}
@@ -216,7 +216,7 @@ export default function StartupFundingWizardPage() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="text-xs text-slate-300">Industry</label>
+                    <label className="text-xs text-[#B8C2CC]">Industry</label>
                     <Input
                       value={industry}
                       onChange={(e) => setIndustry(e.target.value)}
@@ -224,7 +224,7 @@ export default function StartupFundingWizardPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-300">Founder Role Title</label>
+                    <label className="text-xs text-[#B8C2CC]">Founder Role Title</label>
                     <Input
                       value={founderTitle}
                       onChange={(e) => setFounderTitle(e.target.value)}
@@ -234,7 +234,7 @@ export default function StartupFundingWizardPage() {
                 </div>
 
                 <div>
-                  <label className="text-xs text-slate-300">One-Line Tagline</label>
+                  <label className="text-xs text-[#B8C2CC]">One-Line Tagline</label>
                   <Input
                     value={tagline}
                     onChange={(e) => setTagline(e.target.value)}
@@ -244,7 +244,7 @@ export default function StartupFundingWizardPage() {
                 </div>
 
                 <div>
-                  <label className="text-xs text-slate-300">Problem Statement</label>
+                  <label className="text-xs text-[#B8C2CC]">Problem Statement</label>
                   <Textarea
                     value={problemStatement}
                     onChange={(e) => setProblemStatement(e.target.value)}
@@ -254,7 +254,7 @@ export default function StartupFundingWizardPage() {
                 </div>
 
                 <div>
-                  <label className="text-xs text-slate-300">Proposed Solution</label>
+                  <label className="text-xs text-[#B8C2CC]">Proposed Solution</label>
                   <Textarea
                     value={proposedSolution}
                     onChange={(e) => setProposedSolution(e.target.value)}
@@ -273,7 +273,7 @@ export default function StartupFundingWizardPage() {
               <>
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Total Funding Target (₹)
                     </label>
                     <Input
@@ -284,7 +284,7 @@ export default function StartupFundingWizardPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Initial Conditional Financing (₹)
                     </label>
                     <Input
@@ -295,7 +295,7 @@ export default function StartupFundingWizardPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Timeline (Months)
                     </label>
                     <Input
@@ -307,9 +307,9 @@ export default function StartupFundingWizardPage() {
                   </div>
                 </div>
 
-                <div className="space-y-3 border-t border-slate-800 pt-4">
+                <div className="space-y-3 border-t border-[#64748B]/25 pt-4">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs font-semibold text-white">
+                    <p className="text-xs font-semibold text-[#F5F7FA]">
                       Conditional Initial Budget Categories
                     </p>
                     <Badge
@@ -386,7 +386,7 @@ export default function StartupFundingWizardPage() {
             {step === 3 ? (
               <>
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-semibold text-white">
+                  <p className="text-xs font-semibold text-[#F5F7FA]">
                     Remaining Milestone Pool Allocation
                   </p>
                   <Badge
@@ -405,10 +405,10 @@ export default function StartupFundingWizardPage() {
                   {milestones.map((m, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl border border-slate-800 bg-[#080d16] p-4 space-y-3"
+                      className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-bold text-emerald-400">
+                        <span className="font-mono text-xs font-bold text-[#F5F7FA]">
                           Milestone {idx + 1}
                         </span>
                         {milestones.length > 1 ? (
@@ -472,7 +472,7 @@ export default function StartupFundingWizardPage() {
             {step === 4 ? (
               <>
                 <div>
-                  <label className="text-xs text-slate-300">
+                  <label className="text-xs text-[#B8C2CC]">
                     Preferred Conditional Financing Settlement Option
                   </label>
                   <Select
@@ -496,7 +496,7 @@ export default function StartupFundingWizardPage() {
 
                 {settlementOption === "equity_conversion" ? (
                   <div>
-                    <label className="text-xs text-slate-300">
+                    <label className="text-xs text-[#B8C2CC]">
                       Pre-Money Simulated Valuation Cap (₹)
                     </label>
                     <Input
@@ -511,7 +511,7 @@ export default function StartupFundingWizardPage() {
                 {settlementOption === "revenue_sharing" ? (
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label className="text-xs text-slate-300">
+                      <label className="text-xs text-[#B8C2CC]">
                         Revenue Share (bps, e.g. 800 = 8%)
                       </label>
                       <Input
@@ -522,7 +522,7 @@ export default function StartupFundingWizardPage() {
                       />
                     </div>
                     <div>
-                      <label className="text-xs text-slate-300">
+                      <label className="text-xs text-[#B8C2CC]">
                         Repayment Cap (₹)
                       </label>
                       <Input
@@ -536,7 +536,7 @@ export default function StartupFundingWizardPage() {
                 ) : null}
 
                 <div>
-                  <label className="text-xs text-slate-300">
+                  <label className="text-xs text-[#B8C2CC]">
                     Financial Risk Disclosure Statement
                   </label>
                   <Textarea

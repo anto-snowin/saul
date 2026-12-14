@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { animate, stagger } from "animejs";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
   AlertTriangle,
@@ -39,6 +39,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AnimePortalStage } from "@/components/vault/anime-spatial-stage";
+import { PageElementTransition } from "@/components/providers/page-transition-layer";
 import { formatDateTime, formatINR } from "@/lib/utils";
 
 interface NavItem {
@@ -116,30 +117,10 @@ export function PortalShell({
   const { toast } = useToast();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const mainContentRef = useRef<HTMLDivElement | null>(null);
 
   const navItems = ROLE_NAVS[requiredRole];
   const unreadCount = notifications.filter((n) => !n.isRead).length;
   const hasAccess = Boolean(user && activeRole === requiredRole);
-
-  useEffect(() => {
-    const container = mainContentRef.current;
-    if (!container || !hasAccess) return;
-    const targets = container.querySelectorAll(".rounded-2xl, .rounded-xl");
-    if (targets.length === 0) return;
-
-    const anim = animate(targets, {
-      translateY: [10, 0],
-      opacity: [0.85, 1],
-      duration: 460,
-      delay: stagger(35, { start: 40 }),
-      ease: "outExpo",
-    });
-
-    return () => {
-      anim.revert();
-    };
-  }, [pathname, hasAccess]);
 
   const handleQuickSwitch = async () => {
     const persona = QUICK_PERSONA_FOR_ROLE[requiredRole];
@@ -205,12 +186,19 @@ export function PortalShell({
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
+                className={`relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-[#17243A] text-[#F5F7FA] border border-[#B8C2CC]/35"
+                    ? "text-[#F5F7FA]"
                     : "text-[#B8C2CC]/75 hover:bg-[#17243A]/60 hover:text-[#F5F7FA]"
                 }`}
               >
+                {active ? (
+                  <motion.span
+                    layoutId={`portal-nav-${requiredRole}`}
+                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    className="absolute inset-0 rounded-xl border border-[#B8C2CC]/35 bg-[#17243A] -z-10"
+                  />
+                ) : null}
                 <Icon className="h-4 w-4 shrink-0" />
                 <span>{item.label}</span>
               </Link>
@@ -249,47 +237,59 @@ export function PortalShell({
       </aside>
 
       {/* Mobile Drawer */}
-      {sidebarOpen ? (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/70"
-            onClick={() => setSidebarOpen(false)}
-          />
-          <aside className="relative z-10 flex w-72 flex-col bg-[#0E182D] border-r border-[#64748B]/30">
-            <div className="flex h-16 items-center justify-between px-4 border-b border-[#64748B]/25">
-              <SaulLogo />
-              <button
-                type="button"
-                onClick={() => setSidebarOpen(false)}
-                className="rounded-lg p-1.5 text-[#B8C2CC] hover:bg-[#17243A]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <nav className="flex-1 overflow-y-auto p-3 space-y-1">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${
-                      active
-                        ? "bg-[#17243A] text-[#F5F7FA] border border-[#B8C2CC]/35"
-                        : "text-[#B8C2CC]/75 hover:bg-[#17243A]/60 hover:text-[#F5F7FA]"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span>{item.label}</span>
-                  </Link>
-                );
-              })}
-            </nav>
-          </aside>
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {sidebarOpen ? (
+          <div className="fixed inset-0 z-50 flex lg:hidden">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-black/70"
+              onClick={() => setSidebarOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 flex w-72 flex-col bg-[#0E182D] border-r border-[#64748B]/30"
+            >
+              <div className="flex h-16 items-center justify-between px-4 border-b border-[#64748B]/25">
+                <SaulLogo />
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(false)}
+                  className="rounded-lg p-1.5 text-[#B8C2CC] hover:bg-[#17243A]"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              <nav className="flex-1 overflow-y-auto p-3 space-y-1">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setSidebarOpen(false)}
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium ${
+                        active
+                          ? "bg-[#17243A] text-[#F5F7FA] border border-[#B8C2CC]/35"
+                          : "text-[#B8C2CC]/75 hover:bg-[#17243A]/60 hover:text-[#F5F7FA]"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </nav>
+            </motion.aside>
+          </div>
+        ) : null}
+      </AnimatePresence>
 
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0">
@@ -335,50 +335,58 @@ export function PortalShell({
                 ) : null}
               </button>
 
-              {notifOpen ? (
-                <div className="absolute right-0 mt-2 w-80 rounded-2xl border border-[#64748B]/45 bg-[#17243A] p-3 shadow-2xl z-50">
-                  <div className="flex items-center justify-between border-b border-[#64748B]/30 pb-2">
-                    <span className="text-xs font-semibold text-[#F5F7FA]">
-                      Protocol Notifications
-                    </span>
-                    {onMarkNotificationsRead && unreadCount > 0 ? (
-                      <button
-                        type="button"
-                        onClick={() => onMarkNotificationsRead()}
-                        className="text-[11px] text-[#F5F7FA] hover:underline cursor-pointer"
-                      >
-                        Mark all read
-                      </button>
-                    ) : null}
-                  </div>
-                  <div className="mt-2 max-h-64 overflow-y-auto space-y-2">
-                    {notifications.length === 0 ? (
-                      <p className="py-4 text-center text-xs text-[#64748B]">
-                        No notifications for this account.
-                      </p>
-                    ) : (
-                      notifications.map((n) => (
-                        <div
-                          key={n.id}
-                          className={`rounded-xl border p-2.5 text-xs ${
-                            n.isRead
-                              ? "border-[#64748B]/25 bg-[#0B1426]/60 text-[#64748B]"
-                              : "border-[#B8C2CC]/40 bg-[#0B1426] text-[#F5F7FA]"
-                          }`}
+              <AnimatePresence>
+                {notifOpen ? (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute right-0 mt-2 w-80 rounded-2xl border border-[#64748B]/45 bg-[#17243A] p-3 shadow-2xl z-50"
+                  >
+                    <div className="flex items-center justify-between border-b border-[#64748B]/30 pb-2">
+                      <span className="text-xs font-semibold text-[#F5F7FA]">
+                        Protocol Notifications
+                      </span>
+                      {onMarkNotificationsRead && unreadCount > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => onMarkNotificationsRead()}
+                          className="text-[11px] text-[#F5F7FA] hover:underline cursor-pointer"
                         >
-                          <p className="font-semibold">{n.title}</p>
-                          <p className="mt-1 text-[11px] opacity-85">
-                            {n.message}
-                          </p>
-                          <p className="mt-1 font-mono text-[10px] text-[#64748B]">
-                            {formatDateTime(n.createdAt)}
-                          </p>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-              ) : null}
+                          Mark all read
+                        </button>
+                      ) : null}
+                    </div>
+                    <div className="mt-2 max-h-64 overflow-y-auto space-y-2">
+                      {notifications.length === 0 ? (
+                        <p className="py-4 text-center text-xs text-[#64748B]">
+                          No notifications for this account.
+                        </p>
+                      ) : (
+                        notifications.map((n) => (
+                          <div
+                            key={n.id}
+                            className={`rounded-xl border p-2.5 text-xs ${
+                              n.isRead
+                                ? "border-[#64748B]/25 bg-[#0B1426]/60 text-[#64748B]"
+                                : "border-[#B8C2CC]/40 bg-[#0B1426] text-[#F5F7FA]"
+                            }`}
+                          >
+                            <p className="font-semibold">{n.title}</p>
+                            <p className="mt-1 text-[11px] opacity-85">
+                              {n.message}
+                            </p>
+                            <p className="mt-1 font-mono text-[10px] text-[#64748B]">
+                              {formatDateTime(n.createdAt)}
+                            </p>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
             </div>
 
             <WalletStatusControl />
@@ -421,10 +429,10 @@ export function PortalShell({
               </div>
             </Card>
           ) : (
-            <div ref={mainContentRef}>
+            <PageElementTransition>
               <AnimePortalStage role={requiredRole} />
               {children}
-            </div>
+            </PageElementTransition>
           )}
         </main>
       </div>

@@ -5,13 +5,15 @@ import { MarketingNavbar } from "@/components/layout/marketing-navbar";
 import { MarketingFooter } from "@/components/layout/marketing-footer";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { PageElementTransition } from "@/components/providers/page-transition-layer";
 import { HowItWorks3DShowcase } from "@/components/vault/how-it-works-3d";
 
 export default function HowItWorksPage() {
   return (
     <div className="min-h-screen flex flex-col bg-transparent">
       <MarketingNavbar />
-      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-16">
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <PageElementTransition className="space-y-16">
         <div className="max-w-3xl space-y-4">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#B8C2CC]">
             Protocol Specification • 3D Architecture
@@ -82,6 +84,7 @@ export default function HowItWorksPage() {
             </Button>
           </Link>
         </div>
+        </PageElementTransition>
       </main>
       <MarketingFooter />
     </div>

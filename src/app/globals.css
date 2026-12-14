@@ -37,6 +37,25 @@ body {
   overflow-x: hidden;
 }
 
+@keyframes saulFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.saul-transition-smooth {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 320ms;
+}
+
+.saul-card {
+  will-change: transform, border-color, box-shadow;
+}
+
 .saul-grid-bg {
   background-image:
     linear-gradient(to right, rgba(100, 116, 139, 0.14) 1px, transparent 1px),

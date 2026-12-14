@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { AnimePortalStage } from "@/components/vault/anime-spatial-stage";
+import { PageElementTransition } from "@/components/providers/page-transition-layer";
 import type { UserRole } from "@/types/saul";
 
 interface DemoAccountSummary {
@@ -170,7 +171,8 @@ export default function LoginPage() {
   return (
     <div className="relative min-h-screen flex flex-col bg-transparent">
       <MarketingNavbar />
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8 space-y-8">
+      <main className="flex-1 mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <PageElementTransition className="space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Badge variant="emerald">Nonce-Verified &amp; Role-Scoped Access</Badge>
@@ -309,6 +311,7 @@ export default function LoginPage() {
             </Card>
           </div>
         </div>
+        </PageElementTransition>
       </main>
       <MarketingFooter />
     </div>

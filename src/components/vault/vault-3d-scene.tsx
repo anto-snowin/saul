@@ -366,8 +366,8 @@ export function Vault3DScene({
       }
     });
 
-    // 6. Subtle Silver Spatial Dust
-    const starCount = 160;
+    // 6. Smooth Bokeh Platinum Spatial Dust
+    const starCount = 180;
     const starPositions = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount; i++) {
       starPositions[i * 3] = (Math.random() - 0.5) * 14;
@@ -376,13 +376,31 @@ export function Vault3DScene({
     }
     const starGeom = new THREE.BufferGeometry();
     starGeom.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+
+    const particleCanvas = document.createElement("canvas");
+    particleCanvas.width = 48;
+    particleCanvas.height = 48;
+    const pCtx = particleCanvas.getContext("2d");
+    if (pCtx) {
+      const grad = pCtx.createRadialGradient(24, 24, 0, 24, 24, 24);
+      grad.addColorStop(0, "rgba(245, 247, 250, 1)");
+      grad.addColorStop(0.35, "rgba(184, 194, 204, 0.7)");
+      grad.addColorStop(1, "rgba(11, 20, 38, 0)");
+      pCtx.fillStyle = grad;
+      pCtx.fillRect(0, 0, 48, 48);
+    }
+    const starSprite = new THREE.CanvasTexture(particleCanvas);
+
     const starField = new THREE.Points(
       starGeom,
       new THREE.PointsMaterial({
-        color: 0xb8c2cc,
-        size: 0.036,
+        color: 0xf5f7fa,
+        map: starSprite,
+        size: 0.14,
         transparent: true,
-        opacity: 0.38,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
       }),
     );
     scene.add(starField);
@@ -553,6 +571,7 @@ export function Vault3DScene({
       renderer.domElement.removeEventListener("pointerleave", onPointerLeave);
       controls.dispose();
       starGeom.dispose();
+      starSprite.dispose();
       renderer.dispose();
     };
   }, []);

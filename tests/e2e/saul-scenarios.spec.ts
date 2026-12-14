@@ -127,7 +127,7 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
     await page.goto("/login");
     await page.getByRole("button", { name: /Vikramaditya Sen/i }).click();
     await expect(page).toHaveURL(/\/admin\/dashboard/);
-    await expect(page.getByText(/GUARD-ADM/i).first()).toBeVisible();
+    await expect(page.locator("main").getByText(/GUARD-ADM/i)).toBeVisible();
     await expect(
       page.getByText(/Non-Custodial Multisig Guardrail Active/i),
     ).toBeVisible();

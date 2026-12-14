@@ -112,7 +112,7 @@ export function AnimePortalStage({
     if (!root) return;
     const layers = root.querySelectorAll("[data-anime-layer]");
     animate(layers, {
-      translateZ: (_el, idx) => (next ? (2 - idx) * 18 : 0),
+      translateZ: (_el: unknown, idx = 0) => (next ? (2 - idx) * 18 : 0),
       rotateX: next ? 46 : 54,
       rotateZ: next ? -18 : -28,
       duration: 520,

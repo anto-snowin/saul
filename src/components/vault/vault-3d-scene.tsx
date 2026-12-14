@@ -49,16 +49,14 @@ export const VAULT_STAGES: VaultStageMeta[] = [
 export function Vault3DScene({
   activeStage,
   onSelectStage,
-  scrollProgress = 0,
 }: {
   activeStage: VaultStageIndex;
   onSelectStage: (stage: VaultStageIndex) => void;
-  scrollProgress?: number;
 }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<VaultStageIndex>(activeStage);
   const onSelectStageRef = useRef(onSelectStage);
-  const scrollRef = useRef(scrollProgress);
+  const scrollRef = useRef(0);
 
   const [webglReady, setWebglReady] = useState(true);
   const [xrayMode, setXrayMode] = useState(false);
@@ -76,10 +74,6 @@ export function Vault3DScene({
   useEffect(() => {
     onSelectStageRef.current = onSelectStage;
   }, [onSelectStage]);
-
-  useEffect(() => {
-    scrollRef.current = scrollProgress;
-  }, [scrollProgress]);
 
   useEffect(() => {
     xrayRef.current = xrayMode;
@@ -194,13 +188,13 @@ export function Vault3DScene({
     // 2. Translucent Midnight Navy Architectural Glass Chamber
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: 0x0b1426,
-      metalness: 0.12,
-      roughness: 0.1,
-      transmission: 0.56,
+      metalness: 0.18,
+      roughness: 0.12,
       transparent: true,
-      opacity: 0.46,
+      opacity: 0.34,
+      depthWrite: false,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
+      clearcoatRoughness: 0.08,
       side: THREE.DoubleSide,
     });
     const vaultShell = new THREE.Mesh(
@@ -452,6 +446,12 @@ export function Vault3DScene({
     renderer.domElement.addEventListener("pointerup", onPointerUp);
     renderer.domElement.addEventListener("pointerleave", onPointerLeave);
 
+    const handleScroll = () => {
+      scrollRef.current = Math.min(1, Math.max(0, window.scrollY / 680));
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 640;
@@ -491,7 +491,7 @@ export function Vault3DScene({
       vaultGroup.rotation.y += ((sProg * 0.9) - vaultGroup.rotation.y) * 0.06;
 
       // X-Ray glass transparency interpolation
-      const targetGlassOpacity = xrayRef.current ? 0.1 : 0.46;
+      const targetGlassOpacity = xrayRef.current ? 0.1 : 0.34;
       glassMat.opacity += (targetGlassOpacity - glassMat.opacity) * 0.1;
 
       gimbalRingA.rotation.z = t * 0.22;
@@ -546,6 +546,7 @@ export function Vault3DScene({
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("scroll", handleScroll);
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);

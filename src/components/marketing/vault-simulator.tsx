@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { SlidersHorizontal, ShieldCheck, AlertTriangle, ShieldAlert } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 
@@ -254,18 +254,15 @@ export function VaultSimulator() {
           })}
         </div>
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`${outcome}-${settlement}-${fundingTarget}-${initialPct}`}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
-            className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 text-xs leading-relaxed text-[#F5F7FA]"
-          >
-            {breakdown.settlementLabel}
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={`${outcome}-${settlement}-${fundingTarget}-${initialPct}`}
+          initial={{ opacity: 0.4, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.16 }}
+          className="rounded-xl border border-[#64748B]/30 bg-[#0B1426] p-3.5 text-xs leading-relaxed text-[#F5F7FA]"
+        >
+          {breakdown.settlementLabel}
+        </motion.div>
       </div>
     </div>
   );

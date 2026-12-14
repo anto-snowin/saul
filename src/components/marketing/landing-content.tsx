@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   AnimatePresence,
   motion,
-  useMotionValueEvent,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -173,7 +172,6 @@ export function LandingContent({
   };
 }) {
   const [vaultStage, setVaultStage] = useState<VaultStageIndex>(0);
-  const [heroScrollValue, setHeroScrollValue] = useState(0);
   const [activeTier, setActiveTier] = useState<VerificationTierKey>("all");
   const [cohortFilter, setCohortFilter] = useState<CohortFilterKey>("all");
   const [expandedProjectId, setExpandedProjectId] = useState<string | null>(
@@ -188,10 +186,6 @@ export function LandingContent({
   });
   const heroVaultY = useTransform(heroScrollProgress, [0, 1], [0, 48]);
   const heroTextY = useTransform(heroScrollProgress, [0, 1], [0, 24]);
-
-  useMotionValueEvent(heroScrollProgress, "change", (latest) => {
-    setHeroScrollValue(latest);
-  });
 
   const architectureRef = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress: archScrollProgress } = useScroll({
@@ -287,7 +281,6 @@ export function LandingContent({
               <Vault3DScene
                 activeStage={vaultStage}
                 onSelectStage={setVaultStage}
-                scrollProgress={heroScrollValue}
               />
             </motion.div>
           </div>
@@ -390,9 +383,7 @@ export function LandingContent({
             </div>
 
             <div className="lg:col-span-6 lg:sticky lg:top-24">
-              <ScrollReveal delay={0.12}>
-                <VaultSimulator />
-              </ScrollReveal>
+              <VaultSimulator />
             </div>
           </div>
         </div>

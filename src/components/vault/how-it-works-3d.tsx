@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "framer-motion";
+import React, { useState } from "react";
 import {
   Vault3DScene,
   VAULT_STAGES,
@@ -11,27 +10,12 @@ import { VaultSimulator } from "@/components/marketing/vault-simulator";
 
 export function HowItWorks3DShowcase() {
   const [stage, setStage] = useState<VaultStageIndex>(0);
-  const [scrollVal, setScrollVal] = useState(0);
-  const boxRef = useRef<HTMLDivElement | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: boxRef,
-    offset: ["start end", "end start"],
-  });
-
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setScrollVal(v);
-  });
 
   return (
-    <div ref={boxRef} className="space-y-10">
+    <div className="space-y-10">
       <div className="grid gap-6 lg:grid-cols-12 items-center rounded-2xl border border-[#64748B]/30 bg-[#17243A]/45 p-4 sm:p-6">
         <div className="lg:col-span-8">
-          <Vault3DScene
-            activeStage={stage}
-            onSelectStage={setStage}
-            scrollProgress={scrollVal}
-          />
+          <Vault3DScene activeStage={stage} onSelectStage={setStage} />
         </div>
         <div className="lg:col-span-4 space-y-3 border-t lg:border-t-0 lg:border-l border-[#64748B]/25 pt-4 lg:pt-0 lg:pl-6">
           <p className="font-mono text-[11px] uppercase tracking-wider text-[#B8C2CC]">

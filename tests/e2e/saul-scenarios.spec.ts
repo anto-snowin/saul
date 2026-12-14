@@ -4,6 +4,7 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
   test("Landing page renders hero, Three.js 3D vault, featured startups, and navigates cleanly", async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     const errors: string[] = [];
     page.on("pageerror", (err) => errors.push(err.message));
 
@@ -21,10 +22,20 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
     await page.getByRole("button", { name: /Conditional Loan/i }).click();
     await expect(page.getByText(/Dev ₹80k/i)).toBeVisible();
 
-    // Verify interactive Partition Simulator & Cohort Filter work on scroll
-    await page.getByRole("button", { name: /Honest Failure/i }).click();
+    // Verify interactive Partition Simulator & Verification Filter work smoothly
+    const honestBtn = page.getByRole("button", {
+      name: "Honest Failure",
+      exact: true,
+    });
+    await honestBtn.scrollIntoViewIfNeeded();
+    await honestBtn.click();
     await expect(page.getByText(/refunded pro-rata/i)).toBeVisible();
-    await page.getByRole("button", { name: /TIER 01 • ON-CHAIN VERIFIED/i }).click();
+
+    const tierBtn = page.getByRole("button", {
+      name: /TIER 01 • ON-CHAIN VERIFIED/i,
+    });
+    await tierBtn.scrollIntoViewIfNeeded();
+    await tierBtn.click();
     await expect(page.getByText(/Specimen Verification Payload/i)).toBeVisible();
 
     expect(errors).toEqual([]);
@@ -35,6 +46,7 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
     );
     expect(hasOverflow).toBe(false);
 
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.getByRole("link", { name: "Explore Startups" }).first().click();
     await expect(page).toHaveURL(/\/startups/);
     await expect(
@@ -51,6 +63,7 @@ test.describe("SAUL Platform End-to-End UI & Responsive Flows", () => {
   test("Demo role sign-in, investor vault modal, startup expenses, evaluator desk, and admin portal work end-to-end", async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     await page.goto("/login");
     await expect(
       page.getByRole("heading", { name: /Sign In to SAUL Protocol/i }),

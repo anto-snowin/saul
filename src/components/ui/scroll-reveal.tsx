@@ -9,7 +9,7 @@ export function ScrollReveal({
   className,
   delay = 0,
   direction = "up",
-  distance = 24,
+  distance = 14,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -32,9 +32,9 @@ export function ScrollReveal({
     <motion.div
       initial={{ opacity: 0, ...initialOffset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.55,
+        duration: 0.45,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
